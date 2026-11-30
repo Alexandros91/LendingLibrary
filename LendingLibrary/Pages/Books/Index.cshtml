@@ -1,0 +1,79 @@
+﻿@page
+@model LendingLibrary.Pages.Books.IndexModel
+@{
+    ViewData["Title"] = "Κατάλογος";
+}
+
+<h1 class="mb-4">Κατάλογος βιβλίων</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input asp-for="Search" class="form-control" placeholder="Τίτλος ή συγγραφέας..." />
+    </div>
+    <div class="col-md-4">
+        <select asp-for="SelectedGenre" asp-items="Html.GetEnumSelectList<Genre>()" class="form-select">
+            <option value="">Όλα τα είδη</option>
+        </select>
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-primary">Αναζήτηση</button>
+    </div>
+</form>
+
+<p class="text-muted">Βρέθηκαν @Model.TotalCount βιβλία.</p>
+
+@if (Model.Books.Count == 0)
+{
+    <div class="alert alert-info">Δεν βρέθηκαν βιβλία με αυτά τα κριτήρια.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+        @foreach (var b in Model.Books)
+        {
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@b.Title</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">@b.Author</h6>
+                        <p class="card-text small">
+                            @b.Genre.GetDisplayName()
+                            @if (b.Year.HasValue)
+                            {
+                                <text> · @b.Year</text>
+                            }
+                        </p>
+                    </div>
+                    <div class="card-footer d-flex justify-content-between align-items-center">
+                        @if (b.AvailableCopies > 0)
+                        {
+                            <span class="badge bg-success">Διαθέσιμα @b.AvailableCopies / @b.TotalCopies</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Μη διαθέσιμο</span>
+                        }
+                        <a asp-page="./Details" asp-route-id="@b.Id" class="btn btn-sm btn-outline-primary">Λεπτομέρειες</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                        <a class="page-link" asp-page="./Index"
+                           asp-route-p="@i"
+                           asp-route-Search="@Model.Search"
+                           asp-route-SelectedGenre="@Model.SelectedGenre">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+}
