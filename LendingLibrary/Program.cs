@@ -34,6 +34,20 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 var app = builder.Build();
 
+// ---------- SEED ----------
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+
+    await IdentitySeeder.SeedRolesAndAdminAsync(services, app.Configuration);
+
+    if (app.Environment.IsDevelopment())
+    {
+        await IdentitySeeder.SeedDemoUsersAsync(services);
+        await DbSeeder.SeedAsync(services.GetRequiredService<LibraryDbContext>());
+    }
+}
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
