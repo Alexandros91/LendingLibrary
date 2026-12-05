@@ -27,19 +27,35 @@
                             <a class="nav-link text-dark" asp-area="" asp-page="/Books/Index">Κατάλογος</a>
                         </li>
                     </ul>
+                    <partial name="_LoginPartial" />
                 </div>
             </div>
         </nav>
     </header>
     <div class="container">
         <main role="main" class="pb-3">
+            @if (TempData["Success"] is string success)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @success
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Κλείσιμο"></button>
+                </div>
+            }
+            @if (TempData["Info"] is string info)
+            {
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    @info
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Κλείσιμο"></button>
+                </div>
+            }
+
             @RenderBody()
         </main>
     </div>
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - LendingLibrary - <a asp-area="" asp-page="/Privacy">Privacy</a>
+            &copy; 2026 - Δανειστική Βιβλιοθήκη - <a asp-area="" asp-page="/Privacy">Privacy</a>
         </div>
     </footer>
 
