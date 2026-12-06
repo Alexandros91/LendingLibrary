@@ -1,0 +1,92 @@
+﻿@page
+@model LendingLibrary.Pages.MyLoansModel
+@{
+    ViewData["Title"] = "Οι δανεισμοί μου";
+}
+
+<h1 class="mb-4">Οι δανεισμοί μου</h1>
+
+<h4>Τρέχοντες</h4>
+@if (Model.Current.Count == 0)
+{
+    <p class="text-muted">
+        Δεν έχεις ενεργούς δανεισμούς ή αιτήματα. <a asp-page="/Books/Index">Δες τον κατάλογο</a>.
+    </p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Βιβλίο</th>
+                <th>Κατάσταση</th>
+                <th>Αίτημα</th>
+                <th>Επιστροφή έως</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var l in Model.Current)
+            {
+                <tr class="@(l.IsOverdue ? "table-danger" : "")">
+                    <td>
+                        <a asp-page="/Books/Details" asp-route-id="@l.BookId">@l.Title</a><br />
+                        <small class="text-muted">@l.Author</small>
+                    </td>
+                    <td>
+                        <span class="badge @l.Status.BadgeClass()">@l.Status.GetDisplayName()</span>
+                        @if (l.IsOverdue)
+                        {
+                            <span class="badge bg-danger">Σε καθυστέρηση</span>
+                        }
+                    </td>
+                    <td>@l.RequestedAt.ToLibraryDate()</td>
+                    <td>@l.DueDate.ToLibraryDate()</td>
+                    <td class="text-end">
+                        @if (l.Status == LoanStatus.Pending)
+                        {
+                            <form method="post" asp-page-handler="Cancel" asp-route-loanId="@l.Id">
+                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('Να ακυρωθεί το αίτημα;');">
+                                    Ακύρωση
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h4 class="mt-5">Ιστορικό</h4>
+@if (Model.History.Count == 0)
+{
+    <p class="text-muted">Δεν υπάρχει ακόμα ιστορικό.</p>
+}
+else
+{
+    <table class="table table-sm align-middle">
+        <thead>
+            <tr>
+                <th>Βιβλίο</th>
+                <th>Κατάσταση</th>
+                <th>Αίτημα</th>
+                <th>Επιστράφηκε</th>
+                <th>Σχόλιο</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var l in Model.History)
+            {
+                <tr>
+                    <td><a asp-page="/Books/Details" asp-route-id="@l.BookId">@l.Title</a></td>
+                    <td><span class="badge @l.Status.BadgeClass()">@l.Status.GetDisplayName()</span></td>
+                    <td>@l.RequestedAt.ToLibraryDate()</td>
+                    <td>@l.ReturnedAt.ToLibraryDate()</td>
+                    <td><small>@l.AdminNote</small></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

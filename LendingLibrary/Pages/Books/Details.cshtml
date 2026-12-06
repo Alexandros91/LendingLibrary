@@ -34,20 +34,29 @@
     <div class="col-md-4">
         <div class="card">
             <div class="card-body">
-                <h5 class="card-title">Διαθεσιμότητα</h5>
-                @if (Model.AvailableCopies > 0)
+                @if (!Model.IsSignedIn)
                 {
-                    <p class="text-success fs-5 mb-3">
-                        @Model.AvailableCopies από @Model.TotalCopies αντίτυπα διαθέσιμα
-                    </p>
+                    <a asp-page="/Account/Login"
+                       asp-route-returnUrl="@Url.Page("/Books/Details", new { id = Model.Book.Id })"
+                       class="btn btn-outline-primary w-100">Σύνδεση για δανεισμό</a>
+                }
+                else if (Model.MyLoanStatus is LoanStatus status)
+                {
+                    <button class="btn btn-secondary w-100" disabled>
+                        @(status == LoanStatus.Active ? "Το έχεις δανειστεί" : "Έχεις ήδη κάνει αίτημα")
+                    </button>
+                    <a asp-page="/MyLoans" class="d-block text-center mt-2 small">Οι δανεισμοί μου</a>
+                }
+                else if (Model.AvailableCopies == 0)
+                {
+                    <button class="btn btn-secondary w-100" disabled>Μη διαθέσιμο</button>
                 }
                 else
                 {
-                    <p class="text-secondary fs-5 mb-3">Όλα τα αντίτυπα είναι δανεισμένα</p>
+                    <form method="post" asp-page-handler="Borrow" asp-route-id="@Model.Book.Id">
+                        <button type="submit" class="btn btn-primary w-100">Δανείσου</button>
+                    </form>
                 }
-
-                <button class="btn btn-primary w-100" disabled>Δανείσου</button>
-                <small class="text-muted d-block mt-2">Ο δανεισμός θα ενεργοποιηθεί σε επόμενο βήμα.</small>
             </div>
         </div>
     </div>

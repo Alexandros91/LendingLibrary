@@ -2,6 +2,7 @@ using LendingLibrary.Data;
 using LendingLibrary.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using LendingLibrary.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -32,9 +33,13 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Account/AccessDenied";
 });
 
+builder.Services.Configure<LibrarySettings>(
+    builder.Configuration.GetSection(LibrarySettings.SectionName));
+
+builder.Services.AddScoped<LoanService>();
+
 var app = builder.Build();
 
-// ---------- SEED ----------
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;

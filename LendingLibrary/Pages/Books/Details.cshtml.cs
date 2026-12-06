@@ -1,6 +1,8 @@
 using LendingLibrary.Data;
 using LendingLibrary.Enums;
 using LendingLibrary.Models;
+using LendingLibrary.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -10,12 +12,22 @@ namespace LendingLibrary.Pages.Books;
 public class DetailsModel : PageModel
 {
     private readonly LibraryDbContext _db;
+    private readonly LoanService _loanService;
+    private readonly UserManager<ApplicationUser> _userManager;
 
-    public DetailsModel(LibraryDbContext db) => _db = db;
+    public DetailsModel(LibraryDbContext db, LoanService loanService, UserManager<ApplicationUser> userManager)
+    {
+        _db = db;
+        _loanService = loanService;
+        _userManager = userManager;
+    }
 
     public Book Book { get; private set; } = null!;
     public int AvailableCopies { get; private set; }
     public int TotalCopies { get; private set; }
+
+    public bool IsSignedIn { get; private set; }
+    public LoanStatus? MyLoanStatus { get; private set; }  
 
     public async Task<IActionResult> OnGetAsync(int id)
     {
@@ -31,6 +43,37 @@ public class DetailsModel : PageModel
         AvailableCopies = book.Copies.Count(c => c.Status == CopyStatus.Available);
         TotalCopies = book.Copies.Count(c => c.Status != CopyStatus.Lost);
 
+        var userId = _userManager.GetUserId(User);
+        IsSignedIn = userId is not null;
+
+        if (userId is not null)
+        {
+            MyLoanStatus = await _db.Loans
+                .Where(l => l.BookId == id
+                         && l.Member!.UserId == userId
+                         && (l.Status == LoanStatus.Pending || l.Status == LoanStatus.Active))
+                .Select(l => (LoanStatus?)l.Status)
+                .FirstOrDefaultAsync();
+        }
+
         return Page();
+    }
+
+    public async Task<IActionResult> OnPostBorrowAsync(int id)
+    {
+        var userId = _userManager.GetUserId(User);
+        if (userId is null)
+            return RedirectToPage("/Account/Login", new { returnUrl = Url.Page("/Books/Details", new { id }) });
+
+        var result = await _loanService.RequestAsync(userId, id);
+
+        if (result.Success)
+        {
+            TempData["Success"] = "Το αίτημά σου καταχωρήθηκε! Θα δεις την έγκριση στους δανεισμούς σου.";
+            return RedirectToPage("/MyLoans");
+        }
+
+        TempData["Error"] = result.Error;
+        return RedirectToPage(new { id });
     }
 }
