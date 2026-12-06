@@ -66,7 +66,7 @@ public class RegisterModel : PageModel
         await _userManager.AddToRoleAsync(user, Roles.User);
         await _signInManager.SignInAsync(user, isPersistent: false);
 
-        TempData["Success"] = "Ο λογαριασμός σου δημιουργήθηκε! Θα μπορείς να δανείζεσαι μόλις τον εγκρίνει η βιβλιοθήκη.";
-        return RedirectToPage("/Books/Index");
+        TempData["Success"] = "Ο λογαριασμός σου δημιουργήθηκε! Συμπλήρωσε τα στοιχεία σου για να ολοκληρωθεί η εγγραφή.";
+        return RedirectToPage("/Profile");
     }
 }

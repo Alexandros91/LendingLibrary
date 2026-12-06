@@ -1,0 +1,76 @@
+﻿@page
+@model LendingLibrary.Pages.ProfileModel
+@{
+    ViewData["Title"] = "Το προφίλ μου";
+
+    var (badgeClass, statusHint) = Model.ApprovalStatus switch
+    {
+        ApprovalStatus.Approved => ("bg-success", "Μπορείς να δανείζεσαι βιβλία."),
+        ApprovalStatus.Pending => ("bg-warning text-dark", "Η βιβλιοθήκη θα εγκρίνει σύντομα τον λογαριασμό σου."),
+        _ => ("bg-danger", "Επικοινώνησε με τη βιβλιοθήκη.")
+    };
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <h1 class="mb-4">Το προφίλ μου</h1>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Email</dt>
+                    <dd class="col-sm-8">@Model.Email</dd>
+
+                    <dt class="col-sm-4">Λογαριασμός</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge @badgeClass">@Model.ApprovalStatus.GetDisplayName()</span>
+                        <small class="text-muted ms-2">@statusHint</small>
+                    </dd>
+
+                    @if (Model.MemberSince is DateTime since)
+                    {
+                        <dt class="col-sm-4">Μέλος από</dt>
+                        <dd class="col-sm-8">@since.ToLocalTime().ToString("dd/MM/yyyy")</dd>
+                    }
+                </dl>
+            </div>
+        </div>
+
+        @if (!Model.HasProfile)
+        {
+            <div class="alert alert-warning">
+                Δεν έχεις ακόμα προφίλ μέλους. Συμπλήρωσε τα στοιχεία σου για να μπορείς να δανείζεσαι.
+            </div>
+        }
+
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Input.FullName" class="form-label"></label>
+                <input asp-for="Input.FullName" class="form-control" autocomplete="name" />
+                <span asp-validation-for="Input.FullName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Address" class="form-label"></label>
+                <input asp-for="Input.Address" class="form-control" autocomplete="street-address" />
+                <span asp-validation-for="Input.Address" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Phone" class="form-label"></label>
+                <input asp-for="Input.Phone" class="form-control" autocomplete="tel" />
+                <span asp-validation-for="Input.Phone" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                @(Model.HasProfile ? "Αποθήκευση αλλαγών" : "Δημιουργία προφίλ")
+            </button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -4,18 +4,21 @@ using LendingLibrary.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using LendingLibrary.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace LendingLibrary.Pages.Account;
 
 public class LoginModel : PageModel
 {
     private const string InvalidLogin = "Λάθος email ή κωδικός.";
-
+    private readonly LibraryDbContext _db;
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
 
-    public LoginModel(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)
+    public LoginModel(LibraryDbContext db, UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)
     {
+        _db = db;
         _userManager = userManager;
         _signInManager = signInManager;
     }
@@ -81,6 +84,13 @@ public class LoginModel : PageModel
         }
 
         await _signInManager.SignInAsync(user, Input.RememberMe);
+
+        var hasProfile = await _db.Members.AnyAsync(m => m.UserId == user.Id);
+        if (!hasProfile)
+        {
+            TempData["Info"] = "Καλώς ήρθες! Συμπλήρωσε το προφίλ μέλους σου για να μπορείς να δανείζεσαι.";
+            return RedirectToPage("/Profile");
+        }
 
         if (user.ApprovalStatus == ApprovalStatus.Pending)
             TempData["Info"] = "Ο λογαριασμός σου περιμένει έγκριση. Μέχρι τότε μπορείς να δεις τον κατάλογο, αλλά όχι να δανειστείς.";

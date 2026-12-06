@@ -12,7 +12,7 @@
             </li>
         }
         <li class="nav-item">
-            <span class="nav-link text-dark">@User.Identity?.Name</span>
+            <a class="nav-link text-dark" asp-page="/Profile" title="Το προφίλ μου">@User.Identity?.Name</a>
         </li>
         <li class="nav-item">
             <form method="post" asp-page="/Account/Logout">
