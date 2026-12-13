@@ -10,14 +10,14 @@ public static class IdentitySeeder
     private const string DemoPassword = "user123";
 
     // FullName = null σημαίνει «λογαριασμός χωρίς προφίλ μέλους»
-    private static readonly (string Email, string? FullName, ApprovalStatus Status)[] DemoUsers =
-    {
-        ("maria@library.local",    "Μαρία Παπαδοπούλου", ApprovalStatus.Approved),
-        ("giorgos@library.local",  "Γιώργος Ιωάννου",    ApprovalStatus.Approved),
-        ("eleni@library.local",    "Ελένη Νικολάου",     ApprovalStatus.Pending),
-        ("katerina@library.local", "Κατερίνα Δήμου",     ApprovalStatus.Rejected),
-        ("nikos@library.local",    null,                 ApprovalStatus.Approved),
-    };
+    private static readonly (string Email, string? FullName, string? Address, string? Phone, ApprovalStatus Status)[] DemoUsers =
+ {
+    ("maria@library.local",    "Μαρία Παπαδοπούλου", "Πατησίων 12, Αθήνα",       "6901234567", ApprovalStatus.Approved),
+    ("giorgos@library.local",  "Γιώργος Ιωάννου",    "Εγνατίας 45, Θεσσαλονίκη", "6987654321", ApprovalStatus.Approved),
+    ("eleni@library.local",    "Ελένη Νικολάου",     "Κορίνθου 8, Πάτρα",        "6944556677", ApprovalStatus.Pending),
+    ("katerina@library.local", "Κατερίνα Δήμου",     "Μαρτύρων 3, Ηράκλειο",     "6977889900", ApprovalStatus.Rejected),
+    ("nikos@library.local",    null,                 null,                       null,         ApprovalStatus.Approved),
+};
 
     // ---------- ΡΟΛΟΙ + ADMIN (τρέχει πάντα) ----------
     public static async Task SeedRolesAndAdminAsync(IServiceProvider services, IConfiguration config)
@@ -66,7 +66,7 @@ public static class IdentitySeeder
         var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
         var db = services.GetRequiredService<LibraryDbContext>();
 
-        foreach (var (email, fullName, status) in DemoUsers)
+        foreach (var (email, fullName, address, phone,status) in DemoUsers)
         {
             var user = await userManager.FindByEmailAsync(email);
 
@@ -77,6 +77,7 @@ public static class IdentitySeeder
                     UserName = email,
                     Email = email,
                     EmailConfirmed = true,
+                    PhoneNumber = phone,
                     ApprovalStatus = status
                 };
 
@@ -89,7 +90,7 @@ public static class IdentitySeeder
 
             if (fullName is not null && !await db.Members.AnyAsync(m => m.UserId == user.Id))
             {
-                db.Members.Add(new Member { UserId = user.Id, FullName = fullName });
+                db.Members.Add(new Member { UserId = user.Id, FullName = fullName, Address = address });
             }
         }
 

@@ -27,7 +27,8 @@ public class DetailsModel : PageModel
     public int TotalCopies { get; private set; }
 
     public bool IsSignedIn { get; private set; }
-    public LoanStatus? MyLoanStatus { get; private set; }  
+    public LoanStatus? MyLoanStatus { get; private set; }
+    public DateTime? LastReturnedAt { get; private set; }
 
     public async Task<IActionResult> OnGetAsync(int id)
     {
@@ -54,6 +55,15 @@ public class DetailsModel : PageModel
                          && (l.Status == LoanStatus.Pending || l.Status == LoanStatus.Active))
                 .Select(l => (LoanStatus?)l.Status)
                 .FirstOrDefaultAsync();
+        }
+
+        if (MyLoanStatus is null)
+        {
+            LastReturnedAt = await _db.Loans
+                .Where(l => l.BookId == id
+                         && l.Member!.UserId == userId
+                         && l.Status == LoanStatus.Returned)
+                .MaxAsync(l => l.ReturnedAt);
         }
 
         return Page();

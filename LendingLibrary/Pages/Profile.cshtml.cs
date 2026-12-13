@@ -32,10 +32,12 @@ public class ProfileModel : PageModel
         [Display(Name = "Ονοματεπώνυμο")]
         public string FullName { get; set; } = string.Empty;
 
+        [Required(ErrorMessage = "Συμπλήρωσε τη διεύθυνσή σου.")]
         [StringLength(200, ErrorMessage = "Η διεύθυνση μπορεί να έχει έως {1} χαρακτήρες.")]
         [Display(Name = "Διεύθυνση")]
         public string? Address { get; set; }
 
+        [Required(ErrorMessage = "Συμπλήρωσε το τηλέφωνό σου.")]
         [Phone(ErrorMessage = "Μη έγκυρος αριθμός τηλεφώνου.")]
         [StringLength(20)]
         [Display(Name = "Τηλέφωνο")]

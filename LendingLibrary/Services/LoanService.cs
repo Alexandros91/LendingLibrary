@@ -29,13 +29,16 @@ public class LoanService
         if (approval != ApprovalStatus.Approved)
             return ServiceResult.Fail("Ο λογαριασμός σου δεν έχει εγκριθεί ακόμα από τη βιβλιοθήκη.");
 
-        var memberId = await _db.Members
+        var member = await _db.Members
             .Where(m => m.UserId == userId)
-            .Select(m => (int?)m.Id)
+            .Select(m => new { m.Id, m.Address, Phone = m.User!.PhoneNumber })
             .FirstOrDefaultAsync();
 
-        if (memberId is null)
+        if (member is null)
             return ServiceResult.Fail("Συμπλήρωσε πρώτα το προφίλ μέλους σου.");
+
+        if (string.IsNullOrWhiteSpace(member.Address) || string.IsNullOrWhiteSpace(member.Phone))
+            return ServiceResult.Fail("Συμπλήρωσε διεύθυνση και τηλέφωνο στο προφίλ σου για να μπορείς να δανείζεσαι.");
 
         var book = await _db.Books
             .Where(b => b.Id == bookId && b.IsActive)
@@ -49,7 +52,7 @@ public class LoanService
 
         var now = DateTime.UtcNow;
         var openLoans = await _db.Loans
-            .Where(l => l.MemberId == memberId
+            .Where(l => l.MemberId == member.Id
                      && (l.Status == LoanStatus.Pending || l.Status == LoanStatus.Active))
             .Select(l => new { l.BookId, l.Status, l.DueDate })
             .ToListAsync();
@@ -63,7 +66,8 @@ public class LoanService
         if (openLoans.Count >= _settings.MaxActiveLoans)
             return ServiceResult.Fail($"Μπορείς να έχεις έως {_settings.MaxActiveLoans} δανεισμούς και αιτήματα ταυτόχρονα.");
 
-        _db.Loans.Add(new Loan { MemberId = memberId.Value, BookId = bookId });
+        // 5. Όλα εντάξει
+        _db.Loans.Add(new Loan { MemberId = member.Id, BookId = bookId });
         await _db.SaveChangesAsync();
 
         return ServiceResult.Ok();

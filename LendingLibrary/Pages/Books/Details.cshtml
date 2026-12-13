@@ -54,8 +54,17 @@
                 else
                 {
                     <form method="post" asp-page-handler="Borrow" asp-route-id="@Model.Book.Id">
-                        <button type="submit" class="btn btn-primary w-100">Δανείσου</button>
+                        <button type="submit" class="btn btn-primary w-100">
+                            @(Model.LastReturnedAt is null ? "Δανείσου" : "Δανείσου ξανά")
+                        </button>
                     </form>
+                }
+
+                @if (Model.LastReturnedAt is DateTime lastReturned)
+                {
+                    <small class="text-muted d-block mt-2">
+                        Το έχεις δανειστεί ξανά· το επέστρεψες στις @lastReturned.ToLibraryDate().
+                    </small>
                 }
             </div>
         </div>
