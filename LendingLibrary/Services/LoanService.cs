@@ -66,7 +66,6 @@ public class LoanService
         if (openLoans.Count >= _settings.MaxActiveLoans)
             return ServiceResult.Fail($"Μπορείς να έχεις έως {_settings.MaxActiveLoans} δανεισμούς και αιτήματα ταυτόχρονα.");
 
-        // 5. Όλα εντάξει
         _db.Loans.Add(new Loan { MemberId = member.Id, BookId = bookId });
         await _db.SaveChangesAsync();
 
@@ -85,8 +84,105 @@ public class LoanService
             return ServiceResult.Fail("Μπορείς να ακυρώσεις μόνο αιτήματα που είναι σε εκκρεμότητα.");
 
         loan.Status = LoanStatus.Cancelled;
-        await _db.SaveChangesAsync();
 
-        return ServiceResult.Ok();
+        return await TrySaveAsync()
+            ? ServiceResult.Ok()
+            : ServiceResult.Fail("Το αίτημα άλλαξε κατάσταση στο μεταξύ. Ανανέωσε τη σελίδα.");
+    }
+
+  
+    public async Task<ServiceResult> ApproveAsync(int loanId)
+    {
+        var loan = await _db.Loans
+            .Include(l => l.Member!)
+                .ThenInclude(m => m.User)
+            .FirstOrDefaultAsync(l => l.Id == loanId);
+
+        if (loan is null)
+            return ServiceResult.Fail("Το αίτημα δεν βρέθηκε.");
+
+        if (loan.Status != LoanStatus.Pending)
+            return ServiceResult.Fail("Το αίτημα δεν είναι πλέον σε εκκρεμότητα.");
+
+        if (loan.Member!.User!.ApprovalStatus != ApprovalStatus.Approved)
+            return ServiceResult.Fail("Ο λογαριασμός του μέλους δεν είναι εγκεκριμένος.");
+
+        var copy = await _db.BookCopies
+            .Where(c => c.BookId == loan.BookId && c.Status == CopyStatus.Available)
+            .OrderBy(c => c.InventoryCode)
+            .FirstOrDefaultAsync();
+
+        if (copy is null)
+            return ServiceResult.Fail("Δεν υπάρχει διαθέσιμο αντίτυπο. Απόρριψε το αίτημα ή περίμενε να επιστραφεί κάποιο.");
+
+        var now = DateTime.UtcNow;
+
+        copy.Status = CopyStatus.OnLoan;
+
+        loan.BookCopy = copy;
+        loan.Status = LoanStatus.Active;
+        loan.LoanedAt = now;
+        loan.DueDate = now.AddDays(_settings.LoanDays);
+
+        return await TrySaveAsync()
+            ? ServiceResult.Ok()
+            : ServiceResult.Fail("Το αντίτυπο ή το αίτημα άλλαξε μόλις από άλλη ενέργεια. Ανανέωσε τη σελίδα και δοκίμασε ξανά.");
+    }
+
+    public async Task<ServiceResult> RejectAsync(int loanId, string? note)
+    {
+        if (string.IsNullOrWhiteSpace(note))
+            return ServiceResult.Fail("Γράψε έναν λόγο απόρριψης, για να τον δει το μέλος.");
+
+        var loan = await _db.Loans.FirstOrDefaultAsync(l => l.Id == loanId);
+
+        if (loan is null)
+            return ServiceResult.Fail("Το αίτημα δεν βρέθηκε.");
+
+        if (loan.Status != LoanStatus.Pending)
+            return ServiceResult.Fail("Το αίτημα δεν είναι πλέον σε εκκρεμότητα.");
+
+        loan.Status = LoanStatus.Rejected;
+        loan.AdminNote = note.Trim().Length > 300 ? note.Trim()[..300] : note.Trim();
+
+        return await TrySaveAsync()
+            ? ServiceResult.Ok()
+            : ServiceResult.Fail("Το αίτημα άλλαξε κατάσταση στο μεταξύ. Ανανέωσε τη σελίδα.");
+    }
+
+    public async Task<ServiceResult> ReturnAsync(int loanId)
+    {
+        var loan = await _db.Loans
+            .Include(l => l.BookCopy)
+            .FirstOrDefaultAsync(l => l.Id == loanId);
+
+        if (loan is null)
+            return ServiceResult.Fail("Ο δανεισμός δεν βρέθηκε.");
+
+        if (loan.Status != LoanStatus.Active)
+            return ServiceResult.Fail("Ο δανεισμός δεν είναι ενεργός.");
+
+        loan.Status = LoanStatus.Returned;
+        loan.ReturnedAt = DateTime.UtcNow;
+
+        if (loan.BookCopy is not null)
+            loan.BookCopy.Status = CopyStatus.Available;
+
+        return await TrySaveAsync()
+            ? ServiceResult.Ok()
+            : ServiceResult.Fail("Ο δανεισμός άλλαξε στο μεταξύ. Ανανέωσε τη σελίδα.");
+    }
+
+    private async Task<bool> TrySaveAsync()
+    {
+        try
+        {
+            await _db.SaveChangesAsync();
+            return true;
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return false;
+        }
     }
 }

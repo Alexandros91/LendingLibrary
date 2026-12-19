@@ -1,0 +1,76 @@
+﻿@page
+@model LendingLibrary.Pages.Admin.RequestsModel
+@{
+    ViewData["Title"] = "Αιτήματα δανεισμού";
+}
+
+<nav class="mb-3">
+    <a asp-page="./Index">&larr; Διαχείριση</a>
+</nav>
+
+<h1 class="mb-4">Αιτήματα δανεισμού</h1>
+
+@if (Model.Requests.Count == 0)
+{
+    <p class="text-muted">Δεν υπάρχουν αιτήματα σε εκκρεμότητα.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Αίτημα</th>
+                <th>Μέλος</th>
+                <th>Βιβλίο</th>
+                <th>Έγκριση</th>
+                <th style="min-width: 280px">Απόρριψη</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Requests)
+            {
+                var canApprove = r.AvailableCopies > 0 && r.AccountStatus == ApprovalStatus.Approved;
+
+                <tr>
+                    <td><small>@r.RequestedAt.ToLibraryDate()</small></td>
+                    <td>
+                        <strong>@r.MemberName</strong><br />
+                        <small class="text-muted">@r.Email</small><br />
+                        @if (r.AccountStatus != ApprovalStatus.Approved)
+                        {
+                            <span class="badge @r.AccountStatus.BadgeClass()">Λογαριασμός: @r.AccountStatus.GetDisplayName()</span>
+                        }
+                        @if (r.MemberHasOverdue)
+                        {
+                            <span class="badge bg-danger">Έχει καθυστέρηση</span>
+                        }
+                        <span class="badge bg-light text-dark border">@r.MemberActiveLoans ενεργοί</span>
+                    </td>
+                    <td>
+                        <a asp-page="/Books/Details" asp-route-id="@r.BookId">@r.Title</a><br />
+                        @if (r.AvailableCopies > 0)
+                        {
+                            <small class="text-success">@r.AvailableCopies διαθέσιμα</small>
+                        }
+                        else
+                        {
+                            <small class="text-danger">Κανένα διαθέσιμο</small>
+                        }
+                    </td>
+                    <td>
+                        <form method="post" asp-page-handler="Approve" asp-route-loanId="@r.LoanId">
+                            <button type="submit" class="btn btn-sm btn-success" disabled="@(!canApprove)">Έγκριση</button>
+                        </form>
+                    </td>
+                    <td>
+                        <form method="post" asp-page-handler="Reject" asp-route-loanId="@r.LoanId" class="d-flex gap-1">
+                            <input name="note" class="form-control form-control-sm"
+                                   placeholder="Λόγος απόρριψης" maxlength="300" required />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Απόρριψη</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -45,7 +45,7 @@ public class LibraryDbContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<BookCopy>(e =>
         {
-            e.Property(c => c.Status).HasConversion<string>().HasMaxLength(20);
+            e.Property(c => c.Status).HasConversion<string>().HasMaxLength(20).IsConcurrencyToken();
             e.HasIndex(c => c.InventoryCode).IsUnique();
 
             e.HasOne(c => c.Book)
@@ -56,7 +56,7 @@ public class LibraryDbContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<Loan>(e =>
         {
-            e.Property(l => l.Status).HasConversion<string>().HasMaxLength(20);
+            e.Property(l => l.Status).HasConversion<string>().HasMaxLength(20).IsConcurrencyToken();
 
             e.HasIndex(l => new { l.MemberId, l.Status });
             e.HasIndex(l => new { l.Status, l.DueDate });
