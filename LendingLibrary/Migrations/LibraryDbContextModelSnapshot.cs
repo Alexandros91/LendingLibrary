@@ -72,6 +72,12 @@ namespace LendingLibrary.Migrations
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<DateTime?>("ReviewedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ReviewedById")
+                        .HasColumnType("varchar(255)");
+
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("longtext");
 
@@ -90,6 +96,8 @@ namespace LendingLibrary.Migrations
                     b.HasIndex("NormalizedUserName")
                         .IsUnique()
                         .HasDatabaseName("UserNameIndex");
+
+                    b.HasIndex("ReviewedById");
 
                     b.ToTable("AspNetUsers", (string)null);
                 });
@@ -388,6 +396,16 @@ namespace LendingLibrary.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("LendingLibrary.Models.ApplicationUser", b =>
+                {
+                    b.HasOne("LendingLibrary.Models.ApplicationUser", "ReviewedBy")
+                        .WithMany()
+                        .HasForeignKey("ReviewedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("ReviewedBy");
                 });
 
             modelBuilder.Entity("LendingLibrary.Models.BookCopy", b =>

@@ -20,6 +20,11 @@ public class LibraryDbContext : IdentityDbContext<ApplicationUser>
         modelBuilder.Entity<ApplicationUser>(e =>
         {
             e.Property(u => u.ApprovalStatus).HasConversion<string>().HasMaxLength(20);
+
+            e.HasOne(u => u.ReviewedBy)
+             .WithMany()
+             .HasForeignKey(u => u.ReviewedById)
+             .OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<Member>(e =>

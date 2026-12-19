@@ -6,7 +6,15 @@ using LendingLibrary.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddRazorPages();
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy(Policies.AdminOnly, policy => policy.RequireRole(Roles.Admin));
+});
+
+builder.Services.AddRazorPages(options =>
+{
+    options.Conventions.AuthorizeFolder("/Admin", Policies.AdminOnly);
+});
 
 var connectionString = builder.Configuration.GetConnectionString("LibraryDb")
     ?? throw new InvalidOperationException(
@@ -37,6 +45,8 @@ builder.Services.Configure<LibrarySettings>(
     builder.Configuration.GetSection(LibrarySettings.SectionName));
 
 builder.Services.AddScoped<LoanService>();
+
+builder.Services.AddScoped<MemberApprovalService>();
 
 var app = builder.Build();
 

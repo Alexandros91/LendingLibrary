@@ -7,3 +7,8 @@ public static class Roles
 
     public static readonly string[] All = { Admin, User };
 }
+
+public static class Policies
+{
+    public const string AdminOnly = "AdminOnly";
+}

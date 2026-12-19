@@ -1,0 +1,48 @@
+﻿@page
+@model LendingLibrary.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Διαχείριση";
+}
+
+<h1 class="mb-4">Διαχείριση</h1>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+    <div class="col">
+        <div class="card h-100 border-warning">
+            <div class="card-body">
+                <div class="display-6">@Model.PendingMembers</div>
+                <div class="text-muted">Λογαριασμοί σε αναμονή</div>
+            </div>
+            <div class="card-footer bg-transparent">
+                <a asp-page="./Members">Έλεγχος μελών &rarr;</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="display-6">@Model.PendingRequests</div>
+                <div class="text-muted">Αιτήματα δανεισμού</div>
+            </div>
+            <div class="card-footer bg-transparent text-muted small">Στο βήμα 10β</div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="display-6">@Model.ActiveLoans</div>
+                <div class="text-muted">Ενεργοί δανεισμοί</div>
+            </div>
+            <div class="card-footer bg-transparent text-muted small">Στο βήμα 10β</div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 @(Model.OverdueLoans > 0 ? "border-danger" : "")">
+            <div class="card-body">
+                <div class="display-6 @(Model.OverdueLoans > 0 ? "text-danger" : "")">@Model.OverdueLoans</div>
+                <div class="text-muted">Σε καθυστέρηση</div>
+            </div>
+            <div class="card-footer bg-transparent text-muted small">Στο βήμα 10β</div>
+        </div>
+    </div>
+</div>

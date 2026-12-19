@@ -7,8 +7,8 @@
     {
         @if (User.IsInRole(Roles.Admin))
         {
-            <li class="nav-item d-flex align-items-center me-2">
-                <span class="badge bg-dark">Admin</span>
+            <li class="nav-item">
+                <a class="nav-link text-dark fw-semibold" asp-page="/Admin/Index">Διαχείριση</a>
             </li>
         }
         <li class="nav-item">

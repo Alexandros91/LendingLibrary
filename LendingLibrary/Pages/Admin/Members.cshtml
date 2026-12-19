@@ -1,0 +1,114 @@
+﻿@page
+@model LendingLibrary.Pages.Admin.MembersModel
+@{
+    ViewData["Title"] = "Μέλη";
+    var tabs = new[] { ApprovalStatus.Pending, ApprovalStatus.Approved, ApprovalStatus.Rejected };
+}
+
+<nav class="mb-3">
+    <a asp-page="./Index">&larr; Διαχείριση</a>
+</nav>
+
+<h1 class="mb-4">Μέλη</h1>
+
+<ul class="nav nav-tabs mb-3">
+    @foreach (var tab in tabs)
+    {
+        <li class="nav-item">
+            <a class="nav-link @(tab == Model.CurrentStatus ? "active" : "")"
+               asp-page="./Members" asp-route-Status="@tab">
+                @tab.GetDisplayName()
+                <span class="badge @tab.BadgeClass() ms-1">@Model.Counts.GetValueOrDefault(tab)</span>
+            </a>
+        </li>
+    }
+</ul>
+
+@if (Model.Members.Count == 0)
+{
+    <p class="text-muted">Δεν υπάρχουν λογαριασμοί σε αυτή την κατάσταση.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Μέλος</th>
+                <th>Στοιχεία επικοινωνίας</th>
+                <th>Εγγραφή</th>
+                <th>Τελευταίος έλεγχος</th>
+                <th class="text-end">Ενέργειες</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Model.Members)
+            {
+                <tr>
+                    <td>
+                        @if (m.FullName is not null)
+                        {
+                            <strong>@m.FullName</strong><br />
+                        }
+                        else
+                        {
+                            <em class="text-muted">χωρίς προφίλ</em><br />
+                        }
+                        <small class="text-muted">@m.Email</small>
+                        @if (m.ActiveLoans > 0)
+                        {
+                            <br /><span class="badge bg-primary">@m.ActiveLoans ενεργοί δανεισμοί</span>
+                        }
+                    </td>
+                    <td>
+                        <small>
+                            @(m.Address ?? "—")<br />
+                            @(m.Phone ?? "—")
+                        </small>
+                        @if (!m.IsProfileComplete)
+                        {
+                            <br /><span class="badge bg-warning text-dark">Ελλιπές προφίλ</span>
+                        }
+                    </td>
+                    <td><small>@m.CreatedAt.ToLibraryDate()</small></td>
+                    <td>
+                        <small>
+                            @if (m.ReviewedAt is DateTime reviewed)
+                            {
+                                @reviewed.ToLibraryDate()
+                                <br />
+                                <span class="text-muted">από @m.ReviewedByEmail</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">—</span>
+                            }
+                        </small>
+                    </td>
+                    <td class="text-end text-nowrap">
+                        @if (m.Status != ApprovalStatus.Approved)
+                        {
+                            <form method="post" asp-page-handler="Approve"
+                                  asp-route-userId="@m.UserId" asp-route-Status="@Model.CurrentStatus" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success"
+                                        disabled="@(!m.IsProfileComplete)"
+                                        title="@(m.IsProfileComplete ? "" : "Το προφίλ πρέπει να είναι πλήρες")">
+                                    @(m.Status == ApprovalStatus.Rejected ? "Επανενεργοποίηση" : "Έγκριση")
+                                </button>
+                            </form>
+                        }
+                        @if (m.Status != ApprovalStatus.Rejected)
+                        {
+                            <form method="post" asp-page-handler="Reject"
+                                  asp-route-userId="@m.UserId" asp-route-Status="@Model.CurrentStatus" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('Να απορριφθεί ο λογαριασμός @m.Email; Τα εκκρεμή αιτήματά του θα απορριφθούν.');">
+                                    @(m.Status == ApprovalStatus.Approved ? "Απενεργοποίηση" : "Απόρριψη")
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
