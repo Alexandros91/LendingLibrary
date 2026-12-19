@@ -32,6 +32,10 @@
     </div>
 
     <div class="col-md-4">
+        @if (!string.IsNullOrWhiteSpace(Model.Book.CoverUrl))
+        {
+            <img src="@Model.Book.CoverUrl" alt="Εξώφυλλο: @Model.Book.Title" class="img-fluid rounded shadow-sm mb-3" />
+        }
         <div class="card">
             <div class="card-body">
                 @if (!Model.IsSignedIn)

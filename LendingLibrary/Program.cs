@@ -48,6 +48,15 @@ builder.Services.AddScoped<LoanService>();
 
 builder.Services.AddScoped<MemberApprovalService>();
 
+builder.Services.AddScoped<BookService>();
+
+builder.Services.AddHttpClient<OpenLibraryClient>(client =>
+{
+    client.BaseAddress = new Uri("https://openlibrary.org/");
+    client.Timeout = TimeSpan.FromSeconds(10);
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("LendingLibrary/1.0 (learning project)");
+});
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())

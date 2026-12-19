@@ -1,0 +1,94 @@
+﻿@page "{id:int?}"
+@model LendingLibrary.Pages.Admin.Books.EditModel
+@{
+    ViewData["Title"] = Model.IsNew ? "Νέο βιβλίο" : "Επεξεργασία βιβλίου";
+}
+
+<nav class="mb-3">
+    <a asp-page="./Index">&larr; Βιβλία</a>
+</nav>
+
+<h1 class="mb-4">@ViewData["Title"]</h1>
+
+<div class="row">
+    <div class="col-lg-8">
+        <form method="post" asp-route-id="@Model.BookId">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            @if (Model.LookupMessage is { } msg)
+            {
+                <div class="alert @msg.CssClass">@msg.Text</div>
+            }
+
+            <div class="mb-3">
+                <label asp-for="Input.Isbn" class="form-label"></label>
+                <div class="input-group">
+                    <input asp-for="Input.Isbn" class="form-control font-monospace" inputmode="numeric" maxlength="13" />
+                    <button type="submit" asp-page-handler="Lookup" formnovalidate class="btn btn-outline-secondary">
+                        Συμπλήρωση από ISBN
+                    </button>
+                </div>
+                <span asp-validation-for="Input.Isbn" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Title" class="form-label"></label>
+                <input asp-for="Input.Title" class="form-control" />
+                <span asp-validation-for="Input.Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Author" class="form-label"></label>
+                <input asp-for="Input.Author" class="form-control" />
+                <span asp-validation-for="Input.Author" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Input.PublishedYear" class="form-label"></label>
+                    <input asp-for="Input.PublishedYear" class="form-control" />
+                    <span asp-validation-for="Input.PublishedYear" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Input.Genre" class="form-label"></label>
+                    <select asp-for="Input.Genre" asp-items="Html.GetEnumSelectList<Genre>()" class="form-select"></select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Description" class="form-label"></label>
+                <textarea asp-for="Input.Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Input.Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.CoverUrl" class="form-label"></label>
+                <input asp-for="Input.CoverUrl" class="form-control" />
+                <span asp-validation-for="Input.CoverUrl" class="text-danger"></span>
+            </div>
+
+            @if (Model.IsNew)
+            {
+                <div class="mb-3" style="max-width: 200px">
+                    <label asp-for="Input.InitialCopies" class="form-label"></label>
+                    <input asp-for="Input.InitialCopies" class="form-control" />
+                    <span asp-validation-for="Input.InitialCopies" class="text-danger"></span>
+                </div>
+            }
+
+            <button type="submit" asp-page-handler="Save" class="btn btn-primary">Αποθήκευση</button>
+            <a asp-page="./Index" class="btn btn-link">Άκυρο</a>
+        </form>
+    </div>
+
+    <div class="col-lg-4">
+        @if (!string.IsNullOrWhiteSpace(Model.Input.CoverUrl))
+        {
+            <img src="@Model.Input.CoverUrl" alt="Εξώφυλλο" class="img-fluid rounded shadow-sm" />
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

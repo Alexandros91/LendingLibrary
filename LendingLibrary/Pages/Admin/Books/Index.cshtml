@@ -1,0 +1,63 @@
+﻿@page
+@model LendingLibrary.Pages.Admin.Books.IndexModel
+@{
+    ViewData["Title"] = "Βιβλία";
+}
+
+<nav class="mb-3">
+    <a asp-page="../Index">&larr; Διαχείριση</a>
+</nav>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Βιβλία</h1>
+    <a asp-page="./Edit" class="btn btn-primary">+ Νέο βιβλίο</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-8">
+        <input asp-for="Search" class="form-control" placeholder="Τίτλος, συγγραφέας ή ISBN..." />
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-primary">Αναζήτηση</button>
+    </div>
+</form>
+
+<table class="table align-middle">
+    <thead>
+        <tr>
+            <th>Βιβλίο</th>
+            <th>ISBN</th>
+            <th>Είδος</th>
+            <th>Αντίτυπα</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var b in Model.Books)
+        {
+            <tr class="@(b.IsActive ? "" : "table-secondary")">
+                <td>
+                    <strong>@b.Title</strong>
+                    @if (!b.IsActive)
+                    {
+                        <span class="badge bg-secondary ms-1">Αποσυρμένο</span>
+                    }
+                    <br /><small class="text-muted">@b.Author</small>
+                </td>
+                <td><small class="font-monospace">@b.Isbn</small></td>
+                <td><small>@b.Genre.GetDisplayName()</small></td>
+                <td>
+                    <span class="badge bg-success" title="Διαθέσιμα">@b.Available</span>
+                    <span class="badge bg-primary" title="Δανεισμένα">@b.OnLoan</span>
+                    @if (b.Lost > 0)
+                    {
+                        <span class="badge bg-danger" title="Χαμένα">@b.Lost</span>
+                    }
+                </td>
+                <td class="text-end">
+                    <a asp-page="./Edit" asp-route-id="@b.Id" class="btn btn-sm btn-outline-secondary">Επεξεργασία</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
