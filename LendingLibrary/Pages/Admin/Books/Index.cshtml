@@ -54,8 +54,27 @@
                         <span class="badge bg-danger" title="Χαμένα">@b.Lost</span>
                     }
                 </td>
-                <td class="text-end">
+                <td class="text-end text-nowrap">
                     <a asp-page="./Edit" asp-route-id="@b.Id" class="btn btn-sm btn-outline-secondary">Επεξεργασία</a>
+                    <a asp-page="./Copies" asp-route-id="@b.Id" class="btn btn-sm btn-outline-secondary">Αντίτυπα</a>
+
+                    @if (b.IsActive)
+                    {
+                        <form method="post" asp-page-handler="Withdraw"
+                              asp-route-bookId="@b.Id" asp-route-Search="@Model.Search" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Να αποσυρθεί το «@b.Title» από τον κατάλογο; Τα εκκρεμή αιτήματα θα απορριφθούν.');">
+                                Απόσυρση
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form method="post" asp-page-handler="Restore"
+                              asp-route-bookId="@b.Id" asp-route-Search="@Model.Search" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-success">Επαναφορά</button>
+                        </form>
+                    }
                 </td>
             </tr>
         }

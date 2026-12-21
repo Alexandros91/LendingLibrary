@@ -76,7 +76,7 @@ public class EditModel : PageModel
     {
         BookId = id;
         if (id is null)
-            return Page();   // νέο βιβλίο: κενή φόρμα
+            return Page();
 
         var book = await _db.Books.AsNoTracking().FirstOrDefaultAsync(b => b.Id == id);
         if (book is null)

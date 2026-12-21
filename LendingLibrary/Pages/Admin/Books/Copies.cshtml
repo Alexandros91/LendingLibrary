@@ -1,0 +1,79 @@
+﻿@page "{id:int}"
+@model LendingLibrary.Pages.Admin.Books.CopiesModel
+@{
+    ViewData["Title"] = $"Αντίτυπα: {Model.Title}";
+}
+
+<nav class="mb-3">
+    <a asp-page="./Index">&larr; Βιβλία</a>
+</nav>
+
+<h1 class="mb-1">@Model.Title</h1>
+<p class="text-muted mb-4">
+    Αντίτυπα
+    @if (!Model.IsActive)
+    {
+        <span class="badge bg-secondary ms-1">Αποσυρμένο βιβλίο</span>
+    }
+</p>
+
+<form method="post" asp-page-handler="Add" asp-route-id="@Model.BookId" class="row g-2 align-items-end mb-4" style="max-width: 420px">
+    <div class="col">
+        <label for="count" class="form-label">Νέα αντίτυπα</label>
+        <input id="count" name="count" type="number" min="1" max="20" value="1" class="form-control" required />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">+ Προσθήκη</button>
+    </div>
+</form>
+
+<table class="table align-middle">
+    <thead>
+        <tr>
+            <th>Κωδικός</th>
+            <th>Κατάσταση</th>
+            <th>Τώρα το έχει</th>
+            <th>Δανεισμοί συνολικά</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model.Copies)
+        {
+            <tr class="@(c.Status == CopyStatus.Lost ? "table-danger" : "")">
+                <td class="font-monospace">@c.InventoryCode</td>
+                <td><span class="badge @c.Status.BadgeClass()">@c.Status.GetDisplayName()</span></td>
+                <td>
+                    @if (c.BorrowerName is not null)
+                    {
+                        @c.BorrowerName
+                        <br />
+                        <small class="text-muted">έως @c.DueDate.ToLibraryDate()</small>
+                    }
+                    else
+                    {
+                        <span class="text-muted">—</span>
+                    }
+                </td>
+                <td>@c.TimesLoaned</td>
+                <td class="text-end">
+                    @if (c.Status == CopyStatus.Available)
+                    {
+                        <form method="post" asp-page-handler="Lost" asp-route-id="@Model.BookId" asp-route-copyId="@c.Id">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Να καταχωριστεί το @c.InventoryCode ως χαμένο;');">
+                                Χάθηκε
+                            </button>
+                        </form>
+                    }
+                    else if (c.Status == CopyStatus.Lost)
+                    {
+                        <form method="post" asp-page-handler="Found" asp-route-id="@Model.BookId" asp-route-copyId="@c.Id">
+                            <button type="submit" class="btn btn-sm btn-outline-success">Βρέθηκε</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

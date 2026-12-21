@@ -3,14 +3,20 @@ using LendingLibrary.Enums;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using LendingLibrary.Services;
 
 namespace LendingLibrary.Pages.Admin.Books;
 
 public class IndexModel : PageModel
 {
     private readonly LibraryDbContext _db;
+    private readonly BookService _books;
 
-    public IndexModel(LibraryDbContext db) => _db = db;
+    public IndexModel(LibraryDbContext db, BookService books)
+    {
+        _db = db;
+        _books = books;
+    }
 
     [BindProperty(SupportsGet = true)]
     public string? Search { get; set; }
@@ -19,7 +25,7 @@ public class IndexModel : PageModel
 
     public async Task OnGetAsync()
     {
-        var query = _db.Books.AsNoTracking();   // ΚΑΙ τα αποσυρμένα: ο admin πρέπει να τα βλέπει
+        var query = _db.Books.AsNoTracking();
 
         if (!string.IsNullOrWhiteSpace(Search))
         {
@@ -35,6 +41,28 @@ public class IndexModel : PageModel
                 b.Copies.Count(c => c.Status == CopyStatus.OnLoan),
                 b.Copies.Count(c => c.Status == CopyStatus.Lost)))
             .ToListAsync();
+    }
+
+    public async Task<IActionResult> OnPostWithdrawAsync(int bookId)
+    {
+        var result = await _books.WithdrawAsync(bookId);
+        ShowResult(result, "Το βιβλίο αποσύρθηκε από τον κατάλογο.");
+        return RedirectToPage(new { Search });
+    }
+
+    public async Task<IActionResult> OnPostRestoreAsync(int bookId)
+    {
+        var result = await _books.RestoreAsync(bookId);
+        ShowResult(result, "Το βιβλίο επέστρεψε στον κατάλογο.");
+        return RedirectToPage(new { Search });
+    }
+
+    private void ShowResult(ServiceResult result, string successMessage)
+    {
+        if (result.Success)
+            TempData["Success"] = successMessage;
+        else
+            TempData["Error"] = result.Error;
     }
 
     public record BookRow(

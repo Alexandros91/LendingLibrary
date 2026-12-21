@@ -11,15 +11,15 @@ public record BookData(
 
 public class BookService
 {
-    private const int MaxInitialCopies = 20;
+    private const int MaxCopiesPerAction = 20;
     private readonly LibraryDbContext _db;
 
     public BookService(LibraryDbContext db) => _db = db;
 
     public async Task<ServiceResult> CreateAsync(BookData data, int initialCopies)
     {
-        if (initialCopies < 1 || initialCopies > MaxInitialCopies)
-            return ServiceResult.Fail($"Τα αρχικά αντίτυπα πρέπει να είναι από 1 έως {MaxInitialCopies}.");
+        if (initialCopies < 1 || initialCopies > MaxCopiesPerAction)
+            return ServiceResult.Fail($"Τα αρχικά αντίτυπα πρέπει να είναι από 1 έως {MaxCopiesPerAction}.");
 
         if (await _db.Books.AnyAsync(b => b.Isbn == data.Isbn))
             return ServiceResult.Fail("Υπάρχει ήδη βιβλίο με αυτό το ISBN.");
@@ -48,6 +48,90 @@ public class BookService
         return await TrySaveAsync();
     }
 
+    public async Task<ServiceResult> WithdrawAsync(int bookId)
+    {
+        var book = await _db.Books.FirstOrDefaultAsync(b => b.Id == bookId);
+        if (book is null)
+            return ServiceResult.Fail("Το βιβλίο δεν βρέθηκε.");
+
+        if (!book.IsActive)
+            return ServiceResult.Fail("Το βιβλίο είναι ήδη αποσυρμένο.");
+
+        if (await _db.Loans.AnyAsync(l => l.BookId == bookId && l.Status == LoanStatus.Active))
+            return ServiceResult.Fail("Δεν μπορεί να αποσυρθεί όσο υπάρχουν δανεισμένα αντίτυπα. Περίμενε να επιστραφούν.");
+
+        book.IsActive = false;
+
+        var pendingLoans = await _db.Loans
+            .Where(l => l.BookId == bookId && l.Status == LoanStatus.Pending)
+            .ToListAsync();
+
+        foreach (var loan in pendingLoans)
+        {
+            loan.Status = LoanStatus.Rejected;
+            loan.AdminNote = "Το βιβλίο αποσύρθηκε από τη βιβλιοθήκη.";
+        }
+
+        return await TrySaveAsync();
+    }
+
+    public async Task<ServiceResult> RestoreAsync(int bookId)
+    {
+        var book = await _db.Books.FirstOrDefaultAsync(b => b.Id == bookId);
+        if (book is null)
+            return ServiceResult.Fail("Το βιβλίο δεν βρέθηκε.");
+
+        if (book.IsActive)
+            return ServiceResult.Fail("Το βιβλίο είναι ήδη ενεργό.");
+
+        book.IsActive = true;
+        return await TrySaveAsync();
+    }
+
+    public async Task<ServiceResult> AddCopiesAsync(int bookId, int count)
+    {
+        if (count < 1 || count > MaxCopiesPerAction)
+            return ServiceResult.Fail($"Μπορείς να προσθέσεις από 1 έως {MaxCopiesPerAction} αντίτυπα τη φορά.");
+
+        if (!await _db.Books.AnyAsync(b => b.Id == bookId))
+            return ServiceResult.Fail("Το βιβλίο δεν βρέθηκε.");
+
+        var nextNumber = await NextCopyNumberAsync();
+        for (int i = 0; i < count; i++)
+            _db.BookCopies.Add(new BookCopy { BookId = bookId, InventoryCode = FormatCode(nextNumber + i) });
+
+        return await TrySaveAsync();
+    }
+
+    public async Task<ServiceResult> MarkLostAsync(int copyId)
+    {
+        var copy = await _db.BookCopies.FirstOrDefaultAsync(c => c.Id == copyId);
+        if (copy is null)
+            return ServiceResult.Fail("Το αντίτυπο δεν βρέθηκε.");
+
+        if (copy.Status == CopyStatus.OnLoan)
+            return ServiceResult.Fail("Το αντίτυπο είναι δανεισμένο. Καταχώρισε πρώτα την επιστροφή του.");
+
+        if (copy.Status == CopyStatus.Lost)
+            return ServiceResult.Fail("Το αντίτυπο είναι ήδη καταχωρισμένο ως χαμένο.");
+
+        copy.Status = CopyStatus.Lost;
+        return await TrySaveAsync();
+    }
+
+    public async Task<ServiceResult> MarkFoundAsync(int copyId)
+    {
+        var copy = await _db.BookCopies.FirstOrDefaultAsync(c => c.Id == copyId);
+        if (copy is null)
+            return ServiceResult.Fail("Το αντίτυπο δεν βρέθηκε.");
+
+        if (copy.Status != CopyStatus.Lost)
+            return ServiceResult.Fail("Μόνο ένα χαμένο αντίτυπο μπορεί να καταχωριστεί ως «βρέθηκε».");
+
+        copy.Status = CopyStatus.Available;
+        return await TrySaveAsync();
+    }
+
     private static void Apply(Book book, BookData data)
     {
         book.Title = data.Title.Trim();
@@ -59,7 +143,7 @@ public class BookService
         book.CoverUrl = string.IsNullOrWhiteSpace(data.CoverUrl) ? null : data.CoverUrl.Trim();
     }
 
-    internal async Task<int> NextCopyNumberAsync()
+    private async Task<int> NextCopyNumberAsync()
     {
         var lastCode = await _db.BookCopies
             .OrderByDescending(c => c.InventoryCode)
@@ -71,7 +155,7 @@ public class BookService
             : 1;
     }
 
-    internal static string FormatCode(int number) => $"LIB-{number:D5}";
+    private static string FormatCode(int number) => $"LIB-{number:D5}";
 
     private async Task<ServiceResult> TrySaveAsync()
     {
@@ -79,6 +163,10 @@ public class BookService
         {
             await _db.SaveChangesAsync();
             return ServiceResult.Ok();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return ServiceResult.Fail("Τα δεδομένα άλλαξαν στο μεταξύ από άλλη ενέργεια. Ανανέωσε τη σελίδα και δοκίμασε ξανά.");
         }
         catch (DbUpdateException)
         {
