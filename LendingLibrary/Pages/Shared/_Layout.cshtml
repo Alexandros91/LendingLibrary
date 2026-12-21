@@ -23,9 +23,6 @@
                         @if (!User.IsInRole(Roles.Admin))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-page="/Index">Αρχική</a>
-                            </li>
-                            <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-page="/Books/Index">Κατάλογος</a>
                             </li>
                         }
