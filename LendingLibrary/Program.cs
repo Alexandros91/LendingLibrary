@@ -9,11 +9,14 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy(Policies.AdminOnly, policy => policy.RequireRole(Roles.Admin));
+    options.AddPolicy(Policies.MemberOnly, policy => policy.RequireRole(Roles.User));
 });
 
 builder.Services.AddRazorPages(options =>
 {
     options.Conventions.AuthorizeFolder("/Admin", Policies.AdminOnly);
+    options.Conventions.AuthorizePage("/Profile", Policies.MemberOnly);
+    options.Conventions.AuthorizePage("/MyLoans", Policies.MemberOnly);
 });
 
 var connectionString = builder.Configuration.GetConnectionString("LibraryDb")
@@ -49,6 +52,8 @@ builder.Services.AddScoped<LoanService>();
 builder.Services.AddScoped<MemberApprovalService>();
 
 builder.Services.AddScoped<BookService>();
+
+builder.Services.AddScoped<AdminSummaryService>();
 
 builder.Services.AddHttpClient<OpenLibraryClient>(client =>
 {

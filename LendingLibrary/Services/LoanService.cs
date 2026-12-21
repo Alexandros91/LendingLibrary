@@ -29,6 +29,13 @@ public class LoanService
         if (approval != ApprovalStatus.Approved)
             return ServiceResult.Fail("Ο λογαριασμός σου δεν έχει εγκριθεί ακόμα από τη βιβλιοθήκη.");
 
+        var isAdmin = await _db.UserRoles.AnyAsync(ur =>
+            ur.UserId == userId &&
+            _db.Roles.Any(r => r.Id == ur.RoleId && r.Name == Roles.Admin));
+
+        if (isAdmin)
+            return ServiceResult.Fail("Οι λογαριασμοί διαχειριστή δεν δανείζονται βιβλία.");
+
         var member = await _db.Members
             .Where(m => m.UserId == userId)
             .Select(m => new { m.Id, m.Address, Phone = m.User!.PhoneNumber })

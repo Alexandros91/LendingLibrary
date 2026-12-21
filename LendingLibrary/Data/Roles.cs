@@ -11,4 +11,5 @@ public static class Roles
 public static class Policies
 {
     public const string AdminOnly = "AdminOnly";
+    public const string MemberOnly = "MemberOnly";
 }

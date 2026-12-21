@@ -4,19 +4,7 @@
     ViewData["Title"] = "Ενεργοί δανεισμοί";
 }
 
-<nav class="mb-3">
-    <a asp-page="./Index">&larr; Διαχείριση</a>
-</nav>
-
 <h1 class="mb-4">Ενεργοί δανεισμοί</h1>
-
-<div class="btn-group mb-3">
-    <a asp-page="./Loans" class="btn btn-outline-secondary @(!Model.OverdueOnly ? "active" : "")">Όλοι</a>
-    <a asp-page="./Loans" asp-route-OverdueOnly="true"
-       class="btn btn-outline-danger @(Model.OverdueOnly ? "active" : "")">
-        Μόνο καθυστερημένοι <span class="badge bg-danger ms-1">@Model.OverdueCount</span>
-    </a>
-</div>
 
 @if (Model.Loans.Count == 0)
 {

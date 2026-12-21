@@ -1,0 +1,76 @@
+﻿@inject LendingLibrary.Services.AdminSummaryService Summary
+@{
+    Layout = "_Layout";
+
+    var page = ViewContext.RouteData.Values["page"]?.ToString() ?? string.Empty;
+    var overdueOnly = string.Equals(Context.Request.Query["OverdueOnly"], "true", StringComparison.OrdinalIgnoreCase);
+
+    var section = page switch
+    {
+        _ when page.StartsWith("/Admin/Books") => "books",
+        "/Admin/Members" => "members",
+        "/Admin/Requests" or "/Admin/Loans" => "loans",
+        _ => "overview"
+    };
+
+    var counts = await Summary.GetCountsAsync();
+}
+
+<h2 class="h4 mb-3">
+    <a asp-page="/Admin/Index" class="text-decoration-none text-dark">Διαχείριση</a>
+</h2>
+
+<ul class="nav nav-tabs mb-4">
+    <li class="nav-item">
+        <a class="nav-link @(section == "books" ? "active" : "")" asp-page="/Admin/Books/Index">Βιβλία</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(section == "members" ? "active" : "")" asp-page="/Admin/Members">
+            Μέλη
+            @if (counts.PendingMembers > 0)
+            {
+                <span class="badge bg-warning text-dark ms-1" title="Λογαριασμοί σε αναμονή">@counts.PendingMembers</span>
+            }
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(section == "loans" ? "active" : "")" asp-page="/Admin/Requests">
+            Δανεισμοί
+            @if (counts.PendingRequests > 0)
+            {
+                <span class="badge bg-warning text-dark ms-1" title="Αιτήματα σε εκκρεμότητα">@counts.PendingRequests</span>
+            }
+            @if (counts.OverdueLoans > 0)
+            {
+                <span class="badge bg-danger ms-1" title="Σε καθυστέρηση">@counts.OverdueLoans</span>
+            }
+        </a>
+    </li>
+</ul>
+
+@if (section == "loans")
+{
+    <ul class="nav nav-pills mb-4">
+        <li class="nav-item">
+            <a class="nav-link @(page == "/Admin/Requests" ? "active" : "")" asp-page="/Admin/Requests">
+                Αιτήματα <span class="badge bg-light text-dark ms-1">@counts.PendingRequests</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @(page == "/Admin/Loans" && !overdueOnly ? "active" : "")" asp-page="/Admin/Loans">
+                Ενεργοί <span class="badge bg-light text-dark ms-1">@counts.ActiveLoans</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @(page == "/Admin/Loans" && overdueOnly ? "active" : "")" asp-page="/Admin/Loans" asp-route-OverdueOnly="true">
+                Καθυστερημένοι <span class="badge bg-light text-dark ms-1">@counts.OverdueLoans</span>
+            </a>
+        </li>
+    </ul>
+}
+
+@RenderBody()
+
+@section Scripts {
+    @RenderSection("Scripts", required: false)
+}

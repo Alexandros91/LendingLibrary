@@ -38,30 +38,38 @@
         }
         <div class="card">
             <div class="card-body">
-                @if (!Model.IsSignedIn)
+                @if (User.IsInRole(Roles.Admin))
                 {
-                    <a asp-page="/Account/Login"
-                       asp-route-returnUrl="@Url.Page("/Books/Details", new { id = Model.Book.Id })"
-                       class="btn btn-outline-primary w-100">Σύνδεση για δανεισμό</a>
-                }
-                else if (Model.MyLoanStatus is LoanStatus status)
-                {
-                    <button class="btn btn-secondary w-100" disabled>
-                        @(status == LoanStatus.Active ? "Το έχεις δανειστεί" : "Έχεις ήδη κάνει αίτημα")
-                    </button>
-                    <a asp-page="/MyLoans" class="d-block text-center mt-2 small">Οι δανεισμοί μου</a>
-                }
-                else if (Model.AvailableCopies == 0)
-                {
-                    <button class="btn btn-secondary w-100" disabled>Μη διαθέσιμο</button>
+                    <a asp-page="/Admin/Books/Copies" asp-route-id="@Model.Book.Id" class="btn btn-outline-primary w-100 mb-2">Διαχείριση αντιτύπων</a>
+                    <a asp-page="/Admin/Books/Edit" asp-route-id="@Model.Book.Id" class="btn btn-outline-secondary w-100">Επεξεργασία βιβλίου</a>
                 }
                 else
                 {
-                    <form method="post" asp-page-handler="Borrow" asp-route-id="@Model.Book.Id">
-                        <button type="submit" class="btn btn-primary w-100">
-                            @(Model.LastReturnedAt is null ? "Δανείσου" : "Δανείσου ξανά")
+                    @if (!Model.IsSignedIn)
+                    {
+                        <a asp-page="/Account/Login"
+                        asp-route-returnUrl="@Url.Page("/Books/Details", new { id = Model.Book.Id })"
+                        class="btn btn-outline-primary w-100">Σύνδεση για δανεισμό</a>
+                    }
+                    else if (Model.MyLoanStatus is LoanStatus status)
+                    {
+                        <button class="btn btn-secondary w-100" disabled>
+                            @(status == LoanStatus.Active ? "Το έχεις δανειστεί" : "Έχεις ήδη κάνει αίτημα")
                         </button>
-                    </form>
+                        <a asp-page="/MyLoans" class="d-block text-center mt-2 small">Οι δανεισμοί μου</a>
+                    }
+                    else if (Model.AvailableCopies == 0)
+                    {
+                        <button class="btn btn-secondary w-100" disabled>Μη διαθέσιμο</button>
+                    }
+                    else
+                    {
+                        <form method="post" asp-page-handler="Borrow" asp-route-id="@Model.Book.Id">
+                            <button type="submit" class="btn btn-primary w-100">
+                                @(Model.LastReturnedAt is null ? "Δανείσου" : "Δανείσου ξανά")
+                            </button>
+                        </form>
+                    }
                 }
 
                 @if (Model.LastReturnedAt is DateTime lastReturned)

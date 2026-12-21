@@ -1,28 +1,18 @@
-using LendingLibrary.Data;
-using LendingLibrary.Enums;
+using LendingLibrary.Services;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 
 namespace LendingLibrary.Pages.Admin;
 
 public class IndexModel : PageModel
 {
-    private readonly LibraryDbContext _db;
+    private readonly AdminSummaryService _summary;
 
-    public IndexModel(LibraryDbContext db) => _db = db;
+    public IndexModel(AdminSummaryService summary) => _summary = summary;
 
-    public int PendingMembers { get; private set; }
-    public int PendingRequests { get; private set; }
-    public int ActiveLoans { get; private set; }
-    public int OverdueLoans { get; private set; }
+    public AdminCounts Counts { get; private set; } = null!;
 
     public async Task OnGetAsync()
     {
-        var now = DateTime.UtcNow;
-
-        PendingMembers = await _db.Users.CountAsync(u => u.ApprovalStatus == ApprovalStatus.Pending);
-        PendingRequests = await _db.Loans.CountAsync(l => l.Status == LoanStatus.Pending);
-        ActiveLoans = await _db.Loans.CountAsync(l => l.Status == LoanStatus.Active);
-        OverdueLoans = await _db.Loans.CountAsync(l => l.Status == LoanStatus.Active && l.DueDate < now);
+        Counts = await _summary.GetCountsAsync();
     }
 }

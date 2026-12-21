@@ -7,5 +7,12 @@
 <div class="text-center py-5">
     <h1 class="display-6">Δεν επιτρέπεται η πρόσβαση</h1>
     <p class="lead">Ο λογαριασμός σου δεν έχει δικαίωμα να δει αυτή τη σελίδα.</p>
-    <a asp-page="/Index" class="btn btn-outline-primary">Επιστροφή στην αρχική</a>
+    @if (User.IsInRole(Roles.Admin))
+    {
+        <a asp-page="/Admin/Index" class="btn btn-outline-primary">Επιστροφή στη διαχείριση</a>
+    }
+    else
+    {
+        <a asp-page="/Index" class="btn btn-outline-primary">Επιστροφή στην αρχική</a>
+    }
 </div>

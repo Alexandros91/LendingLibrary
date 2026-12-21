@@ -85,6 +85,14 @@ public class LoginModel : PageModel
 
         await _signInManager.SignInAsync(user, Input.RememberMe);
 
+        if (await _userManager.IsInRoleAsync(user, Roles.Admin))
+        {
+            if (Url.IsLocalUrl(returnUrl) && returnUrl!.StartsWith("/Admin", StringComparison.OrdinalIgnoreCase))
+                return LocalRedirect(returnUrl);
+
+            return RedirectToPage("/Admin/Index");
+        }
+
         var hasProfile = await _db.Members.AnyAsync(m => m.UserId == user.Id);
         if (!hasProfile)
         {
