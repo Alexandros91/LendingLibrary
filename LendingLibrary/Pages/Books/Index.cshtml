@@ -36,6 +36,10 @@ else
                     <div class="card-body">
                         <h5 class="card-title">@b.Title</h5>
                         <h6 class="card-subtitle mb-2 text-muted">@b.Author</h6>
+                        @if (Model.ReadBookIds.Contains(b.Id))
+                        {
+                            <span class="badge bg-info text-dark mb-2">✓ Το έχεις δανειστεί παλιότερα.</span>
+                        }
                         <p class="card-text small">
                             @b.Genre.GetDisplayName()
                             @if (b.Year.HasValue)

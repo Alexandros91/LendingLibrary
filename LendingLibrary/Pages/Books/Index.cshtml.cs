@@ -1,5 +1,7 @@
 using LendingLibrary.Data;
 using LendingLibrary.Enums;
+using LendingLibrary.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -10,10 +12,15 @@ public class IndexModel : PageModel
 {
     private const int PageSize = 6;
     private readonly LibraryDbContext _db;
+    private readonly UserManager<ApplicationUser> _userManager;
 
-    public IndexModel(LibraryDbContext db) => _db = db;
 
-    // ---------- Φίλτρα (έρχονται από το URL) ----------
+    public IndexModel(LibraryDbContext db, UserManager<ApplicationUser> userManager)
+    {
+        _db = db;
+        _userManager = userManager;
+    }
+
     [BindProperty(SupportsGet = true)]
     public string? Search { get; set; }
 
@@ -23,10 +30,10 @@ public class IndexModel : PageModel
     [BindProperty(SupportsGet = true, Name = "p")]
     public int CurrentPage { get; set; } = 1;
 
-    // ---------- Αποτελέσματα ----------
     public List<BookListItem> Books { get; private set; } = new();
     public int TotalCount { get; private set; }
     public int TotalPages { get; private set; }
+    public HashSet<int> ReadBookIds { get; private set; } = new();
 
     public async Task OnGetAsync()
     {
@@ -60,6 +67,22 @@ public class IndexModel : PageModel
                 b.Copies.Count(c => c.Status == CopyStatus.Available),
                 b.Copies.Count(c => c.Status != CopyStatus.Lost)))
             .ToListAsync();
+
+        var userId = _userManager.GetUserId(User);
+        if (userId is not null && Books.Count > 0)
+        {
+            var bookIds = Books.Select(b => b.Id).ToList();
+
+            var readIds = await _db.Loans
+                .Where(l => l.Member!.UserId == userId
+                         && l.Status == LoanStatus.Returned
+                         && bookIds.Contains(l.BookId))
+                .Select(l => l.BookId)
+                .Distinct()
+                .ToListAsync();
+
+            ReadBookIds = readIds.ToHashSet();
+        }
     }
 
     public record BookListItem(

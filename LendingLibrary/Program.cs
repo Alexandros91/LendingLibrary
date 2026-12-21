@@ -68,6 +68,12 @@ using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
 
+    if (app.Environment.IsDevelopment())
+    {
+        var db = services.GetRequiredService<LibraryDbContext>();
+        await db.Database.MigrateAsync();
+    }
+
     await IdentitySeeder.SeedRolesAndAdminAsync(services, app.Configuration);
 
     if (app.Environment.IsDevelopment())
@@ -75,12 +81,6 @@ using (var scope = app.Services.CreateScope())
         await IdentitySeeder.SeedDemoUsersAsync(services);
         await DbSeeder.SeedAsync(services.GetRequiredService<LibraryDbContext>());
     }
-}
-
-if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Error");
-    app.UseHsts();
 }
 
 app.UseHttpsRedirection();

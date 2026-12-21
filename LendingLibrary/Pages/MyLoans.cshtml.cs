@@ -50,7 +50,8 @@ public class MyLoansModel : PageModel
                 l.RequestedAt,
                 l.DueDate,
                 l.ReturnedAt,
-                l.AdminNote))
+                l.AdminNote,
+                l.Book!.IsActive))
             .ToListAsync();
 
         Current = loans.Where(l => l.Status is LoanStatus.Pending or LoanStatus.Active).ToList();
@@ -74,7 +75,7 @@ public class MyLoansModel : PageModel
 
     public record MyLoanItem(
         int Id, int BookId, string Title, string Author, LoanStatus Status,
-        DateTime RequestedAt, DateTime? DueDate, DateTime? ReturnedAt, string? AdminNote)
+        DateTime RequestedAt, DateTime? DueDate, DateTime? ReturnedAt, string? AdminNote, bool BookIsActive)
     {
         public bool IsOverdue => Status == LoanStatus.Active && DueDate < DateTime.UtcNow;
     }

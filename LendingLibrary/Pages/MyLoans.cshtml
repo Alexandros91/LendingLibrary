@@ -30,7 +30,14 @@ else
             {
                 <tr class="@(l.IsOverdue ? "table-danger" : "")">
                     <td>
-                        <a asp-page="/Books/Details" asp-route-id="@l.BookId">@l.Title</a><br />
+                        @if (l.BookIsActive)
+                        {
+                            <a asp-page="/Books/Details" asp-route-id="@l.BookId">@l.Title</a><br />
+                        }
+                        else
+                        {
+                            <span>@l.Title</span> <small class="text-muted">(αποσύρθηκε)</small><br />
+                        }
                         <small class="text-muted">@l.Author</small>
                     </td>
                     <td>
@@ -80,7 +87,16 @@ else
             @foreach (var l in Model.History)
             {
                 <tr>
-                    <td><a asp-page="/Books/Details" asp-route-id="@l.BookId">@l.Title</a></td>
+                    <td>
+                        @if (l.BookIsActive)
+                        {
+                            <a asp-page="/Books/Details" asp-route-id="@l.BookId">@l.Title</a>
+                        }
+                        else
+                        {
+                            <span>@l.Title</span> <small class="text-muted">(αποσύρθηκε)</small>
+                        }
+                    </td>
                     <td><span class="badge @l.Status.BadgeClass()">@l.Status.GetDisplayName()</span></td>
                     <td>@l.RequestedAt.ToLibraryDate()</td>
                     <td>@l.ReturnedAt.ToLibraryDate()</td>
