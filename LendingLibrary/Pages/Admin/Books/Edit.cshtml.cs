@@ -132,6 +132,17 @@ public class EditModel : PageModel
             return Page();
         }
 
+        var existingTitle = await _db.Books
+            .Where(b => b.Isbn == isbn && b.Id != id)
+            .Select(b => b.Title)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (existingTitle is not null)
+        {
+            LookupMessage = ($"Το ISBN υπάρχει ήδη στη βιβλιοθήκη: «{existingTitle}». Αν θέλεις περισσότερα αντίτυπα, πρόσθεσέ τα σε εκείνο το βιβλίο.", "alert-warning");
+            return Page();
+        }
+
         var result = await _openLibrary.LookupAsync(isbn, cancellationToken);
 
         switch (result.Status)
