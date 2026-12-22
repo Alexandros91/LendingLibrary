@@ -100,7 +100,7 @@ else
                     <td><span class="badge @l.Status.BadgeClass()">@l.Status.GetDisplayName()</span></td>
                     <td>@l.RequestedAt.ToLibraryDate()</td>
                     <td>@l.ReturnedAt.ToLibraryDate()</td>
-                    <td><small>@l.AdminNote</small></td>
+                    <td><small>@(string.IsNullOrEmpty(l.AdminNote) ? "" : L[l.AdminNote].Value)</small></td>
                 </tr>
             }
         </tbody>

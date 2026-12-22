@@ -2,6 +2,7 @@
 using LendingLibrary.Enums;
 using LendingLibrary.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace LendingLibrary.Services;
 
@@ -13,16 +14,21 @@ public class BookService
 {
     private const int MaxCopiesPerAction = 20;
     private readonly LibraryDbContext _db;
+    private readonly IStringLocalizer<SharedResource> _l;
 
-    public BookService(LibraryDbContext db) => _db = db;
+    public BookService(LibraryDbContext db, IStringLocalizer<SharedResource> localizer)
+    {
+        _db = db;
+        _l = localizer;
+    }
 
     public async Task<ServiceResult> CreateAsync(BookData data, int initialCopies)
     {
         if (initialCopies < 1 || initialCopies > MaxCopiesPerAction)
-            return ServiceResult.Fail($"Τα αρχικά αντίτυπα πρέπει να είναι από 1 έως {MaxCopiesPerAction}.");
+            return ServiceResult.Fail(_l["The initial number of copies must be between 1 and {0}.", MaxCopiesPerAction]);
 
         if (await _db.Books.AnyAsync(b => b.Isbn == data.Isbn))
-            return ServiceResult.Fail("Υπάρχει ήδη βιβλίο με αυτό το ISBN.");
+            return ServiceResult.Fail(_l["A book with this ISBN already exists."]);
 
         var book = new Book();
         Apply(book, data);
@@ -39,10 +45,10 @@ public class BookService
     {
         var book = await _db.Books.FirstOrDefaultAsync(b => b.Id == bookId);
         if (book is null)
-            return ServiceResult.Fail("Το βιβλίο δεν βρέθηκε.");
+            return ServiceResult.Fail(_l["Book not found."]);
 
         if (await _db.Books.AnyAsync(b => b.Isbn == data.Isbn && b.Id != bookId))
-            return ServiceResult.Fail("Υπάρχει ήδη άλλο βιβλίο με αυτό το ISBN.");
+            return ServiceResult.Fail(_l["Another book with this ISBN already exists."]);
 
         Apply(book, data);
         return await TrySaveAsync();
@@ -52,13 +58,13 @@ public class BookService
     {
         var book = await _db.Books.FirstOrDefaultAsync(b => b.Id == bookId);
         if (book is null)
-            return ServiceResult.Fail("Το βιβλίο δεν βρέθηκε.");
+            return ServiceResult.Fail(_l["Book not found."]);
 
         if (!book.IsActive)
-            return ServiceResult.Fail("Το βιβλίο είναι ήδη αποσυρμένο.");
+            return ServiceResult.Fail(_l["The book is already withdrawn."]);
 
         if (await _db.Loans.AnyAsync(l => l.BookId == bookId && l.Status == LoanStatus.Active))
-            return ServiceResult.Fail("Δεν μπορεί να αποσυρθεί όσο υπάρχουν δανεισμένα αντίτυπα. Περίμενε να επιστραφούν.");
+            return ServiceResult.Fail(_l["It cannot be withdrawn while copies are on loan. Wait for them to be returned."]);
 
         book.IsActive = false;
 
@@ -69,7 +75,7 @@ public class BookService
         foreach (var loan in pendingLoans)
         {
             loan.Status = LoanStatus.Rejected;
-            loan.AdminNote = "Το βιβλίο αποσύρθηκε από τη βιβλιοθήκη.";
+            loan.AdminNote = "The book was withdrawn by the library.";
         }
 
         return await TrySaveAsync();
@@ -79,10 +85,10 @@ public class BookService
     {
         var book = await _db.Books.FirstOrDefaultAsync(b => b.Id == bookId);
         if (book is null)
-            return ServiceResult.Fail("Το βιβλίο δεν βρέθηκε.");
+            return ServiceResult.Fail(_l["Book not found."]);
 
         if (book.IsActive)
-            return ServiceResult.Fail("Το βιβλίο είναι ήδη ενεργό.");
+            return ServiceResult.Fail(_l["The book is already active."]);
 
         book.IsActive = true;
         return await TrySaveAsync();
@@ -91,10 +97,10 @@ public class BookService
     public async Task<ServiceResult> AddCopiesAsync(int bookId, int count)
     {
         if (count < 1 || count > MaxCopiesPerAction)
-            return ServiceResult.Fail($"Μπορείς να προσθέσεις από 1 έως {MaxCopiesPerAction} αντίτυπα τη φορά.");
+            return ServiceResult.Fail(_l["You can add between 1 and {0} copies at a time.", MaxCopiesPerAction]);
 
         if (!await _db.Books.AnyAsync(b => b.Id == bookId))
-            return ServiceResult.Fail("Το βιβλίο δεν βρέθηκε.");
+            return ServiceResult.Fail(_l["Book not found."]);
 
         var nextNumber = await NextCopyNumberAsync();
         for (int i = 0; i < count; i++)
@@ -107,13 +113,13 @@ public class BookService
     {
         var copy = await _db.BookCopies.FirstOrDefaultAsync(c => c.Id == copyId);
         if (copy is null)
-            return ServiceResult.Fail("Το αντίτυπο δεν βρέθηκε.");
+            return ServiceResult.Fail(_l["Copy not found."]);
 
         if (copy.Status == CopyStatus.OnLoan)
-            return ServiceResult.Fail("Το αντίτυπο είναι δανεισμένο. Καταχώρισε πρώτα την επιστροφή του.");
+            return ServiceResult.Fail(_l["The copy is on loan. Record its return first."]);
 
         if (copy.Status == CopyStatus.Lost)
-            return ServiceResult.Fail("Το αντίτυπο είναι ήδη καταχωρισμένο ως χαμένο.");
+            return ServiceResult.Fail(_l["The copy is already marked as lost."]);
 
         copy.Status = CopyStatus.Lost;
         return await TrySaveAsync();
@@ -123,10 +129,10 @@ public class BookService
     {
         var copy = await _db.BookCopies.FirstOrDefaultAsync(c => c.Id == copyId);
         if (copy is null)
-            return ServiceResult.Fail("Το αντίτυπο δεν βρέθηκε.");
+            return ServiceResult.Fail(_l["Copy not found."]);
 
         if (copy.Status != CopyStatus.Lost)
-            return ServiceResult.Fail("Μόνο ένα χαμένο αντίτυπο μπορεί να καταχωριστεί ως «βρέθηκε».");
+            return ServiceResult.Fail(_l["Only a lost copy can be marked as found."]);
 
         copy.Status = CopyStatus.Available;
         return await TrySaveAsync();
@@ -166,11 +172,11 @@ public class BookService
         }
         catch (DbUpdateConcurrencyException)
         {
-            return ServiceResult.Fail("Τα δεδομένα άλλαξαν στο μεταξύ από άλλη ενέργεια. Ανανέωσε τη σελίδα και δοκίμασε ξανά.");
+            return ServiceResult.Fail(_l["The data was changed by another action in the meantime. Refresh the page and try again."]);
         }
         catch (DbUpdateException)
         {
-            return ServiceResult.Fail("Δεν ήταν δυνατή η αποθήκευση: το ISBN ή κάποιος κωδικός αντιτύπου υπάρχει ήδη. Δοκίμασε ξανά.");
+            return ServiceResult.Fail(_l["Could not save: the ISBN or a copy code already exists. Try again."]);
         }
     }
 }

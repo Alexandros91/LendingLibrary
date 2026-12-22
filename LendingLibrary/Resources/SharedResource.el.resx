@@ -528,4 +528,121 @@
   <data name="The site uses a sign-in cookie to keep you logged in and a language cookie to remember your choice of English or Greek. It uses no tracking or advertising cookies." xml:space="preserve">
     <value>Ο ιστότοπος χρησιμοποιεί ένα cookie σύνδεσης για να παραμένεις συνδεδεμένος και ένα cookie γλώσσας για να θυμάται την επιλογή σου (αγγλικά ή ελληνικά). Δεν χρησιμοποιεί cookies παρακολούθησης ή διαφήμισης.</value>
   </data>
+  <data name="You can have up to {0} loans and requests at a time." xml:space="preserve">
+    <value>Μπορείς να έχεις έως {0} δανεισμούς και αιτήματα ταυτόχρονα.</value>
+  </data>
+  <data name="User not found." xml:space="preserve">
+    <value>Ο χρήστης δεν βρέθηκε.</value>
+  </data>
+  <data name="Your account has not been approved by the library yet." xml:space="preserve">
+    <value>Ο λογαριασμός σου δεν έχει εγκριθεί ακόμα από τη βιβλιοθήκη.</value>
+  </data>
+  <data name="Administrator accounts cannot borrow books." xml:space="preserve">
+    <value>Οι λογαριασμοί διαχειριστή δεν δανείζονται βιβλία.</value>
+  </data>
+  <data name="Add your address and phone number to your profile so you can borrow books." xml:space="preserve">
+    <value>Συμπλήρωσε διεύθυνση και τηλέφωνο στο προφίλ σου για να μπορείς να δανείζεσαι.</value>
+  </data>
+  <data name="Book not found." xml:space="preserve">
+    <value>Το βιβλίο δεν βρέθηκε.</value>
+  </data>
+  <data name="No copy is available right now." xml:space="preserve">
+    <value>Δεν υπάρχει διαθέσιμο αντίτυπο αυτή τη στιγμή.</value>
+  </data>
+  <data name="You have an overdue book. Return it first to borrow another." xml:space="preserve">
+    <value>Έχεις βιβλίο σε καθυστέρηση. Επέστρεψέ το πρώτα για να δανειστείς άλλο.</value>
+  </data>
+  <data name="You already have a request or loan for this book." xml:space="preserve">
+    <value>Έχεις ήδη αίτημα ή δανεισμό για αυτό το βιβλίο.</value>
+  </data>
+  <data name="Request not found." xml:space="preserve">
+    <value>Το αίτημα δεν βρέθηκε.</value>
+  </data>
+  <data name="You can only cancel requests that are pending." xml:space="preserve">
+    <value>Μπορείς να ακυρώσεις μόνο αιτήματα που είναι σε εκκρεμότητα.</value>
+  </data>
+  <data name="The request changed in the meantime. Refresh the page." xml:space="preserve">
+    <value>Το αίτημα άλλαξε κατάσταση στο μεταξύ. Ανανέωσε τη σελίδα.</value>
+  </data>
+  <data name="The request is no longer pending." xml:space="preserve">
+    <value>Το αίτημα δεν είναι πλέον σε εκκρεμότητα.</value>
+  </data>
+  <data name="The member's account is not approved." xml:space="preserve">
+    <value>Ο λογαριασμός του μέλους δεν είναι εγκεκριμένος.</value>
+  </data>
+  <data name="No copy is available. Reject the request or wait for one to be returned." xml:space="preserve">
+    <value>Δεν υπάρχει διαθέσιμο αντίτυπο. Απόρριψε το αίτημα ή περίμενε να επιστραφεί κάποιο.</value>
+  </data>
+  <data name="The copy or the request was just changed by another action. Refresh the page and try again." xml:space="preserve">
+    <value>Το αντίτυπο ή το αίτημα άλλαξε μόλις από άλλη ενέργεια. Ανανέωσε τη σελίδα και δοκίμασε ξανά.</value>
+  </data>
+  <data name="Write a reason for the rejection so the member can see it." xml:space="preserve">
+    <value>Γράψε έναν λόγο απόρριψης, για να τον δει το μέλος.</value>
+  </data>
+  <data name="Loan not found." xml:space="preserve">
+    <value>Ο δανεισμός δεν βρέθηκε.</value>
+  </data>
+  <data name="The loan is not active." xml:space="preserve">
+    <value>Ο δανεισμός δεν είναι ενεργός.</value>
+  </data>
+  <data name="The loan changed in the meantime. Refresh the page." xml:space="preserve">
+    <value>Ο δανεισμός άλλαξε στο μεταξύ. Ανανέωσε τη σελίδα.</value>
+  </data>
+  <data name="The initial number of copies must be between 1 and {0}." xml:space="preserve">
+    <value>Τα αρχικά αντίτυπα πρέπει να είναι από 1 έως {0}.</value>
+  </data>
+  <data name="You can add between 1 and {0} copies at a time." xml:space="preserve">
+    <value>Μπορείς να προσθέσεις από 1 έως {0} αντίτυπα τη φορά.</value>
+  </data>
+  <data name="A book with this ISBN already exists." xml:space="preserve">
+    <value>Υπάρχει ήδη βιβλίο με αυτό το ISBN.</value>
+  </data>
+  <data name="Another book with this ISBN already exists." xml:space="preserve">
+    <value>Υπάρχει ήδη άλλο βιβλίο με αυτό το ISBN.</value>
+  </data>
+  <data name="The book is already withdrawn." xml:space="preserve">
+    <value>Το βιβλίο είναι ήδη αποσυρμένο.</value>
+  </data>
+  <data name="It cannot be withdrawn while copies are on loan. Wait for them to be returned." xml:space="preserve">
+    <value>Δεν μπορεί να αποσυρθεί όσο υπάρχουν δανεισμένα αντίτυπα. Περίμενε να επιστραφούν.</value>
+  </data>
+  <data name="The book is already active." xml:space="preserve">
+    <value>Το βιβλίο είναι ήδη ενεργό.</value>
+  </data>
+  <data name="Copy not found." xml:space="preserve">
+    <value>Το αντίτυπο δεν βρέθηκε.</value>
+  </data>
+  <data name="The copy is on loan. Record its return first." xml:space="preserve">
+    <value>Το αντίτυπο είναι δανεισμένο. Καταχώρισε πρώτα την επιστροφή του.</value>
+  </data>
+  <data name="The copy is already marked as lost." xml:space="preserve">
+    <value>Το αντίτυπο είναι ήδη καταχωρισμένο ως χαμένο.</value>
+  </data>
+  <data name="Only a lost copy can be marked as found." xml:space="preserve">
+    <value>Μόνο ένα χαμένο αντίτυπο μπορεί να καταχωριστεί ως «βρέθηκε».</value>
+  </data>
+  <data name="The data was changed by another action in the meantime. Refresh the page and try again." xml:space="preserve">
+    <value>Τα δεδομένα άλλαξαν στο μεταξύ από άλλη ενέργεια. Ανανέωσε τη σελίδα και δοκίμασε ξανά.</value>
+  </data>
+  <data name="Could not save: the ISBN or a copy code already exists. Try again." xml:space="preserve">
+    <value>Δεν ήταν δυνατή η αποθήκευση: το ISBN ή κάποιος κωδικός αντιτύπου υπάρχει ήδη. Δοκίμασε ξανά.</value>
+  </data>
+  <data name="The book was withdrawn by the library." xml:space="preserve">
+    <value>Το βιβλίο αποσύρθηκε από τη βιβλιοθήκη.</value>
+  </data>
+  <data name="Administrator accounts cannot be changed from here." xml:space="preserve">
+    <value>Οι λογαριασμοί διαχειριστών δεν αλλάζουν από εδώ.</value>
+  </data>
+  <data name="The account is already approved." xml:space="preserve">
+    <value>Ο λογαριασμός είναι ήδη εγκεκριμένος.</value>
+  </data>
+  <data name="The profile is incomplete (full name, address, phone), so it cannot be approved." xml:space="preserve">
+    <value>Το προφίλ δεν είναι πλήρες (ονοματεπώνυμο, διεύθυνση, τηλέφωνο), οπότε δεν μπορεί να εγκριθεί.</value>
+  </data>
+  <data name="The account is already rejected." xml:space="preserve">
+    <value>Ο λογαριασμός είναι ήδη απορριφθείς.</value>
+  </data>
+  <data name="The account was deactivated." xml:space="preserve">
+    <value>Ο λογαριασμός απενεργοποιήθηκε.</value>
+  </data>
 </root>

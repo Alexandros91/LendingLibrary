@@ -54,7 +54,7 @@ public class OpenLibraryClient
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
         {
-            _logger.LogWarning(ex, "Αποτυχία αναζήτησης ISBN {Isbn} στο Open Library", isbn);
+            _logger.LogWarning(ex, "Open Library lookup failed for ISBN {Isbn}", isbn);
             return new IsbnLookupResult(LookupStatus.Unavailable);
         }
     }

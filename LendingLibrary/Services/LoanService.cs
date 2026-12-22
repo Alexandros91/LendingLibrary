@@ -2,6 +2,7 @@
 using LendingLibrary.Enums;
 using LendingLibrary.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 
 namespace LendingLibrary.Services;
@@ -10,10 +11,12 @@ public class LoanService
 {
     private readonly LibraryDbContext _db;
     private readonly LibrarySettings _settings;
+    private readonly IStringLocalizer<SharedResource> _l;
 
-    public LoanService(LibraryDbContext db, IOptions<LibrarySettings> options)
+    public LoanService(LibraryDbContext db, IOptions<LibrarySettings> options, IStringLocalizer<SharedResource> localizer)
     {
         _db = db;
+        _l = localizer;
         _settings = options.Value;
     }
 
@@ -25,16 +28,16 @@ public class LoanService
             .FirstOrDefaultAsync();
 
         if (approval is null)
-            return ServiceResult.Fail("Ο χρήστης δεν βρέθηκε.");
+            return ServiceResult.Fail(_l["User not found."]);
         if (approval != ApprovalStatus.Approved)
-            return ServiceResult.Fail("Ο λογαριασμός σου δεν έχει εγκριθεί ακόμα από τη βιβλιοθήκη.");
+            return ServiceResult.Fail(_l["Your account has not been approved by the library yet."]);
 
         var isAdmin = await _db.UserRoles.AnyAsync(ur =>
             ur.UserId == userId &&
             _db.Roles.Any(r => r.Id == ur.RoleId && r.Name == Roles.Admin));
 
         if (isAdmin)
-            return ServiceResult.Fail("Οι λογαριασμοί διαχειριστή δεν δανείζονται βιβλία.");
+            return ServiceResult.Fail(_l["Administrator accounts cannot borrow books."]);
 
         var member = await _db.Members
             .Where(m => m.UserId == userId)
@@ -42,10 +45,10 @@ public class LoanService
             .FirstOrDefaultAsync();
 
         if (member is null)
-            return ServiceResult.Fail("Συμπλήρωσε πρώτα το προφίλ μέλους σου.");
+            return ServiceResult.Fail(_l["Complete your member profile first."]);
 
         if (string.IsNullOrWhiteSpace(member.Address) || string.IsNullOrWhiteSpace(member.Phone))
-            return ServiceResult.Fail("Συμπλήρωσε διεύθυνση και τηλέφωνο στο προφίλ σου για να μπορείς να δανείζεσαι.");
+            return ServiceResult.Fail(_l["Add your address and phone number to your profile so you can borrow books."]);
 
         var book = await _db.Books
             .Where(b => b.Id == bookId && b.IsActive)
@@ -53,9 +56,9 @@ public class LoanService
             .FirstOrDefaultAsync();
 
         if (book is null)
-            return ServiceResult.Fail("Το βιβλίο δεν βρέθηκε.");
+            return ServiceResult.Fail(_l["Book not found."]);
         if (book.Available == 0)
-            return ServiceResult.Fail("Δεν υπάρχει διαθέσιμο αντίτυπο αυτή τη στιγμή.");
+            return ServiceResult.Fail(_l["No copy is available right now."]);
 
         var now = DateTime.UtcNow;
         var openLoans = await _db.Loans
@@ -65,13 +68,13 @@ public class LoanService
             .ToListAsync();
 
         if (openLoans.Any(l => l.Status == LoanStatus.Active && l.DueDate < now))
-            return ServiceResult.Fail("Έχεις βιβλίο σε καθυστέρηση. Επέστρεψέ το πρώτα για να δανειστείς άλλο.");
+            return ServiceResult.Fail(_l["You have an overdue book. Return it first to borrow another."]);
 
         if (openLoans.Any(l => l.BookId == bookId))
-            return ServiceResult.Fail("Έχεις ήδη αίτημα ή δανεισμό για αυτό το βιβλίο.");
+            return ServiceResult.Fail(_l["You already have a request or loan for this book."]);
 
         if (openLoans.Count >= _settings.MaxActiveLoans)
-            return ServiceResult.Fail($"Μπορείς να έχεις έως {_settings.MaxActiveLoans} δανεισμούς και αιτήματα ταυτόχρονα.");
+            return ServiceResult.Fail(_l["You can have up to {0} loans and requests at a time.", _settings.MaxActiveLoans]);
 
         _db.Loans.Add(new Loan { MemberId = member.Id, BookId = bookId });
         await _db.SaveChangesAsync();
@@ -85,16 +88,16 @@ public class LoanService
             .FirstOrDefaultAsync(l => l.Id == loanId && l.Member!.UserId == userId);
 
         if (loan is null)
-            return ServiceResult.Fail("Το αίτημα δεν βρέθηκε.");
+            return ServiceResult.Fail(_l["Request not found."]);
 
         if (loan.Status != LoanStatus.Pending)
-            return ServiceResult.Fail("Μπορείς να ακυρώσεις μόνο αιτήματα που είναι σε εκκρεμότητα.");
+            return ServiceResult.Fail(_l["You can only cancel requests that are pending."]);
 
         loan.Status = LoanStatus.Cancelled;
 
         return await TrySaveAsync()
             ? ServiceResult.Ok()
-            : ServiceResult.Fail("Το αίτημα άλλαξε κατάσταση στο μεταξύ. Ανανέωσε τη σελίδα.");
+            : ServiceResult.Fail(_l["The request changed in the meantime. Refresh the page."]);
     }
 
   
@@ -106,13 +109,13 @@ public class LoanService
             .FirstOrDefaultAsync(l => l.Id == loanId);
 
         if (loan is null)
-            return ServiceResult.Fail("Το αίτημα δεν βρέθηκε.");
+            return ServiceResult.Fail(_l["Request not found."]);
 
         if (loan.Status != LoanStatus.Pending)
-            return ServiceResult.Fail("Το αίτημα δεν είναι πλέον σε εκκρεμότητα.");
+            return ServiceResult.Fail(_l["The request is no longer pending."]);
 
         if (loan.Member!.User!.ApprovalStatus != ApprovalStatus.Approved)
-            return ServiceResult.Fail("Ο λογαριασμός του μέλους δεν είναι εγκεκριμένος.");
+            return ServiceResult.Fail(_l["The member's account is not approved."]);
 
         var copy = await _db.BookCopies
             .Where(c => c.BookId == loan.BookId && c.Status == CopyStatus.Available)
@@ -120,7 +123,7 @@ public class LoanService
             .FirstOrDefaultAsync();
 
         if (copy is null)
-            return ServiceResult.Fail("Δεν υπάρχει διαθέσιμο αντίτυπο. Απόρριψε το αίτημα ή περίμενε να επιστραφεί κάποιο.");
+            return ServiceResult.Fail(_l["No copy is available. Reject the request or wait for one to be returned."]);
 
         var now = DateTime.UtcNow;
 
@@ -133,28 +136,28 @@ public class LoanService
 
         return await TrySaveAsync()
             ? ServiceResult.Ok()
-            : ServiceResult.Fail("Το αντίτυπο ή το αίτημα άλλαξε μόλις από άλλη ενέργεια. Ανανέωσε τη σελίδα και δοκίμασε ξανά.");
+            : ServiceResult.Fail(_l["The copy or the request was just changed by another action. Refresh the page and try again."]);
     }
 
     public async Task<ServiceResult> RejectAsync(int loanId, string? note)
     {
         if (string.IsNullOrWhiteSpace(note))
-            return ServiceResult.Fail("Γράψε έναν λόγο απόρριψης, για να τον δει το μέλος.");
+            return ServiceResult.Fail(_l["Write a reason for the rejection so the member can see it."]);
 
         var loan = await _db.Loans.FirstOrDefaultAsync(l => l.Id == loanId);
 
         if (loan is null)
-            return ServiceResult.Fail("Το αίτημα δεν βρέθηκε.");
+            return ServiceResult.Fail(_l["Request not found."]);
 
         if (loan.Status != LoanStatus.Pending)
-            return ServiceResult.Fail("Το αίτημα δεν είναι πλέον σε εκκρεμότητα.");
+            return ServiceResult.Fail(_l["The request is no longer pending."]);
 
         loan.Status = LoanStatus.Rejected;
         loan.AdminNote = note.Trim().Length > 300 ? note.Trim()[..300] : note.Trim();
 
         return await TrySaveAsync()
             ? ServiceResult.Ok()
-            : ServiceResult.Fail("Το αίτημα άλλαξε κατάσταση στο μεταξύ. Ανανέωσε τη σελίδα.");
+            : ServiceResult.Fail(_l["The request changed in the meantime. Refresh the page."]);
     }
 
     public async Task<ServiceResult> ReturnAsync(int loanId)
@@ -164,10 +167,10 @@ public class LoanService
             .FirstOrDefaultAsync(l => l.Id == loanId);
 
         if (loan is null)
-            return ServiceResult.Fail("Ο δανεισμός δεν βρέθηκε.");
+            return ServiceResult.Fail(_l["Loan not found."]);
 
         if (loan.Status != LoanStatus.Active)
-            return ServiceResult.Fail("Ο δανεισμός δεν είναι ενεργός.");
+            return ServiceResult.Fail(_l["The loan is not active."]);
 
         loan.Status = LoanStatus.Returned;
         loan.ReturnedAt = DateTime.UtcNow;
@@ -177,7 +180,7 @@ public class LoanService
 
         return await TrySaveAsync()
             ? ServiceResult.Ok()
-            : ServiceResult.Fail("Ο δανεισμός άλλαξε στο μεταξύ. Ανανέωσε τη σελίδα.");
+            : ServiceResult.Fail(_l["The loan changed in the meantime. Refresh the page."]);
     }
 
     private async Task<bool> TrySaveAsync()
