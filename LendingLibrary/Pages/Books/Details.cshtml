@@ -5,7 +5,7 @@
 }
 
 <nav class="mb-3">
-    <a asp-page="./Index">&larr; Πίσω στον κατάλογο</a>
+    <a asp-page="./Index">&larr; @L["Back to the catalogue"]</a>
 </nav>
 
 <div class="row">
@@ -34,14 +34,14 @@
     <div class="col-md-4">
         @if (!string.IsNullOrWhiteSpace(Model.Book.CoverUrl))
         {
-            <img src="@Model.Book.CoverUrl" alt="Εξώφυλλο: @Model.Book.Title" class="img-fluid rounded shadow-sm mb-3" />
+            <img src="@Model.Book.CoverUrl" alt="@(L["Cover: {0}", Model.Book.Title])" class="img-fluid rounded shadow-sm mb-3" />
         }
         <div class="card">
             <div class="card-body">
                 @if (User.IsInRole(Roles.Admin))
                 {
-                    <a asp-page="/Admin/Books/Copies" asp-route-id="@Model.Book.Id" class="btn btn-outline-primary w-100 mb-2">Διαχείριση αντιτύπων</a>
-                    <a asp-page="/Admin/Books/Edit" asp-route-id="@Model.Book.Id" class="btn btn-outline-secondary w-100">Επεξεργασία βιβλίου</a>
+                    <a asp-page="/Admin/Books/Copies" asp-route-id="@Model.Book.Id" class="btn btn-outline-primary w-100 mb-2">@L["Manage copies"]</a>
+                    <a asp-page="/Admin/Books/Edit" asp-route-id="@Model.Book.Id" class="btn btn-outline-secondary w-100">@L["Edit book"]</a>
                 }
                 else
                 {
@@ -49,24 +49,24 @@
                     {
                         <a asp-page="/Account/Login"
                         asp-route-returnUrl="@Url.Page("/Books/Details", new { id = Model.Book.Id })"
-                        class="btn btn-outline-primary w-100">Σύνδεση για δανεισμό</a>
+                        class="btn btn-outline-primary w-100">@L["Log in to borrow"]</a>
                     }
                     else if (Model.MyLoanStatus is LoanStatus status)
                     {
                         <button class="btn btn-secondary w-100" disabled>
-                            @(status == LoanStatus.Active ? "Το έχεις δανειστεί" : "Έχεις ήδη κάνει αίτημα")
+                            @(status == LoanStatus.Active ? L["You have borrowed this"] : L["You have already requested this"])
                         </button>
-                        <a asp-page="/MyLoans" class="d-block text-center mt-2 small">Οι δανεισμοί μου</a>
+                        <a asp-page="/MyLoans" class="d-block text-center mt-2 small">@L["My loans"]</a>
                     }
                     else if (Model.AvailableCopies == 0)
                     {
-                        <button class="btn btn-secondary w-100" disabled>Μη διαθέσιμο</button>
+                        <button class="btn btn-secondary w-100" disabled>@L["Not available"]</button>
                     }
                     else
                     {
                         <form method="post" asp-page-handler="Borrow" asp-route-id="@Model.Book.Id">
                             <button type="submit" class="btn btn-primary w-100">
-                                @(Model.LastReturnedAt is null ? "Δανείσου" : "Δανείσου ξανά")
+                                @(Model.LastReturnedAt is null ? L["Borrow"] : L["Borrow again"])
                             </button>
                         </form>
                     }
@@ -75,7 +75,7 @@
                 @if (Model.LastReturnedAt is DateTime lastReturned)
                 {
                     <small class="text-muted d-block mt-2">
-                        Το έχεις δανειστεί ξανά· το επέστρεψες στις @lastReturned.ToLibraryDate().
+                        @(L["You have borrowed this before; you returned it on {0}.", lastReturned.ToLibraryDate()])
                     </small>
                 }
             </div>

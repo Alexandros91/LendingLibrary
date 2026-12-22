@@ -6,18 +6,23 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using LendingLibrary.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace LendingLibrary.Pages.Account;
 
 public class LoginModel : PageModel
 {
-    private const string InvalidLogin = "Λάθος email ή κωδικός.";
+    // Η σταθερά κρατά το ΚΛΕΙΔΙ (αγγλικό κείμενο). Η μετάφραση γίνεται τη στιγμή της χρήσης: _localizer[InvalidLogin]
+    private const string InvalidLogin = "Incorrect email or password.";
     private readonly LibraryDbContext _db;
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
-    public LoginModel(LibraryDbContext db, UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)
+    public LoginModel(LibraryDbContext db, UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager,
+        IStringLocalizer<SharedResource> localizer)
     {
+        _localizer = localizer;
         _db = db;
         _userManager = userManager;
         _signInManager = signInManager;
@@ -30,17 +35,17 @@ public class LoginModel : PageModel
 
     public class InputModel
     {
-        [Required(ErrorMessage = "Συμπλήρωσε το email.")]
-        [EmailAddress(ErrorMessage = "Μη έγκυρη διεύθυνση email.")]
+        [Required(ErrorMessage = "Enter your email.")]
+        [EmailAddress(ErrorMessage = "Invalid email address.")]
         [Display(Name = "Email")]
         public string Email { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Συμπλήρωσε τον κωδικό.")]
+        [Required(ErrorMessage = "Enter your password.")]
         [DataType(DataType.Password)]
-        [Display(Name = "Κωδικός")]
+        [Display(Name = "Password")]
         public string Password { get; set; } = string.Empty;
 
-        [Display(Name = "Να με θυμάσαι")]
+        [Display(Name = "Remember me")]
         public bool RememberMe { get; set; }
     }
 
@@ -59,7 +64,7 @@ public class LoginModel : PageModel
         var user = await _userManager.FindByEmailAsync(Input.Email);
         if (user is null)
         {
-            ModelState.AddModelError(string.Empty, InvalidLogin);
+            ModelState.AddModelError(string.Empty, _localizer[InvalidLogin]);
             return Page();
         }
 
@@ -67,19 +72,19 @@ public class LoginModel : PageModel
 
         if (result.IsLockedOut)
         {
-            ModelState.AddModelError(string.Empty, "Πολλές αποτυχημένες προσπάθειες. Δοκίμασε ξανά σε λίγα λεπτά.");
+            ModelState.AddModelError(string.Empty, _localizer["Too many failed attempts. Try again in a few minutes."]);
             return Page();
         }
 
         if (!result.Succeeded)
         {
-            ModelState.AddModelError(string.Empty, InvalidLogin);
+            ModelState.AddModelError(string.Empty, _localizer[InvalidLogin]);
             return Page();
         }
 
         if (user.ApprovalStatus == ApprovalStatus.Rejected)
         {
-            ModelState.AddModelError(string.Empty, "Ο λογαριασμός σου δεν εγκρίθηκε. Επικοινώνησε με τη βιβλιοθήκη.");
+            ModelState.AddModelError(string.Empty, _localizer["Your account was not approved. Please contact the library."]);
             return Page();
         }
 
@@ -96,12 +101,12 @@ public class LoginModel : PageModel
         var hasProfile = await _db.Members.AnyAsync(m => m.UserId == user.Id);
         if (!hasProfile)
         {
-            TempData["Info"] = "Καλώς ήρθες! Συμπλήρωσε το προφίλ μέλους σου για να μπορείς να δανείζεσαι.";
+            TempData["Info"] = _localizer["Welcome! Complete your member profile so you can borrow books."].Value;
             return RedirectToPage("/Profile");
         }
 
         if (user.ApprovalStatus == ApprovalStatus.Pending)
-            TempData["Info"] = "Ο λογαριασμός σου περιμένει έγκριση. Μέχρι τότε μπορείς να δεις τον κατάλογο, αλλά όχι να δανειστείς.";
+            TempData["Info"] = _localizer["Your account is awaiting approval. Until then you can browse the catalogue, but not borrow."].Value;
 
         if (Url.IsLocalUrl(returnUrl))
             return LocalRedirect(returnUrl!);

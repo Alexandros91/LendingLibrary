@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace LendingLibrary.Pages.Books;
 
@@ -14,9 +15,12 @@ public class DetailsModel : PageModel
     private readonly LibraryDbContext _db;
     private readonly LoanService _loanService;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
-    public DetailsModel(LibraryDbContext db, LoanService loanService, UserManager<ApplicationUser> userManager)
+    public DetailsModel(LibraryDbContext db, LoanService loanService, UserManager<ApplicationUser> userManager,
+        IStringLocalizer<SharedResource> localizer)
     {
+        _localizer = localizer;
         _db = db;
         _loanService = loanService;
         _userManager = userManager;
@@ -79,7 +83,7 @@ public class DetailsModel : PageModel
 
         if (result.Success)
         {
-            TempData["Success"] = "Το αίτημά σου καταχωρήθηκε! Θα δεις την έγκριση στους δανεισμούς σου.";
+            TempData["Success"] = _localizer["Your request has been submitted! You will see the approval under My loans."].Value;
             return RedirectToPage("/MyLoans");
         }
 

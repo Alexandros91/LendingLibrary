@@ -17,23 +17,23 @@ public class Loan
     public int? BookCopyId { get; set; }          // null μέχρι την έγκριση
     public BookCopy? BookCopy { get; set; }
 
-    [Display(Name = "Κατάσταση")]
+    [Display(Name = "Status")]
     public LoanStatus Status { get; set; } = LoanStatus.Pending;
 
-    [Display(Name = "Ημ/νία αιτήματος")]
+    [Display(Name = "Requested on")]
     public DateTime RequestedAt { get; set; } = DateTime.UtcNow;
 
-    [Display(Name = "Ημ/νία δανεισμού")]
+    [Display(Name = "Loan date")]
     public DateTime? LoanedAt { get; set; }
 
-    [Display(Name = "Επιστροφή έως")]
+    [Display(Name = "Due date")]
     public DateTime? DueDate { get; set; }
 
-    [Display(Name = "Ημ/νία επιστροφής")]
+    [Display(Name = "Return date")]
     public DateTime? ReturnedAt { get; set; }
 
     [StringLength(300)]
-    [Display(Name = "Σχόλιο διαχειριστή")]
+    [Display(Name = "Admin note")]
     public string? AdminNote { get; set; }
 
     [NotMapped]

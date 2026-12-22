@@ -1,27 +1,27 @@
 ﻿@page
 @model LendingLibrary.Pages.ProfileModel
 @{
-    ViewData["Title"] = "Το προφίλ μου";
+    ViewData["Title"] = L["My profile"].Value;
 
     var (badgeClass, statusHint) = Model.ApprovalStatus switch
     {
-        ApprovalStatus.Approved => ("bg-success", "Μπορείς να δανείζεσαι βιβλία."),
-        ApprovalStatus.Pending => ("bg-warning text-dark", "Η βιβλιοθήκη θα εγκρίνει σύντομα τον λογαριασμό σου."),
-        _ => ("bg-danger", "Επικοινώνησε με τη βιβλιοθήκη.")
+        ApprovalStatus.Approved => ("bg-success", L["You can borrow books."].Value),
+        ApprovalStatus.Pending => ("bg-warning text-dark", L["The library will approve your account soon."].Value),
+        _ => ("bg-danger", L["Please contact the library."].Value)
     };
 }
 
 <div class="row justify-content-center">
     <div class="col-md-7">
-        <h1 class="mb-4">Το προφίλ μου</h1>
+        <h1 class="mb-4">@L["My profile"]</h1>
 
         <div class="card mb-4">
             <div class="card-body">
                 <dl class="row mb-0">
-                    <dt class="col-sm-4">Email</dt>
+                    <dt class="col-sm-4">@L["Email"]</dt>
                     <dd class="col-sm-8">@Model.Email</dd>
 
-                    <dt class="col-sm-4">Λογαριασμός</dt>
+                    <dt class="col-sm-4">@L["Account"]</dt>
                     <dd class="col-sm-8">
                         <span class="badge @badgeClass">@Model.ApprovalStatus.GetDisplayName()</span>
                         <small class="text-muted ms-2">@statusHint</small>
@@ -29,8 +29,8 @@
 
                     @if (Model.MemberSince is DateTime since)
                     {
-                        <dt class="col-sm-4">Μέλος από</dt>
-                        <dd class="col-sm-8">@since.ToLocalTime().ToString("dd/MM/yyyy")</dd>
+                        <dt class="col-sm-4">@L["Member since"]</dt>
+                        <dd class="col-sm-8">@since.ToLibraryDate()</dd>
                     }
                 </dl>
             </div>
@@ -39,7 +39,7 @@
         @if (!Model.HasProfile)
         {
             <div class="alert alert-warning">
-                Δεν έχεις ακόμα προφίλ μέλους. Συμπλήρωσε τα στοιχεία σου για να μπορείς να δανείζεσαι.
+                @L["You do not have a member profile yet. Fill in your details so you can borrow books."]
             </div>
         }
 
@@ -65,7 +65,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary">
-                @(Model.HasProfile ? "Αποθήκευση αλλαγών" : "Δημιουργία προφίλ")
+                @(Model.HasProfile ? L["Save changes"] : L["Create profile"])
             </button>
         </form>
     </div>

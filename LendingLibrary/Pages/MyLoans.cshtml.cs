@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace LendingLibrary.Pages;
 
@@ -16,9 +17,12 @@ public class MyLoansModel : PageModel
     private readonly LibraryDbContext _db;
     private readonly LoanService _loanService;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
-    public MyLoansModel(LibraryDbContext db, LoanService loanService, UserManager<ApplicationUser> userManager)
+    public MyLoansModel(LibraryDbContext db, LoanService loanService, UserManager<ApplicationUser> userManager,
+        IStringLocalizer<SharedResource> localizer)
     {
+        _localizer = localizer;
         _db = db;
         _loanService = loanService;
         _userManager = userManager;
@@ -33,7 +37,7 @@ public class MyLoansModel : PageModel
 
         if (!await _db.Members.AnyAsync(m => m.UserId == userId))
         {
-            TempData["Info"] = "Συμπλήρωσε πρώτα το προφίλ μέλους σου.";
+            TempData["Info"] = _localizer["Complete your member profile first."].Value;
             return RedirectToPage("/Profile");
         }
 
@@ -66,7 +70,7 @@ public class MyLoansModel : PageModel
         var result = await _loanService.CancelAsync(userId, loanId);
 
         if (result.Success)
-            TempData["Success"] = "Το αίτημα ακυρώθηκε.";
+            TempData["Success"] = _localizer["The request has been cancelled."].Value;
         else
             TempData["Error"] = result.Error;
 

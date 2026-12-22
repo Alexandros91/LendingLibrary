@@ -174,4 +174,358 @@
   <data name="Approved" xml:space="preserve">
     <value>Εγκεκριμένος</value>
   </data>
+  <data name="Book catalogue" xml:space="preserve">
+    <value>Κατάλογος βιβλίων</value>
+  </data>
+  <data name="All genres" xml:space="preserve">
+    <value>Όλα τα είδη</value>
+  </data>
+  <data name="1 book found." xml:space="preserve">
+    <value>Βρέθηκε 1 βιβλίο.</value>
+  </data>
+  <data name="{0} books found." xml:space="preserve">
+    <value>Βρέθηκαν {0} βιβλία.</value>
+  </data>
+  <data name="No books match these criteria." xml:space="preserve">
+    <value>Δεν βρέθηκαν βιβλία με αυτά τα κριτήρια.</value>
+  </data>
+  <data name="✓ You have borrowed this before" xml:space="preserve">
+    <value>✓ Το έχεις δανειστεί παλιότερα</value>
+  </data>
+  <data name="Available {0} / {1}" xml:space="preserve">
+    <value>Διαθέσιμα {0} / {1}</value>
+  </data>
+  <data name="Not available" xml:space="preserve">
+    <value>Μη διαθέσιμο</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Λεπτομέρειες</value>
+  </data>
+  <data name="Back to the catalogue" xml:space="preserve">
+    <value>Πίσω στον κατάλογο</value>
+  </data>
+  <data name="Cover: {0}" xml:space="preserve">
+    <value>Εξώφυλλο: {0}</value>
+  </data>
+  <data name="Manage copies" xml:space="preserve">
+    <value>Διαχείριση αντιτύπων</value>
+  </data>
+  <data name="Edit book" xml:space="preserve">
+    <value>Επεξεργασία βιβλίου</value>
+  </data>
+  <data name="Log in to borrow" xml:space="preserve">
+    <value>Σύνδεση για δανεισμό</value>
+  </data>
+  <data name="You have borrowed this" xml:space="preserve">
+    <value>Το έχεις δανειστεί</value>
+  </data>
+  <data name="You have already requested this" xml:space="preserve">
+    <value>Έχεις ήδη κάνει αίτημα</value>
+  </data>
+  <data name="Borrow" xml:space="preserve">
+    <value>Δανείσου</value>
+  </data>
+  <data name="Borrow again" xml:space="preserve">
+    <value>Δανείσου ξανά</value>
+  </data>
+  <data name="You have borrowed this before; you returned it on {0}." xml:space="preserve">
+    <value>Το έχεις δανειστεί παλιότερα· το επέστρεψες στις {0}.</value>
+  </data>
+  <data name="Your request has been submitted! You will see the approval under My loans." xml:space="preserve">
+    <value>Το αίτημά σου καταχωρήθηκε! Θα δεις την έγκριση στους δανεισμούς σου.</value>
+  </data>
+  <data name="Access denied" xml:space="preserve">
+    <value>Δεν επιτρέπεται η πρόσβαση</value>
+  </data>
+  <data name="Your account is not allowed to view this page." xml:space="preserve">
+    <value>Ο λογαριασμός σου δεν έχει δικαίωμα να δει αυτή τη σελίδα.</value>
+  </data>
+  <data name="Back to administration" xml:space="preserve">
+    <value>Επιστροφή στη διαχείριση</value>
+  </data>
+  <data name="Back to the home page" xml:space="preserve">
+    <value>Επιστροφή στην αρχική</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Σφάλμα</value>
+  </data>
+  <data name="Something went wrong" xml:space="preserve">
+    <value>Κάτι πήγε στραβά</value>
+  </data>
+  <data name="An error occurred while processing your request." xml:space="preserve">
+    <value>Παρουσιάστηκε σφάλμα κατά την επεξεργασία του αιτήματός σου.</value>
+  </data>
+  <data name="Request ID" xml:space="preserve">
+    <value>Αναγνωριστικό αιτήματος</value>
+  </data>
+  <data name="Don't have an account?" xml:space="preserve">
+    <value>Δεν έχεις λογαριασμό;</value>
+  </data>
+  <data name="Register now" xml:space="preserve">
+    <value>Κάνε εγγραφή</value>
+  </data>
+  <data name="Already have an account?" xml:space="preserve">
+    <value>Έχεις ήδη λογαριασμό;</value>
+  </data>
+  <data name="Create account" xml:space="preserve">
+    <value>Δημιουργία λογαριασμού</value>
+  </data>
+  <data name="At least 6 characters, with one digit and one lowercase letter." xml:space="preserve">
+    <value>Τουλάχιστον 6 χαρακτήρες, με ένα ψηφίο και ένα πεζό γράμμα.</value>
+  </data>
+  <data name="Enter your email." xml:space="preserve">
+    <value>Συμπλήρωσε το email.</value>
+  </data>
+  <data name="Invalid email address." xml:space="preserve">
+    <value>Μη έγκυρη διεύθυνση email.</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Enter your password." xml:space="preserve">
+    <value>Συμπλήρωσε τον κωδικό.</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Κωδικός</value>
+  </data>
+  <data name="Remember me" xml:space="preserve">
+    <value>Να με θυμάσαι</value>
+  </data>
+  <data name="Confirm password" xml:space="preserve">
+    <value>Επιβεβαίωση κωδικού</value>
+  </data>
+  <data name="The password must be at least {2} characters long." xml:space="preserve">
+    <value>Ο κωδικός πρέπει να έχει τουλάχιστον {2} χαρακτήρες.</value>
+  </data>
+  <data name="The passwords do not match." xml:space="preserve">
+    <value>Οι κωδικοί δεν ταιριάζουν.</value>
+  </data>
+  <data name="Incorrect email or password." xml:space="preserve">
+    <value>Λάθος email ή κωδικός.</value>
+  </data>
+  <data name="Too many failed attempts. Try again in a few minutes." xml:space="preserve">
+    <value>Πολλές αποτυχημένες προσπάθειες. Δοκίμασε ξανά σε λίγα λεπτά.</value>
+  </data>
+  <data name="Your account was not approved. Please contact the library." xml:space="preserve">
+    <value>Ο λογαριασμός σου δεν εγκρίθηκε. Επικοινώνησε με τη βιβλιοθήκη.</value>
+  </data>
+  <data name="Welcome! Complete your member profile so you can borrow books." xml:space="preserve">
+    <value>Καλώς ήρθες! Συμπλήρωσε το προφίλ μέλους σου για να μπορείς να δανείζεσαι.</value>
+  </data>
+  <data name="Your account is awaiting approval. Until then you can browse the catalogue, but not borrow." xml:space="preserve">
+    <value>Ο λογαριασμός σου περιμένει έγκριση. Μέχρι τότε μπορείς να δεις τον κατάλογο, αλλά όχι να δανειστείς.</value>
+  </data>
+  <data name="You have been logged out." xml:space="preserve">
+    <value>Αποσυνδέθηκες.</value>
+  </data>
+  <data name="Your account has been created! Fill in your details to finish registering." xml:space="preserve">
+    <value>Ο λογαριασμός σου δημιουργήθηκε! Συμπλήρωσε τα στοιχεία σου για να ολοκληρωθεί η εγγραφή.</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Λογαριασμός</value>
+  </data>
+  <data name="Member since" xml:space="preserve">
+    <value>Μέλος από</value>
+  </data>
+  <data name="You can borrow books." xml:space="preserve">
+    <value>Μπορείς να δανείζεσαι βιβλία.</value>
+  </data>
+  <data name="The library will approve your account soon." xml:space="preserve">
+    <value>Η βιβλιοθήκη θα εγκρίνει σύντομα τον λογαριασμό σου.</value>
+  </data>
+  <data name="Please contact the library." xml:space="preserve">
+    <value>Επικοινώνησε με τη βιβλιοθήκη.</value>
+  </data>
+  <data name="You do not have a member profile yet. Fill in your details so you can borrow books." xml:space="preserve">
+    <value>Δεν έχεις ακόμα προφίλ μέλους. Συμπλήρωσε τα στοιχεία σου για να μπορείς να δανείζεσαι.</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>Αποθήκευση αλλαγών</value>
+  </data>
+  <data name="Create profile" xml:space="preserve">
+    <value>Δημιουργία προφίλ</value>
+  </data>
+  <data name="Full name" xml:space="preserve">
+    <value>Ονοματεπώνυμο</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Διεύθυνση</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Τηλέφωνο</value>
+  </data>
+  <data name="Enter your full name." xml:space="preserve">
+    <value>Συμπλήρωσε το ονοματεπώνυμό σου.</value>
+  </data>
+  <data name="The full name can be at most {1} characters." xml:space="preserve">
+    <value>Το ονοματεπώνυμο μπορεί να έχει έως {1} χαρακτήρες.</value>
+  </data>
+  <data name="Enter your address." xml:space="preserve">
+    <value>Συμπλήρωσε τη διεύθυνσή σου.</value>
+  </data>
+  <data name="The address can be at most {1} characters." xml:space="preserve">
+    <value>Η διεύθυνση μπορεί να έχει έως {1} χαρακτήρες.</value>
+  </data>
+  <data name="Enter your phone number." xml:space="preserve">
+    <value>Συμπλήρωσε το τηλέφωνό σου.</value>
+  </data>
+  <data name="Invalid phone number." xml:space="preserve">
+    <value>Μη έγκυρος αριθμός τηλεφώνου.</value>
+  </data>
+  <data name="Your profile has been created!" xml:space="preserve">
+    <value>Το προφίλ σου δημιουργήθηκε!</value>
+  </data>
+  <data name="Your changes have been saved." xml:space="preserve">
+    <value>Οι αλλαγές αποθηκεύτηκαν.</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Τρέχοντες</value>
+  </data>
+  <data name="You have no active loans or requests." xml:space="preserve">
+    <value>Δεν έχεις ενεργούς δανεισμούς ή αιτήματα.</value>
+  </data>
+  <data name="Browse the catalogue" xml:space="preserve">
+    <value>Δες τον κατάλογο</value>
+  </data>
+  <data name="Loan history" xml:space="preserve">
+    <value>Ιστορικό δανεισμών</value>
+  </data>
+  <data name="There is no history yet." xml:space="preserve">
+    <value>Δεν υπάρχει ακόμα ιστορικό.</value>
+  </data>
+  <data name="Cancel this request?" xml:space="preserve">
+    <value>Να ακυρωθεί το αίτημα;</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Ακύρωση</value>
+  </data>
+  <data name="Book" xml:space="preserve">
+    <value>Βιβλίο</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Κατάσταση</value>
+  </data>
+  <data name="Requested" xml:space="preserve">
+    <value>Αίτημα</value>
+  </data>
+  <data name="Due date" xml:space="preserve">
+    <value>Επιστροφή έως</value>
+  </data>
+  <data name="Returned on" xml:space="preserve">
+    <value>Επιστράφηκε</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>Σχόλιο</value>
+  </data>
+  <data name="withdrawn" xml:space="preserve">
+    <value>αποσύρθηκε</value>
+  </data>
+  <data name="Complete your member profile first." xml:space="preserve">
+    <value>Συμπλήρωσε πρώτα το προφίλ μέλους σου.</value>
+  </data>
+  <data name="The request has been cancelled." xml:space="preserve">
+    <value>Το αίτημα ακυρώθηκε.</value>
+  </data>
+  <data name="The ISBN must be exactly 13 digits." xml:space="preserve">
+    <value>Το ISBN πρέπει να έχει ακριβώς 13 ψηφία.</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Τίτλος</value>
+  </data>
+  <data name="Author" xml:space="preserve">
+    <value>Συγγραφέας</value>
+  </data>
+  <data name="Year published" xml:space="preserve">
+    <value>Έτος έκδοσης</value>
+  </data>
+  <data name="Genre" xml:space="preserve">
+    <value>Είδος</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Περιγραφή</value>
+  </data>
+  <data name="Cover (URL)" xml:space="preserve">
+    <value>Εξώφυλλο (URL)</value>
+  </data>
+  <data name="ISBN" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="Copy code" xml:space="preserve">
+    <value>Κωδικός αντιτύπου</value>
+  </data>
+  <data name="Requested on" xml:space="preserve">
+    <value>Ημ/νία αιτήματος</value>
+  </data>
+  <data name="Loan date" xml:space="preserve">
+    <value>Ημ/νία δανεισμού</value>
+  </data>
+  <data name="Return date" xml:space="preserve">
+    <value>Ημ/νία επιστροφής</value>
+  </data>
+  <data name="Admin note" xml:space="preserve">
+    <value>Σχόλιο διαχειριστή</value>
+  </data>
+  <data name="An unknown error occurred." xml:space="preserve">
+    <value>Παρουσιάστηκε άγνωστο σφάλμα.</value>
+  </data>
+  <data name="Someone else changed this record. Please try again." xml:space="preserve">
+    <value>Κάποιος άλλος άλλαξε αυτή την εγγραφή. Δοκίμασε ξανά.</value>
+  </data>
+  <data name="Incorrect password." xml:space="preserve">
+    <value>Λάθος κωδικός.</value>
+  </data>
+  <data name="Invalid token." xml:space="preserve">
+    <value>Μη έγκυρο διακριτικό.</value>
+  </data>
+  <data name="The email '{0}' is invalid." xml:space="preserve">
+    <value>Το email «{0}» δεν είναι έγκυρο.</value>
+  </data>
+  <data name="The email '{0}' is already registered." xml:space="preserve">
+    <value>Το email «{0}» είναι ήδη εγγεγραμμένο.</value>
+  </data>
+  <data name="The password must be at least {0} characters long." xml:space="preserve">
+    <value>Ο κωδικός πρέπει να έχει τουλάχιστον {0} χαρακτήρες.</value>
+  </data>
+  <data name="The password must contain at least one special character." xml:space="preserve">
+    <value>Ο κωδικός πρέπει να περιέχει τουλάχιστον έναν ειδικό χαρακτήρα.</value>
+  </data>
+  <data name="The password must contain at least one digit (0-9)." xml:space="preserve">
+    <value>Ο κωδικός πρέπει να περιέχει τουλάχιστον ένα ψηφίο (0-9).</value>
+  </data>
+  <data name="The password must contain at least one lowercase letter (a-z)." xml:space="preserve">
+    <value>Ο κωδικός πρέπει να περιέχει τουλάχιστον ένα πεζό γράμμα (a-z).</value>
+  </data>
+  <data name="The password must contain at least one uppercase letter (A-Z)." xml:space="preserve">
+    <value>Ο κωδικός πρέπει να περιέχει τουλάχιστον ένα κεφαλαίο γράμμα (A-Z).</value>
+  </data>
+  <data name="The password must contain at least {0} different characters." xml:space="preserve">
+    <value>Ο κωδικός πρέπει να περιέχει τουλάχιστον {0} διαφορετικούς χαρακτήρες.</value>
+  </data>
+  <data name="This site is a learning and portfolio project. Please do not enter real personal data." xml:space="preserve">
+    <value>Αυτός ο ιστότοπος είναι εκπαιδευτικό project και δείγμα εργασίας. Παρακαλούμε μην καταχωρείς πραγματικά προσωπικά στοιχεία.</value>
+  </data>
+  <data name="What we store" xml:space="preserve">
+    <value>Τι αποθηκεύουμε</value>
+  </data>
+  <data name="Your email address, your password (stored only as a one-way hash), and your name, address and phone number. We also keep your loan history." xml:space="preserve">
+    <value>Τη διεύθυνση email σου, τον κωδικό σου (αποθηκεύεται μόνο ως μη αναστρέψιμο hash) και το όνομα, τη διεύθυνση και το τηλέφωνό σου. Κρατάμε επίσης το ιστορικό των δανεισμών σου.</value>
+  </data>
+  <data name="Why we store it" xml:space="preserve">
+    <value>Γιατί τα αποθηκεύουμε</value>
+  </data>
+  <data name="To run the lending service: to check your membership, to approve loans and to contact you about returns." xml:space="preserve">
+    <value>Για τη λειτουργία της υπηρεσίας δανεισμού: για να ελέγχουμε τη συνδρομή σου, να εγκρίνουμε δανεισμούς και να επικοινωνούμε μαζί σου για τις επιστροφές.</value>
+  </data>
+  <data name="Who can see it" xml:space="preserve">
+    <value>Ποιος μπορεί να τα δει</value>
+  </data>
+  <data name="Only you and the library administrators. Your details are never shared with anyone else." xml:space="preserve">
+    <value>Μόνο εσύ και οι διαχειριστές της βιβλιοθήκης. Τα στοιχεία σου δεν κοινοποιούνται σε κανέναν άλλον.</value>
+  </data>
+  <data name="Cookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="The site uses a sign-in cookie to keep you logged in and a language cookie to remember your choice of English or Greek. It uses no tracking or advertising cookies." xml:space="preserve">
+    <value>Ο ιστότοπος χρησιμοποιεί ένα cookie σύνδεσης για να παραμένεις συνδεδεμένος και ένα cookie γλώσσας για να θυμάται την επιλογή σου (αγγλικά ή ελληνικά). Δεν χρησιμοποιεί cookies παρακολούθησης ή διαφήμισης.</value>
+  </data>
 </root>

@@ -1,8 +1,23 @@
 ﻿@page
 @model PrivacyModel
 @{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = L["Privacy"].Value;
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<h1 class="mb-4">@L["Privacy"]</h1>
+
+<div class="alert alert-warning">
+    @L["This site is a learning and portfolio project. Please do not enter real personal data."]
+</div>
+
+<h4>@L["What we store"]</h4>
+<p>@L["Your email address, your password (stored only as a one-way hash), and your name, address and phone number. We also keep your loan history."]</p>
+
+<h4>@L["Why we store it"]</h4>
+<p>@L["To run the lending service: to check your membership, to approve loans and to contact you about returns."]</p>
+
+<h4>@L["Who can see it"]</h4>
+<p>@L["Only you and the library administrators. Your details are never shared with anyone else."]</p>
+
+<h4>@L["Cookies"]</h4>
+<p>@L["The site uses a sign-in cookie to keep you logged in and a language cookie to remember your choice of English or Greek. It uses no tracking or advertising cookies."]</p>

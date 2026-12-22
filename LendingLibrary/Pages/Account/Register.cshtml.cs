@@ -4,6 +4,7 @@ using LendingLibrary.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
 namespace LendingLibrary.Pages.Account;
 
@@ -11,9 +12,12 @@ public class RegisterModel : PageModel
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
-    public RegisterModel(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)
+    public RegisterModel(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager,
+        IStringLocalizer<SharedResource> localizer)
     {
+        _localizer = localizer;
         _userManager = userManager;
         _signInManager = signInManager;
     }
@@ -23,20 +27,20 @@ public class RegisterModel : PageModel
 
     public class InputModel
     {
-        [Required(ErrorMessage = "Συμπλήρωσε το email.")]
-        [EmailAddress(ErrorMessage = "Μη έγκυρη διεύθυνση email.")]
+        [Required(ErrorMessage = "Enter your email.")]
+        [EmailAddress(ErrorMessage = "Invalid email address.")]
         [Display(Name = "Email")]
         public string Email { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Συμπλήρωσε τον κωδικό.")]
-        [StringLength(100, MinimumLength = 6, ErrorMessage = "Ο κωδικός πρέπει να έχει τουλάχιστον {2} χαρακτήρες.")]
+        [Required(ErrorMessage = "Enter your password.")]
+        [StringLength(100, MinimumLength = 6, ErrorMessage = "The password must be at least {2} characters long.")]
         [DataType(DataType.Password)]
-        [Display(Name = "Κωδικός")]
+        [Display(Name = "Password")]
         public string Password { get; set; } = string.Empty;
 
         [DataType(DataType.Password)]
-        [Compare(nameof(Password), ErrorMessage = "Οι κωδικοί δεν ταιριάζουν.")]
-        [Display(Name = "Επιβεβαίωση κωδικού")]
+        [Compare(nameof(Password), ErrorMessage = "The passwords do not match.")]
+        [Display(Name = "Confirm password")]
         public string ConfirmPassword { get; set; } = string.Empty;
     }
 
@@ -51,22 +55,21 @@ public class RegisterModel : PageModel
         {
             UserName = Input.Email,
             Email = Input.Email
-            // ApprovalStatus = Pending από προεπιλογή (δες το model)
         };
 
         var result = await _userManager.CreateAsync(user, Input.Password);
 
         if (!result.Succeeded)
         {
-            foreach (var error in result.Errors)
-                ModelState.AddModelError(string.Empty, error.Description);
+            foreach (var description in result.Errors.Select(e => e.Description).Distinct())
+                ModelState.AddModelError(string.Empty, description);
             return Page();
         }
 
         await _userManager.AddToRoleAsync(user, Roles.User);
         await _signInManager.SignInAsync(user, isPersistent: false);
 
-        TempData["Success"] = "Ο λογαριασμός σου δημιουργήθηκε! Συμπλήρωσε τα στοιχεία σου για να ολοκληρωθεί η εγγραφή.";
+        TempData["Success"] = _localizer["Your account has been created! Fill in your details to finish registering."].Value;
         return RedirectToPage("/Profile");
     }
 }

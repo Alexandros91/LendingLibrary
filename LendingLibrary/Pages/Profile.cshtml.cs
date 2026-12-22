@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace LendingLibrary.Pages;
 
@@ -15,9 +16,12 @@ public class ProfileModel : PageModel
 {
     private readonly LibraryDbContext _db;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
-    public ProfileModel(LibraryDbContext db, UserManager<ApplicationUser> userManager)
+    public ProfileModel(LibraryDbContext db, UserManager<ApplicationUser> userManager,
+        IStringLocalizer<SharedResource> localizer)
     {
+        _localizer = localizer;
         _db = db;
         _userManager = userManager;
     }
@@ -27,20 +31,20 @@ public class ProfileModel : PageModel
 
     public class InputModel
     {
-        [Required(ErrorMessage = "Συμπλήρωσε το ονοματεπώνυμό σου.")]
-        [StringLength(100, ErrorMessage = "Το ονοματεπώνυμο μπορεί να έχει έως {1} χαρακτήρες.")]
-        [Display(Name = "Ονοματεπώνυμο")]
+        [Required(ErrorMessage = "Enter your full name.")]
+        [StringLength(100, ErrorMessage = "The full name can be at most {1} characters.")]
+        [Display(Name = "Full name")]
         public string FullName { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Συμπλήρωσε τη διεύθυνσή σου.")]
-        [StringLength(200, ErrorMessage = "Η διεύθυνση μπορεί να έχει έως {1} χαρακτήρες.")]
-        [Display(Name = "Διεύθυνση")]
+        [Required(ErrorMessage = "Enter your address.")]
+        [StringLength(200, ErrorMessage = "The address can be at most {1} characters.")]
+        [Display(Name = "Address")]
         public string? Address { get; set; }
 
-        [Required(ErrorMessage = "Συμπλήρωσε το τηλέφωνό σου.")]
-        [Phone(ErrorMessage = "Μη έγκυρος αριθμός τηλεφώνου.")]
+        [Required(ErrorMessage = "Enter your phone number.")]
+        [Phone(ErrorMessage = "Invalid phone number.")]
         [StringLength(20)]
-        [Display(Name = "Τηλέφωνο")]
+        [Display(Name = "Phone")]
         public string? Phone { get; set; }
     }
 
@@ -101,7 +105,7 @@ public class ProfileModel : PageModel
             }
         }
 
-        TempData["Success"] = isNew ? "Το προφίλ σου δημιουργήθηκε!" : "Οι αλλαγές αποθηκεύτηκαν.";
+        TempData["Success"] = isNew ? _localizer["Your profile has been created!"].Value : _localizer["Your changes have been saved."].Value;
         return RedirectToPage();
     }
 

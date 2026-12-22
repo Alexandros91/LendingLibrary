@@ -1,12 +1,12 @@
 ﻿@page
 @model LendingLibrary.Pages.Account.RegisterModel
 @{
-    ViewData["Title"] = "Εγγραφή";
+    ViewData["Title"] = L["Register"].Value;
 }
 
 <div class="row justify-content-center">
     <div class="col-md-5">
-        <h1 class="mb-4">Εγγραφή</h1>
+        <h1 class="mb-4">@L["Register"]</h1>
 
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
@@ -20,7 +20,7 @@
             <div class="mb-3">
                 <label asp-for="Input.Password" class="form-label"></label>
                 <input asp-for="Input.Password" class="form-control" autocomplete="new-password" />
-                <div class="form-text">Τουλάχιστον 6 χαρακτήρες, με ένα ψηφίο και ένα πεζό γράμμα.</div>
+                <div class="form-text">@L["At least 6 characters, with one digit and one lowercase letter."]</div>
                 <span asp-validation-for="Input.Password" class="text-danger"></span>
             </div>
 
@@ -30,10 +30,10 @@
                 <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary w-100">Δημιουργία λογαριασμού</button>
+            <button type="submit" class="btn btn-primary w-100">@L["Create account"]</button>
         </form>
 
-        <p class="mt-3 text-center">Έχεις ήδη λογαριασμό; <a asp-page="./Login">Σύνδεση</a></p>
+        <p class="mt-3 text-center">@L["Already have an account?"] <a asp-page="./Login">@L["Log in"]</a></p>
     </div>
 </div>
 

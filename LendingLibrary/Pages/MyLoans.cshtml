@@ -1,16 +1,16 @@
 ﻿@page
 @model LendingLibrary.Pages.MyLoansModel
 @{
-    ViewData["Title"] = "Οι δανεισμοί μου";
+    ViewData["Title"] = L["My loans"].Value;
 }
 
-<h1 class="mb-4">Οι δανεισμοί μου</h1>
+<h1 class="mb-4">@L["My loans"]</h1>
 
-<h4>Τρέχοντες</h4>
+<h4>@L["Current"]</h4>
 @if (Model.Current.Count == 0)
 {
     <p class="text-muted">
-        Δεν έχεις ενεργούς δανεισμούς ή αιτήματα. <a asp-page="/Books/Index">Δες τον κατάλογο</a>.
+        @L["You have no active loans or requests."] <a asp-page="/Books/Index">@L["Browse the catalogue"]</a>
     </p>
 }
 else
@@ -18,10 +18,10 @@ else
     <table class="table align-middle">
         <thead>
             <tr>
-                <th>Βιβλίο</th>
-                <th>Κατάσταση</th>
-                <th>Αίτημα</th>
-                <th>Επιστροφή έως</th>
+                <th>@L["Book"]</th>
+                <th>@L["Status"]</th>
+                <th>@L["Requested"]</th>
+                <th>@L["Due date"]</th>
                 <th></th>
             </tr>
         </thead>
@@ -36,7 +36,7 @@ else
                         }
                         else
                         {
-                            <span>@l.Title</span> <small class="text-muted">(αποσύρθηκε)</small><br />
+                            <span>@l.Title</span> <small class="text-muted">(@L["withdrawn"])</small><br />
                         }
                         <small class="text-muted">@l.Author</small>
                     </td>
@@ -44,7 +44,7 @@ else
                         <span class="badge @l.Status.BadgeClass()">@l.Status.GetDisplayName()</span>
                         @if (l.IsOverdue)
                         {
-                            <span class="badge bg-danger">Σε καθυστέρηση</span>
+                            <span class="badge bg-danger">@L["Overdue"]</span>
                         }
                     </td>
                     <td>@l.RequestedAt.ToLibraryDate()</td>
@@ -54,8 +54,8 @@ else
                         {
                             <form method="post" asp-page-handler="Cancel" asp-route-loanId="@l.Id">
                                 <button type="submit" class="btn btn-sm btn-outline-danger"
-                                        onclick="return confirm('Να ακυρωθεί το αίτημα;');">
-                                    Ακύρωση
+                                        onclick="return confirm('@L["Cancel this request?"]');">
+                                    @L["Cancel"]
                                 </button>
                             </form>
                         }
@@ -66,21 +66,21 @@ else
     </table>
 }
 
-<h4 class="mt-5">Ιστορικό</h4>
+<h4 class="mt-5">@L["Loan history"]</h4>
 @if (Model.History.Count == 0)
 {
-    <p class="text-muted">Δεν υπάρχει ακόμα ιστορικό.</p>
+    <p class="text-muted">@L["There is no history yet."]</p>
 }
 else
 {
     <table class="table table-sm align-middle">
         <thead>
             <tr>
-                <th>Βιβλίο</th>
-                <th>Κατάσταση</th>
-                <th>Αίτημα</th>
-                <th>Επιστράφηκε</th>
-                <th>Σχόλιο</th>
+                <th>@L["Book"]</th>
+                <th>@L["Status"]</th>
+                <th>@L["Requested"]</th>
+                <th>@L["Returned on"]</th>
+                <th>@L["Note"]</th>
             </tr>
         </thead>
         <tbody>
@@ -94,7 +94,7 @@ else
                         }
                         else
                         {
-                            <span>@l.Title</span> <small class="text-muted">(αποσύρθηκε)</small>
+                            <span>@l.Title</span> <small class="text-muted">(@L["withdrawn"])</small>
                         }
                     </td>
                     <td><span class="badge @l.Status.BadgeClass()">@l.Status.GetDisplayName()</span></td>

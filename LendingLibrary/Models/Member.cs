@@ -11,14 +11,14 @@ public class Member
     public ApplicationUser? User { get; set; }
 
     [Required, StringLength(100)]
-    [Display(Name = "Ονοματεπώνυμο")]
+    [Display(Name = "Full name")]
     public string FullName { get; set; } = string.Empty;
 
     [StringLength(200)]
-    [Display(Name = "Διεύθυνση")]
+    [Display(Name = "Address")]
     public string? Address { get; set; }
 
-    [Display(Name = "Μέλος από")]
+    [Display(Name = "Member since")]
     public DateTime MemberSince { get; set; } = DateTime.UtcNow;
 
     public List<Loan> Loans { get; set; } = new();
