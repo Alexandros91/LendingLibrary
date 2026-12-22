@@ -1,25 +1,25 @@
 ﻿@page
 @model LendingLibrary.Pages.Admin.RequestsModel
 @{
-    ViewData["Title"] = "Αιτήματα δανεισμού";
+    ViewData["Title"] = L["Loan requests"].Value;
 }
 
-<h1 class="mb-4">Αιτήματα δανεισμού</h1>
+<h1 class="mb-4">@L["Loan requests"]</h1>
 
 @if (Model.Requests.Count == 0)
 {
-    <p class="text-muted">Δεν υπάρχουν αιτήματα σε εκκρεμότητα.</p>
+    <p class="text-muted">@L["There are no pending requests."]</p>
 }
 else
 {
     <table class="table align-middle">
         <thead>
             <tr>
-                <th>Αίτημα</th>
-                <th>Μέλος</th>
-                <th>Βιβλίο</th>
-                <th>Έγκριση</th>
-                <th style="min-width: 280px">Απόρριψη</th>
+                <th>@L["Requested"]</th>
+                <th>@L["Member"]</th>
+                <th>@L["Book"]</th>
+                <th>@L["Approve"]</th>
+                <th style="min-width: 280px">@L["Reject"]</th>
             </tr>
         </thead>
         <tbody>
@@ -34,35 +34,35 @@ else
                         <small class="text-muted">@r.Email</small><br />
                         @if (r.AccountStatus != ApprovalStatus.Approved)
                         {
-                            <span class="badge @r.AccountStatus.BadgeClass()">Λογαριασμός: @r.AccountStatus.GetDisplayName()</span>
+                            <span class="badge @r.AccountStatus.BadgeClass()">@L["Account: {0}", r.AccountStatus.GetDisplayName()]</span>
                         }
                         @if (r.MemberHasOverdue)
                         {
-                            <span class="badge bg-danger">Έχει καθυστέρηση</span>
+                            <span class="badge bg-danger">@L["Has an overdue loan"]</span>
                         }
-                        <span class="badge bg-light text-dark border">@r.MemberActiveLoans ενεργοί</span>
+                        <span class="badge bg-light text-dark border">@L["{0} active", r.MemberActiveLoans]</span>
                     </td>
                     <td>
                         <a asp-page="/Books/Details" asp-route-id="@r.BookId">@r.Title</a><br />
                         @if (r.AvailableCopies > 0)
                         {
-                            <small class="text-success">@r.AvailableCopies διαθέσιμα</small>
+                            <small class="text-success">@L["{0} available", r.AvailableCopies]</small>
                         }
                         else
                         {
-                            <small class="text-danger">Κανένα διαθέσιμο</small>
+                            <small class="text-danger">@L["None available"]</small>
                         }
                     </td>
                     <td>
                         <form method="post" asp-page-handler="Approve" asp-route-loanId="@r.LoanId">
-                            <button type="submit" class="btn btn-sm btn-success" disabled="@(!canApprove)">Έγκριση</button>
+                            <button type="submit" class="btn btn-sm btn-success" disabled="@(!canApprove)">@L["Approve"]</button>
                         </form>
                     </td>
                     <td>
                         <form method="post" asp-page-handler="Reject" asp-route-loanId="@r.LoanId" class="d-flex gap-1">
                             <input name="note" class="form-control form-control-sm"
-                                   placeholder="Λόγος απόρριψης" maxlength="300" required />
-                            <button type="submit" class="btn btn-sm btn-outline-danger">Απόρριψη</button>
+                                   placeholder="@L["Reason for rejection"]" maxlength="300" required />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">@L["Reject"]</button>
                         </form>
                     </td>
                 </tr>

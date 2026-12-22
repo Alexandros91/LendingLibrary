@@ -4,6 +4,7 @@ using LendingLibrary.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace LendingLibrary.Pages.Admin;
 
@@ -11,9 +12,11 @@ public class LoansModel : PageModel
 {
     private readonly LibraryDbContext _db;
     private readonly LoanService _loanService;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
-    public LoansModel(LibraryDbContext db, LoanService loanService)
+    public LoansModel(LibraryDbContext db, LoanService loanService, IStringLocalizer<SharedResource> localizer)
     {
+        _localizer = localizer;
         _db = db;
         _loanService = loanService;
     }
@@ -57,7 +60,7 @@ public class LoansModel : PageModel
         var result = await _loanService.ReturnAsync(loanId);
 
         if (result.Success)
-            TempData["Success"] = "Το βιβλίο καταχωρήθηκε ως επιστραμμένο.";
+            TempData["Success"] = _localizer["The book was recorded as returned."].Value;
         else
             TempData["Error"] = result.Error;
 

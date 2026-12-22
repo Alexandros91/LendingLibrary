@@ -1,6 +1,7 @@
 using LendingLibrary.Data;
 using LendingLibrary.Enums;
 using LendingLibrary.Services;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -11,9 +12,11 @@ public class CopiesModel : PageModel
 {
     private readonly LibraryDbContext _db;
     private readonly BookService _books;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
-    public CopiesModel(LibraryDbContext db, BookService books)
+    public CopiesModel(LibraryDbContext db, BookService books, IStringLocalizer<SharedResource> localizer)
     {
+        _localizer = localizer;
         _db = db;
         _books = books;
     }
@@ -57,21 +60,21 @@ public class CopiesModel : PageModel
     public async Task<IActionResult> OnPostAddAsync(int id, int count)
     {
         var result = await _books.AddCopiesAsync(id, count);
-        ShowResult(result, count == 1 ? "Προστέθηκε 1 αντίτυπο." : $"Προστέθηκαν {count} αντίτυπα.");
+        ShowResult(result, count == 1 ? _localizer["1 copy was added."] : _localizer["{0} copies were added.", count]);
         return RedirectToPage(new { id });
     }
 
     public async Task<IActionResult> OnPostLostAsync(int id, int copyId)
     {
         var result = await _books.MarkLostAsync(copyId);
-        ShowResult(result, "Το αντίτυπο καταχωρίστηκε ως χαμένο.");
+        ShowResult(result, _localizer["The copy was marked as lost."]);
         return RedirectToPage(new { id });
     }
 
     public async Task<IActionResult> OnPostFoundAsync(int id, int copyId)
     {
         var result = await _books.MarkFoundAsync(copyId);
-        ShowResult(result, "Το αντίτυπο επέστρεψε στο ράφι.");
+        ShowResult(result, _localizer["The copy is back on the shelf."]);
         return RedirectToPage(new { id });
     }
 

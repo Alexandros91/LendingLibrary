@@ -1,11 +1,11 @@
 ﻿@page
 @model LendingLibrary.Pages.Admin.MembersModel
 @{
-    ViewData["Title"] = "Μέλη";
+    ViewData["Title"] = L["Members"].Value;
     var tabs = new[] { ApprovalStatus.Pending, ApprovalStatus.Approved, ApprovalStatus.Rejected };
 }
 
-<h1 class="mb-4">Μέλη</h1>
+<h1 class="mb-4">@L["Members"]</h1>
 
 <ul class="nav nav-tabs mb-3">
     @foreach (var tab in tabs)
@@ -22,18 +22,18 @@
 
 @if (Model.Members.Count == 0)
 {
-    <p class="text-muted">Δεν υπάρχουν λογαριασμοί σε αυτή την κατάσταση.</p>
+    <p class="text-muted">@L["There are no accounts with this status."]</p>
 }
 else
 {
     <table class="table align-middle">
         <thead>
             <tr>
-                <th>Μέλος</th>
-                <th>Στοιχεία επικοινωνίας</th>
-                <th>Εγγραφή</th>
-                <th>Τελευταίος έλεγχος</th>
-                <th class="text-end">Ενέργειες</th>
+                <th>@L["Member"]</th>
+                <th>@L["Contact details"]</th>
+                <th>@L["Registered"]</th>
+                <th>@L["Last review"]</th>
+                <th class="text-end">@L["Actions"]</th>
             </tr>
         </thead>
         <tbody>
@@ -47,12 +47,12 @@ else
                         }
                         else
                         {
-                            <em class="text-muted">χωρίς προφίλ</em><br />
+                            <em class="text-muted">@L["no profile yet"]</em><br />
                         }
                         <small class="text-muted">@m.Email</small>
                         @if (m.ActiveLoans > 0)
                         {
-                            <br /><span class="badge bg-primary">@m.ActiveLoans ενεργοί δανεισμοί</span>
+                            <br /><span class="badge bg-primary">@(m.ActiveLoans == 1 ? L["1 active loan"] : L["{0} active loans", m.ActiveLoans])</span>
                         }
                     </td>
                     <td>
@@ -62,7 +62,7 @@ else
                         </small>
                         @if (!m.IsProfileComplete)
                         {
-                            <br /><span class="badge bg-warning text-dark">Ελλιπές προφίλ</span>
+                            <br /><span class="badge bg-warning text-dark">@L["Incomplete profile"]</span>
                         }
                     </td>
                     <td><small>@m.CreatedAt.ToLibraryDate()</small></td>
@@ -72,7 +72,7 @@ else
                             {
                                 @reviewed.ToLibraryDate()
                                 <br />
-                                <span class="text-muted">από @m.ReviewedByEmail</span>
+                                <span class="text-muted">@L["by {0}", m.ReviewedByEmail ?? ""]</span>
                             }
                             else
                             {
@@ -87,8 +87,8 @@ else
                                   asp-route-userId="@m.UserId" asp-route-Status="@Model.CurrentStatus" class="d-inline">
                                 <button type="submit" class="btn btn-sm btn-success"
                                         disabled="@(!m.IsProfileComplete)"
-                                        title="@(m.IsProfileComplete ? "" : "Το προφίλ πρέπει να είναι πλήρες")">
-                                    @(m.Status == ApprovalStatus.Rejected ? "Επανενεργοποίηση" : "Έγκριση")
+                                        title="@(m.IsProfileComplete ? "" : L["The profile must be complete"].Value)">
+                                    @(m.Status == ApprovalStatus.Rejected ? L["Reactivate"] : L["Approve"])
                                 </button>
                             </form>
                         }
@@ -97,8 +97,8 @@ else
                             <form method="post" asp-page-handler="Reject"
                                   asp-route-userId="@m.UserId" asp-route-Status="@Model.CurrentStatus" class="d-inline">
                                 <button type="submit" class="btn btn-sm btn-outline-danger"
-                                        onclick="return confirm('Να απορριφθεί ο λογαριασμός @m.Email; Τα εκκρεμή αιτήματά του θα απορριφθούν.');">
-                                    @(m.Status == ApprovalStatus.Approved ? "Απενεργοποίηση" : "Απόρριψη")
+                                        onclick='return confirm(@Json.Serialize(L["Reject the account {0}? Its pending requests will be rejected.", m.Email].Value))'>
+                                    @(m.Status == ApprovalStatus.Approved ? L["Deactivate"] : L["Reject"])
                                 </button>
                             </form>
                         }

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using LendingLibrary.Services;
+using Microsoft.Extensions.Localization;
 
 namespace LendingLibrary.Pages.Admin.Books;
 
@@ -11,9 +12,11 @@ public class IndexModel : PageModel
 {
     private readonly LibraryDbContext _db;
     private readonly BookService _books;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
-    public IndexModel(LibraryDbContext db, BookService books)
+    public IndexModel(LibraryDbContext db, BookService books, IStringLocalizer<SharedResource> localizer)
     {
+        _localizer = localizer;
         _db = db;
         _books = books;
     }
@@ -46,14 +49,14 @@ public class IndexModel : PageModel
     public async Task<IActionResult> OnPostWithdrawAsync(int bookId)
     {
         var result = await _books.WithdrawAsync(bookId);
-        ShowResult(result, "Το βιβλίο αποσύρθηκε από τον κατάλογο.");
+        ShowResult(result, _localizer["The book was withdrawn from the catalogue."]);
         return RedirectToPage(new { Search });
     }
 
     public async Task<IActionResult> OnPostRestoreAsync(int bookId)
     {
         var result = await _books.RestoreAsync(bookId);
-        ShowResult(result, "Το βιβλίο επέστρεψε στον κατάλογο.");
+        ShowResult(result, _localizer["The book is back in the catalogue."]);
         return RedirectToPage(new { Search });
     }
 

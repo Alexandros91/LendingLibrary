@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace LendingLibrary.Pages.Admin;
 
@@ -14,9 +15,12 @@ public class MembersModel : PageModel
     private readonly LibraryDbContext _db;
     private readonly MemberApprovalService _approval;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
-    public MembersModel(LibraryDbContext db, MemberApprovalService approval, UserManager<ApplicationUser> userManager)
+    public MembersModel(LibraryDbContext db, MemberApprovalService approval, UserManager<ApplicationUser> userManager,
+        IStringLocalizer<SharedResource> localizer)
     {
+        _localizer = localizer;
         _db = db;
         _approval = approval;
         _userManager = userManager;
@@ -65,14 +69,14 @@ public class MembersModel : PageModel
     public async Task<IActionResult> OnPostApproveAsync(string userId)
     {
         var result = await _approval.ApproveAsync(userId, _userManager.GetUserId(User)!);
-        ShowResult(result, "Ο λογαριασμός εγκρίθηκε.");
+        ShowResult(result, _localizer["The account was approved."]);
         return RedirectToPage(new { Status });
     }
 
     public async Task<IActionResult> OnPostRejectAsync(string userId)
     {
         var result = await _approval.RejectAsync(userId, _userManager.GetUserId(User)!);
-        ShowResult(result, "Ο λογαριασμός απορρίφθηκε.");
+        ShowResult(result, _localizer["The account was rejected."]);
         return RedirectToPage(new { Status });
     }
 

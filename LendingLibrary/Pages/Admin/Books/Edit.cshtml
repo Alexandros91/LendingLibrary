@@ -1,11 +1,11 @@
 ﻿@page "{id:int?}"
 @model LendingLibrary.Pages.Admin.Books.EditModel
 @{
-    ViewData["Title"] = Model.IsNew ? "Νέο βιβλίο" : "Επεξεργασία βιβλίου";
+    ViewData["Title"] = (Model.IsNew ? L["New book"] : L["Edit book"]).Value;
 }
 
 <nav class="mb-3">
-    <a asp-page="./Index">&larr; Βιβλία</a>
+    <a asp-page="./Index">&larr; @L["Books"]</a>
 </nav>
 
 <h1 class="mb-4">@ViewData["Title"]</h1>
@@ -25,7 +25,7 @@
                 <div class="input-group">
                     <input asp-for="Input.Isbn" class="form-control font-monospace" inputmode="numeric" maxlength="13" />
                     <button type="submit" asp-page-handler="Lookup" formnovalidate class="btn btn-outline-secondary">
-                        Συμπλήρωση από ISBN
+                        @L["Fill in from ISBN"]
                     </button>
                 </div>
                 <span asp-validation-for="Input.Isbn" class="text-danger"></span>
@@ -76,15 +76,15 @@
                 </div>
             }
 
-            <button type="submit" asp-page-handler="Save" class="btn btn-primary">Αποθήκευση</button>
-            <a asp-page="./Index" class="btn btn-link">Άκυρο</a>
+            <button type="submit" asp-page-handler="Save" class="btn btn-primary">@L["Save"]</button>
+            <a asp-page="./Index" class="btn btn-link">@L["Cancel"]</a>
         </form>
     </div>
 
     <div class="col-lg-4">
         @if (!string.IsNullOrWhiteSpace(Model.Input.CoverUrl))
         {
-            <img src="@Model.Input.CoverUrl" alt="Εξώφυλλο" class="img-fluid rounded shadow-sm" />
+            <img src="@Model.Input.CoverUrl" alt="@L["Cover"]" class="img-fluid rounded shadow-sm" />
         }
     </div>
 </div>

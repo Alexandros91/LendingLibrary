@@ -645,4 +645,283 @@
   <data name="The account was deactivated." xml:space="preserve">
     <value>Ο λογαριασμός απενεργοποιήθηκε.</value>
   </data>
+  <data name="Books" xml:space="preserve">
+    <value>Βιβλία</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Μέλη</value>
+  </data>
+  <data name="Loans" xml:space="preserve">
+    <value>Δανεισμοί</value>
+  </data>
+  <data name="Accounts awaiting approval" xml:space="preserve">
+    <value>Λογαριασμοί σε αναμονή</value>
+  </data>
+  <data name="Pending requests" xml:space="preserve">
+    <value>Αιτήματα σε εκκρεμότητα</value>
+  </data>
+  <data name="Requests" xml:space="preserve">
+    <value>Αιτήματα</value>
+  </data>
+  <data name="Active loans" xml:space="preserve">
+    <value>Ενεργοί δανεισμοί</value>
+  </data>
+  <data name="Overdue loans" xml:space="preserve">
+    <value>Καθυστερημένοι</value>
+  </data>
+  <data name="Review members" xml:space="preserve">
+    <value>Έλεγχος μελών</value>
+  </data>
+  <data name="Loan requests" xml:space="preserve">
+    <value>Αιτήματα δανεισμού</value>
+  </data>
+  <data name="Review requests" xml:space="preserve">
+    <value>Έλεγχος αιτημάτων</value>
+  </data>
+  <data name="All loans" xml:space="preserve">
+    <value>Όλοι οι δανεισμοί</value>
+  </data>
+  <data name="View overdue" xml:space="preserve">
+    <value>Καθυστερήσεις</value>
+  </data>
+  <data name="There are no accounts with this status." xml:space="preserve">
+    <value>Δεν υπάρχουν λογαριασμοί σε αυτή την κατάσταση.</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>Μέλος</value>
+  </data>
+  <data name="Contact details" xml:space="preserve">
+    <value>Στοιχεία επικοινωνίας</value>
+  </data>
+  <data name="Registered" xml:space="preserve">
+    <value>Εγγραφή</value>
+  </data>
+  <data name="Last review" xml:space="preserve">
+    <value>Τελευταίος έλεγχος</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Ενέργειες</value>
+  </data>
+  <data name="no profile yet" xml:space="preserve">
+    <value>χωρίς προφίλ</value>
+  </data>
+  <data name="1 active loan" xml:space="preserve">
+    <value>1 ενεργός δανεισμός</value>
+  </data>
+  <data name="{0} active loans" xml:space="preserve">
+    <value>{0} ενεργοί δανεισμοί</value>
+  </data>
+  <data name="Incomplete profile" xml:space="preserve">
+    <value>Ελλιπές προφίλ</value>
+  </data>
+  <data name="by {0}" xml:space="preserve">
+    <value>από {0}</value>
+  </data>
+  <data name="The profile must be complete" xml:space="preserve">
+    <value>Το προφίλ πρέπει να είναι πλήρες</value>
+  </data>
+  <data name="Reactivate" xml:space="preserve">
+    <value>Επανενεργοποίηση</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Έγκριση</value>
+  </data>
+  <data name="Reject the account {0}? Its pending requests will be rejected." xml:space="preserve">
+    <value>Να απορριφθεί ο λογαριασμός {0}; Τα εκκρεμή αιτήματά του θα απορριφθούν.</value>
+  </data>
+  <data name="Deactivate" xml:space="preserve">
+    <value>Απενεργοποίηση</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Απόρριψη</value>
+  </data>
+  <data name="The account was approved." xml:space="preserve">
+    <value>Ο λογαριασμός εγκρίθηκε.</value>
+  </data>
+  <data name="The account was rejected." xml:space="preserve">
+    <value>Ο λογαριασμός απορρίφθηκε.</value>
+  </data>
+  <data name="There are no loans in this view." xml:space="preserve">
+    <value>Δεν υπάρχουν δανεισμοί σε αυτή την προβολή.</value>
+  </data>
+  <data name="Loaned" xml:space="preserve">
+    <value>Δανεισμός</value>
+  </data>
+  <data name="Copy {0}" xml:space="preserve">
+    <value>Αντίτυπο {0}</value>
+  </data>
+  <data name="1 day late" xml:space="preserve">
+    <value>1 μέρα καθυστέρηση</value>
+  </data>
+  <data name="{0} days late" xml:space="preserve">
+    <value>{0} μέρες καθυστέρηση</value>
+  </data>
+  <data name="Confirm the return of “{0}” ({1})?" xml:space="preserve">
+    <value>Επιβεβαίωση επιστροφής του «{0}» ({1});</value>
+  </data>
+  <data name="The book was recorded as returned." xml:space="preserve">
+    <value>Το βιβλίο καταχωρήθηκε ως επιστραμμένο.</value>
+  </data>
+  <data name="There are no pending requests." xml:space="preserve">
+    <value>Δεν υπάρχουν αιτήματα σε εκκρεμότητα.</value>
+  </data>
+  <data name="Account: {0}" xml:space="preserve">
+    <value>Λογαριασμός: {0}</value>
+  </data>
+  <data name="Has an overdue loan" xml:space="preserve">
+    <value>Έχει καθυστέρηση</value>
+  </data>
+  <data name="{0} active" xml:space="preserve">
+    <value>{0} ενεργοί</value>
+  </data>
+  <data name="{0} available" xml:space="preserve">
+    <value>{0} διαθέσιμα</value>
+  </data>
+  <data name="None available" xml:space="preserve">
+    <value>Κανένα διαθέσιμο</value>
+  </data>
+  <data name="Reason for rejection" xml:space="preserve">
+    <value>Λόγος απόρριψης</value>
+  </data>
+  <data name="The request was approved and a copy was reserved." xml:space="preserve">
+    <value>Το αίτημα εγκρίθηκε και δεσμεύτηκε αντίτυπο.</value>
+  </data>
+  <data name="The request was rejected." xml:space="preserve">
+    <value>Το αίτημα απορρίφθηκε.</value>
+  </data>
+  <data name="New book" xml:space="preserve">
+    <value>Νέο βιβλίο</value>
+  </data>
+  <data name="Title, author or ISBN..." xml:space="preserve">
+    <value>Τίτλος, συγγραφέας ή ISBN...</value>
+  </data>
+  <data name="Copies" xml:space="preserve">
+    <value>Αντίτυπα</value>
+  </data>
+  <data name="Withdrawn" xml:space="preserve">
+    <value>Αποσυρμένο</value>
+  </data>
+  <data name="Copies available" xml:space="preserve">
+    <value>Διαθέσιμα</value>
+  </data>
+  <data name="Copies on loan" xml:space="preserve">
+    <value>Δανεισμένα</value>
+  </data>
+  <data name="Copies lost" xml:space="preserve">
+    <value>Χαμένα</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Επεξεργασία</value>
+  </data>
+  <data name="Withdraw “{0}” from the catalogue? Pending requests will be rejected." xml:space="preserve">
+    <value>Να αποσυρθεί το «{0}» από τον κατάλογο; Τα εκκρεμή αιτήματα θα απορριφθούν.</value>
+  </data>
+  <data name="Withdraw" xml:space="preserve">
+    <value>Απόσυρση</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>Επαναφορά</value>
+  </data>
+  <data name="The book was withdrawn from the catalogue." xml:space="preserve">
+    <value>Το βιβλίο αποσύρθηκε από τον κατάλογο.</value>
+  </data>
+  <data name="The book is back in the catalogue." xml:space="preserve">
+    <value>Το βιβλίο επέστρεψε στον κατάλογο.</value>
+  </data>
+  <data name="Copies: {0}" xml:space="preserve">
+    <value>Αντίτυπα: {0}</value>
+  </data>
+  <data name="Withdrawn book" xml:space="preserve">
+    <value>Αποσυρμένο βιβλίο</value>
+  </data>
+  <data name="New copies" xml:space="preserve">
+    <value>Νέα αντίτυπα</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Προσθήκη</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Κωδικός</value>
+  </data>
+  <data name="Currently with" xml:space="preserve">
+    <value>Τώρα το έχει</value>
+  </data>
+  <data name="Total loans" xml:space="preserve">
+    <value>Δανεισμοί συνολικά</value>
+  </data>
+  <data name="due {0}" xml:space="preserve">
+    <value>έως {0}</value>
+  </data>
+  <data name="Mark {0} as lost?" xml:space="preserve">
+    <value>Να καταχωριστεί το {0} ως χαμένο;</value>
+  </data>
+  <data name="Mark as lost" xml:space="preserve">
+    <value>Χάθηκε</value>
+  </data>
+  <data name="Mark as found" xml:space="preserve">
+    <value>Βρέθηκε</value>
+  </data>
+  <data name="1 copy was added." xml:space="preserve">
+    <value>Προστέθηκε 1 αντίτυπο.</value>
+  </data>
+  <data name="{0} copies were added." xml:space="preserve">
+    <value>Προστέθηκαν {0} αντίτυπα.</value>
+  </data>
+  <data name="The copy was marked as lost." xml:space="preserve">
+    <value>Το αντίτυπο καταχωρίστηκε ως χαμένο.</value>
+  </data>
+  <data name="The copy is back on the shelf." xml:space="preserve">
+    <value>Το αντίτυπο επέστρεψε στο ράφι.</value>
+  </data>
+  <data name="Fill in from ISBN" xml:space="preserve">
+    <value>Συμπλήρωση από ISBN</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Αποθήκευση</value>
+  </data>
+  <data name="Cover" xml:space="preserve">
+    <value>Εξώφυλλο</value>
+  </data>
+  <data name="Enter the title." xml:space="preserve">
+    <value>Συμπλήρωσε τον τίτλο.</value>
+  </data>
+  <data name="Enter the author." xml:space="preserve">
+    <value>Συμπλήρωσε τον συγγραφέα.</value>
+  </data>
+  <data name="Enter the ISBN." xml:space="preserve">
+    <value>Συμπλήρωσε το ISBN.</value>
+  </data>
+  <data name="Invalid year." xml:space="preserve">
+    <value>Μη έγκυρο έτος.</value>
+  </data>
+  <data name="Invalid URL." xml:space="preserve">
+    <value>Μη έγκυρη διεύθυνση.</value>
+  </data>
+  <data name="Between 1 and 20 copies." xml:space="preserve">
+    <value>Από 1 έως 20 αντίτυπα.</value>
+  </data>
+  <data name="Initial copies" xml:space="preserve">
+    <value>Αρχικά αντίτυπα</value>
+  </data>
+  <data name="Enter a 13-digit ISBN to look it up." xml:space="preserve">
+    <value>Γράψε ένα ISBN με 13 ψηφία για να γίνει αναζήτηση.</value>
+  </data>
+  <data name="This ISBN is already in the library: “{0}”. If you want more copies, use the Copies button on that book." xml:space="preserve">
+    <value>Το ISBN υπάρχει ήδη στη βιβλιοθήκη: «{0}». Αν θέλεις περισσότερα αντίτυπα, χρησιμοποίησε το κουμπί «Αντίτυπα» σε εκείνο το βιβλίο.</value>
+  </data>
+  <data name="The book “{0}” was added with {1} copies." xml:space="preserve">
+    <value>Το βιβλίο «{0}» προστέθηκε με {1} αντίτυπα.</value>
+  </data>
+  <data name="Your changes to “{0}” were saved." xml:space="preserve">
+    <value>Οι αλλαγές στο «{0}» αποθηκεύτηκαν.</value>
+  </data>
+  <data name="Found on Open Library. Check the details and press “Save”." xml:space="preserve">
+    <value>Βρέθηκε στο Open Library. Έλεγξε τα στοιχεία και πάτα «Αποθήκευση».</value>
+  </data>
+  <data name="The ISBN was not found on Open Library. Fill in the details by hand." xml:space="preserve">
+    <value>Το ISBN δεν βρέθηκε στο Open Library. Συμπλήρωσε τα στοιχεία με το χέρι.</value>
+  </data>
+  <data name="Open Library did not respond. Try again shortly or fill in the details by hand." xml:space="preserve">
+    <value>Το Open Library δεν απάντησε. Δοκίμασε ξανά σε λίγο ή συμπλήρωσε τα στοιχεία με το χέρι.</value>
+  </data>
 </root>

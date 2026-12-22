@@ -1,7 +1,7 @@
 ﻿@page
 @model LendingLibrary.Pages.Admin.IndexModel
 @{
-    ViewData["Title"] = "Διαχείριση";
+    ViewData["Title"] = L["Administration"].Value;
 }
 
 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
@@ -9,10 +9,10 @@
         <div class="card h-100 @(Model.Counts.PendingMembers > 0 ? "border-warning" : "")">
             <div class="card-body">
                 <div class="display-6">@Model.Counts.PendingMembers</div>
-                <div class="text-muted">Λογαριασμοί σε αναμονή</div>
+                <div class="text-muted">@L["Accounts awaiting approval"]</div>
             </div>
             <div class="card-footer bg-transparent">
-                <a asp-page="./Members">Έλεγχος μελών &rarr;</a>
+                <a asp-page="./Members">@L["Review members"] &rarr;</a>
             </div>
         </div>
     </div>
@@ -20,10 +20,10 @@
         <div class="card h-100 @(Model.Counts.PendingRequests > 0 ? "border-warning" : "")">
             <div class="card-body">
                 <div class="display-6">@Model.Counts.PendingRequests</div>
-                <div class="text-muted">Αιτήματα δανεισμού</div>
+                <div class="text-muted">@L["Loan requests"]</div>
             </div>
             <div class="card-footer bg-transparent">
-                <a asp-page="./Requests">Έλεγχος αιτημάτων &rarr;</a>
+                <a asp-page="./Requests">@L["Review requests"] &rarr;</a>
             </div>
         </div>
     </div>
@@ -31,10 +31,10 @@
         <div class="card h-100">
             <div class="card-body">
                 <div class="display-6">@Model.Counts.ActiveLoans</div>
-                <div class="text-muted">Ενεργοί δανεισμοί</div>
+                <div class="text-muted">@L["Active loans"]</div>
             </div>
             <div class="card-footer bg-transparent">
-                <a asp-page="./Loans">Όλοι οι δανεισμοί &rarr;</a>
+                <a asp-page="./Loans">@L["All loans"] &rarr;</a>
             </div>
         </div>
     </div>
@@ -42,10 +42,10 @@
         <div class="card h-100 @(Model.Counts.OverdueLoans > 0 ? "border-danger" : "")">
             <div class="card-body">
                 <div class="display-6 @(Model.Counts.OverdueLoans > 0 ? "text-danger" : "")">@Model.Counts.OverdueLoans</div>
-                <div class="text-muted">Σε καθυστέρηση</div>
+                <div class="text-muted">@L["Overdue"]</div>
             </div>
             <div class="card-footer bg-transparent">
-                <a asp-page="./Loans" asp-route-OverdueOnly="true">Καθυστερήσεις &rarr;</a>
+                <a asp-page="./Loans" asp-route-OverdueOnly="true">@L["View overdue"] &rarr;</a>
             </div>
         </div>
     </div>

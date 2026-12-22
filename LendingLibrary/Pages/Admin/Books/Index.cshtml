@@ -1,34 +1,34 @@
 ﻿@page
 @model LendingLibrary.Pages.Admin.Books.IndexModel
 @{
-    ViewData["Title"] = "Βιβλία";
+    ViewData["Title"] = L["Books"].Value;
 }
 
 <nav class="mb-3">
-    <a asp-page="../Index">&larr; Διαχείριση</a>
+    <a asp-page="../Index">&larr; @L["Administration"]</a>
 </nav>
 
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h1 class="mb-0">Βιβλία</h1>
-    <a asp-page="./Edit" class="btn btn-primary">+ Νέο βιβλίο</a>
+    <h1 class="mb-0">@L["Books"]</h1>
+    <a asp-page="./Edit" class="btn btn-primary">+ @L["New book"]</a>
 </div>
 
 <form method="get" class="row g-2 mb-3">
     <div class="col-md-8">
-        <input asp-for="Search" class="form-control" placeholder="Τίτλος, συγγραφέας ή ISBN..." />
+        <input asp-for="Search" class="form-control" placeholder="@L["Title, author or ISBN..."]" />
     </div>
     <div class="col-md-2 d-grid">
-        <button type="submit" class="btn btn-outline-primary">Αναζήτηση</button>
+        <button type="submit" class="btn btn-outline-primary">@L["Search"]</button>
     </div>
 </form>
 
 <table class="table align-middle">
     <thead>
         <tr>
-            <th>Βιβλίο</th>
+            <th>@L["Book"]</th>
             <th>ISBN</th>
-            <th>Είδος</th>
-            <th>Αντίτυπα</th>
+            <th>@L["Genre"]</th>
+            <th>@L["Copies"]</th>
             <th></th>
         </tr>
     </thead>
@@ -40,31 +40,31 @@
                     <strong>@b.Title</strong>
                     @if (!b.IsActive)
                     {
-                        <span class="badge bg-secondary ms-1">Αποσυρμένο</span>
+                        <span class="badge bg-secondary ms-1">@L["Withdrawn"]</span>
                     }
                     <br /><small class="text-muted">@b.Author</small>
                 </td>
                 <td><small class="font-monospace">@b.Isbn</small></td>
                 <td><small>@b.Genre.GetDisplayName()</small></td>
                 <td>
-                    <span class="badge bg-success" title="Διαθέσιμα">@b.Available</span>
-                    <span class="badge bg-primary" title="Δανεισμένα">@b.OnLoan</span>
+                    <span class="badge bg-success" title="@L["Copies available"]">@b.Available</span>
+                    <span class="badge bg-primary" title="@L["Copies on loan"]">@b.OnLoan</span>
                     @if (b.Lost > 0)
                     {
-                        <span class="badge bg-danger" title="Χαμένα">@b.Lost</span>
+                        <span class="badge bg-danger" title="@L["Copies lost"]">@b.Lost</span>
                     }
                 </td>
                 <td class="text-end text-nowrap">
-                    <a asp-page="./Edit" asp-route-id="@b.Id" class="btn btn-sm btn-outline-secondary">Επεξεργασία</a>
-                    <a asp-page="./Copies" asp-route-id="@b.Id" class="btn btn-sm btn-outline-secondary">Αντίτυπα</a>
+                    <a asp-page="./Edit" asp-route-id="@b.Id" class="btn btn-sm btn-outline-secondary">@L["Edit"]</a>
+                    <a asp-page="./Copies" asp-route-id="@b.Id" class="btn btn-sm btn-outline-secondary">@L["Copies"]</a>
 
                     @if (b.IsActive)
                     {
                         <form method="post" asp-page-handler="Withdraw"
                               asp-route-bookId="@b.Id" asp-route-Search="@Model.Search" class="d-inline">
                             <button type="submit" class="btn btn-sm btn-outline-danger"
-                                    onclick="return confirm('Να αποσυρθεί το «@b.Title» από τον κατάλογο; Τα εκκρεμή αιτήματα θα απορριφθούν.');">
-                                Απόσυρση
+                                    onclick='return confirm(@Json.Serialize(L["Withdraw “{0}” from the catalogue? Pending requests will be rejected.", b.Title].Value))'>
+                                @L["Withdraw"]
                             </button>
                         </form>
                     }
@@ -72,7 +72,7 @@
                     {
                         <form method="post" asp-page-handler="Restore"
                               asp-route-bookId="@b.Id" asp-route-Search="@Model.Search" class="d-inline">
-                            <button type="submit" class="btn btn-sm btn-outline-success">Επαναφορά</button>
+                            <button type="submit" class="btn btn-sm btn-outline-success">@L["Restore"]</button>
                         </form>
                     }
                 </td>

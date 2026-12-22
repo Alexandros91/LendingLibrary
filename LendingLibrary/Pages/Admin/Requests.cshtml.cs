@@ -4,6 +4,7 @@ using LendingLibrary.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace LendingLibrary.Pages.Admin;
 
@@ -11,9 +12,11 @@ public class RequestsModel : PageModel
 {
     private readonly LibraryDbContext _db;
     private readonly LoanService _loanService;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
-    public RequestsModel(LibraryDbContext db, LoanService loanService)
+    public RequestsModel(LibraryDbContext db, LoanService loanService, IStringLocalizer<SharedResource> localizer)
     {
+        _localizer = localizer;
         _db = db;
         _loanService = loanService;
     }
@@ -45,14 +48,14 @@ public class RequestsModel : PageModel
     public async Task<IActionResult> OnPostApproveAsync(int loanId)
     {
         var result = await _loanService.ApproveAsync(loanId);
-        ShowResult(result, "Το αίτημα εγκρίθηκε και δεσμεύτηκε αντίτυπο.");
+        ShowResult(result, _localizer["The request was approved and a copy was reserved."]);
         return RedirectToPage();
     }
 
     public async Task<IActionResult> OnPostRejectAsync(int loanId, string? note)
     {
         var result = await _loanService.RejectAsync(loanId, note);
-        ShowResult(result, "Το αίτημα απορρίφθηκε.");
+        ShowResult(result, _localizer["The request was rejected."]);
         return RedirectToPage();
     }
 

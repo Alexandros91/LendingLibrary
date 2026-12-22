@@ -1,24 +1,24 @@
 ﻿@page
 @model LendingLibrary.Pages.Admin.LoansModel
 @{
-    ViewData["Title"] = "Ενεργοί δανεισμοί";
+    ViewData["Title"] = L["Active loans"].Value;
 }
 
-<h1 class="mb-4">Ενεργοί δανεισμοί</h1>
+<h1 class="mb-4">@L["Active loans"]</h1>
 
 @if (Model.Loans.Count == 0)
 {
-    <p class="text-muted">Δεν υπάρχουν δανεισμοί σε αυτή την προβολή.</p>
+    <p class="text-muted">@L["There are no loans in this view."]</p>
 }
 else
 {
     <table class="table align-middle">
         <thead>
             <tr>
-                <th>Μέλος</th>
-                <th>Βιβλίο</th>
-                <th>Δανεισμός</th>
-                <th>Επιστροφή έως</th>
+                <th>@L["Member"]</th>
+                <th>@L["Book"]</th>
+                <th>@L["Loaned"]</th>
+                <th>@L["Due date"]</th>
                 <th></th>
             </tr>
         </thead>
@@ -33,22 +33,22 @@ else
                     </td>
                     <td>
                         <a asp-page="/Books/Details" asp-route-id="@l.BookId">@l.Title</a><br />
-                        <small class="text-muted">Αντίτυπο @l.InventoryCode</small>
+                        <small class="text-muted">@L["Copy {0}", l.InventoryCode]</small>
                     </td>
                     <td><small>@l.LoanedAt.ToLibraryDate()</small></td>
                     <td>
                         @l.DueDate.ToLibraryDate()
                         @if (l.DaysLate > 0)
                         {
-                            <br /><span class="badge bg-danger">@l.DaysLate @(l.DaysLate == 1 ? "μέρα" : "μέρες") καθυστέρηση</span>
+                            <br /><span class="badge bg-danger">@(l.DaysLate == 1 ? L["1 day late"] : L["{0} days late", l.DaysLate])</span>
                         }
                     </td>
                     <td class="text-end">
                         <form method="post" asp-page-handler="Return"
                               asp-route-loanId="@l.LoanId" asp-route-OverdueOnly="@Model.OverdueOnly">
                             <button type="submit" class="btn btn-sm btn-primary"
-                                    onclick="return confirm('Επιβεβαίωση επιστροφής του «@l.Title» (@l.InventoryCode);');">
-                                Επιστράφηκε
+                                    onclick='return confirm(@Json.Serialize(L["Confirm the return of “{0}” ({1})?", l.Title, l.InventoryCode].Value))'>
+                                @L["Returned"]
                             </button>
                         </form>
                     </td>
