@@ -1,8 +1,12 @@
-﻿@using LendingLibrary
+﻿@using System.Globalization
+@using LendingLibrary
 @using LendingLibrary.Enums
 @using LendingLibrary.Helpers
 @using LendingLibrary.Models
 @using LendingLibrary.Data
+@using Microsoft.Extensions.Localization
 
 @namespace LendingLibrary.Pages
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@inject IStringLocalizer<SharedResource> L

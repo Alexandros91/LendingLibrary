@@ -1,0 +1,13 @@
+﻿@{
+    var current = CultureInfo.CurrentUICulture.Name;
+    var returnUrl = $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}";
+}
+
+<form method="post" asp-page="/Language" asp-route-returnUrl="@returnUrl" class="d-flex align-items-center ms-sm-2">
+    <div class="btn-group btn-group-sm" role="group" aria-label="@L["Language"]">
+        <button type="submit" name="culture" value="@AppCultures.English" lang="en"
+                class="btn @(current == AppCultures.English ? "btn-secondary" : "btn-outline-secondary")">EN</button>
+        <button type="submit" name="culture" value="@AppCultures.Greek" lang="el"
+                class="btn @(current == AppCultures.Greek ? "btn-secondary" : "btn-outline-secondary")">ΕΛ</button>
+    </div>
+</form>

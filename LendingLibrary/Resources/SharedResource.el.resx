@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Lending Library" xml:space="preserve">
+    <value>Δανειστική Βιβλιοθήκη</value>
+  </data>
+  <data name="Catalogue" xml:space="preserve">
+    <value>Κατάλογος</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Απόρρητο</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Γλώσσα</value>
+  </data>
+  <data name="Administration" xml:space="preserve">
+    <value>Διαχείριση</value>
+  </data>
+  <data name="My loans" xml:space="preserve">
+    <value>Οι δανεισμοί μου</value>
+  </data>
+  <data name="My profile" xml:space="preserve">
+    <value>Το προφίλ μου</value>
+  </data>
+  <data name="Log out" xml:space="preserve">
+    <value>Αποσύνδεση</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Εγγραφή</value>
+  </data>
+  <data name="Log in" xml:space="preserve">
+    <value>Σύνδεση</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Αρχική</value>
+  </data>
+  <data name="{0} titles · {1} copies available right now" xml:space="preserve">
+    <value>{0} τίτλοι · {1} αντίτυπα διαθέσιμα αυτή τη στιγμή</value>
+  </data>
+  <data name="Title or author..." xml:space="preserve">
+    <value>Τίτλος ή συγγραφέας...</value>
+  </data>
+  <data name="Search for a book" xml:space="preserve">
+    <value>Αναζήτηση βιβλίου</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Αναζήτηση</value>
+  </data>
+  <data name="Your library" xml:space="preserve">
+    <value>Η βιβλιοθήκη σου</value>
+  </data>
+  <data name="Your account is awaiting approval from the library. Until then, you can browse the catalogue." xml:space="preserve">
+    <value>Ο λογαριασμός σου περιμένει έγκριση από τη βιβλιοθήκη. Μέχρι τότε μπορείς να ψάξεις τον κατάλογο.</value>
+  </data>
+  <data name="Books you have" xml:space="preserve">
+    <value>Βιβλία που έχεις</value>
+  </data>
+  <data name="Requests awaiting approval" xml:space="preserve">
+    <value>Αιτήματα σε αναμονή</value>
+  </data>
+  <data name="Next return" xml:space="preserve">
+    <value>Επόμενη επιστροφή</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>Σε καθυστέρηση</value>
+  </data>
+  <data name="You have an overdue book. Return it so you can borrow again." xml:space="preserve">
+    <value>Έχεις βιβλίο σε καθυστέρηση. Επέστρεψέ το για να μπορείς να δανειστείς ξανά.</value>
+  </data>
+  <data name="To borrow books, first complete your member profile." xml:space="preserve">
+    <value>Για να δανειστείς βιβλία, συμπλήρωσε πρώτα το προφίλ μέλους σου.</value>
+  </data>
+  <data name="Complete profile" xml:space="preserve">
+    <value>Συμπλήρωση προφίλ</value>
+  </data>
+  <data name="How it works" xml:space="preserve">
+    <value>Πώς λειτουργεί</value>
+  </data>
+  <data name="Sign up" xml:space="preserve">
+    <value>Κάνε εγγραφή</value>
+  </data>
+  <data name="Create an account and fill in your details. The library checks them and approves your membership card." xml:space="preserve">
+    <value>Δημιούργησε λογαριασμό και συμπλήρωσε τα στοιχεία σου. Η βιβλιοθήκη τα ελέγχει και εγκρίνει την κάρτα μέλους σου.</value>
+  </data>
+  <data name="Request a book" xml:space="preserve">
+    <value>Ζήτα ένα βιβλίο</value>
+  </data>
+  <data name="Find something you like in the catalogue and press “Borrow”. You can have up to {0} books or requests at a time." xml:space="preserve">
+    <value>Βρες ό,τι σε ενδιαφέρει στον κατάλογο και πάτα «Δανείσου». Μπορείς να έχεις έως {0} βιβλία ή αιτήματα ταυτόχρονα.</value>
+  </data>
+  <data name="Collect and read" xml:space="preserve">
+    <value>Παράλαβε και διάβασε</value>
+  </data>
+  <data name="Once your request is approved, the book is yours for {0} days." xml:space="preserve">
+    <value>Μόλις εγκριθεί το αίτημα, το βιβλίο είναι δικό σου για {0} μέρες.</value>
+  </data>
+  <data name="I already have an account" xml:space="preserve">
+    <value>Έχω ήδη λογαριασμό</value>
+  </data>
+  <data name="New arrivals" xml:space="preserve">
+    <value>Νέες αφίξεις</value>
+  </data>
+  <data name="Popular" xml:space="preserve">
+    <value>Δημοφιλή</value>
+  </data>
+  <data name="Novel" xml:space="preserve">
+    <value>Μυθιστόρημα</value>
+  </data>
+  <data name="Science fiction" xml:space="preserve">
+    <value>Επιστημονική φαντασία</value>
+  </data>
+  <data name="Fantasy" xml:space="preserve">
+    <value>Φαντασία</value>
+  </data>
+  <data name="Crime" xml:space="preserve">
+    <value>Αστυνομικό</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>Ιστορία</value>
+  </data>
+  <data name="Science" xml:space="preserve">
+    <value>Επιστήμη</value>
+  </data>
+  <data name="Children's" xml:space="preserve">
+    <value>Παιδικό</value>
+  </data>
+  <data name="Poetry" xml:space="preserve">
+    <value>Ποίηση</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Άλλο</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>Διαθέσιμο</value>
+  </data>
+  <data name="On loan" xml:space="preserve">
+    <value>Δανεισμένο</value>
+  </data>
+  <data name="Lost" xml:space="preserve">
+    <value>Χαμένο</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Σε εκκρεμότητα</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Απορρίφθηκε</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Ακυρώθηκε</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Σε δανεισμό</value>
+  </data>
+  <data name="Returned" xml:space="preserve">
+    <value>Επιστράφηκε</value>
+  </data>
+  <data name="Awaiting approval" xml:space="preserve">
+    <value>Σε αναμονή</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>Εγκεκριμένος</value>
+  </data>
+</root>

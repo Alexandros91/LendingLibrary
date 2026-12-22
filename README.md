@@ -7,7 +7,7 @@
 > Project εξάσκησης, χτισμένο βήμα βήμα με στόχο την κατανόηση κάθε κομματιού:
 > σχεδίαση δεδομένων, κανόνες σε services, ασφάλεια, συνέπεια δεδομένων.
 
-<!-- ![Αρχική σελίδα](docs/screenshots/home.png) -->
+![Αρχική σελίδα](docs/screenshots/home.png)
 
 ---
 
@@ -156,43 +156,40 @@ LendingLibrary/
 
 ---
 
-## Screenshotscopies
+## Screenshots
 
 ### Αρχική σελίδα (μέλος)
-[Αρχική σελίδα μέλους](docs/screenshots/home-member.png)
+![Αρχική σελίδα μέλους](docs/screenshots/home-member.png)
 
 ### Κατάλογος
-[Κατάλογος](docs/screenshots/catalog.png)
+![Κατάλογος](docs/screenshots/catalog.png)
 
 ### Λεπτομέρειες βιβλίου
-[Λεπτομέρειες βιβλίου](docs/screenshots/details.png)
+![Λεπτομέρειες βιβλίου](docs/screenshots/details.png)
 
 ### Αντίτυπα βιβλίου
-[Αντίτυπα βιβλίου](docs/screenshots/admin-copies.png)
+![Αντίτυπα βιβλίου](docs/screenshots/admin-copies.png)
 
 ### Οι δανεισμοί μου
-[Οι δανεισμοί μου](docs/screenshots/my-loans.png)
+![Οι δανεισμοί μου](docs/screenshots/my-loans.png)
 
 ### Διαχείριση: αιτήματα δανεισμού
-[Διαχείριση: Δανεισμοί - Αιτήματα](docs/screenshots/admin-requests.png)
+![Διαχείριση: Δανεισμοί - Αιτήματα](docs/screenshots/admin-requests.png)
 
 ### Διαχείριση: ενεργοί δανεισμοί
-[Διαχείριση: Δανεισμοί - Ενεργοί](docs/screenshots/admin-requests.png)
+![Διαχείριση: Δανεισμοί - Ενεργοί](docs/screenshots/admin-current-loans.png)
 
 ### Διαχείριση: μέλη προς έγκριση
-[Διαχείριση: Μέλη - Σε αναμονή](docs/screenshots/admin-pending-members.png)
+![Διαχείριση: Μέλη - Σε αναμονή](docs/screenshots/admin-pending-members.png)
 
 ### Διαχείριση: εγκεκριμένα μέλη
-[Διαχείριση: Μέλη - Εγκεκριμένοι](docs/screenshots/admin-approved-members.png)
+![Διαχείριση: Μέλη - Εγκεκριμένοι](docs/screenshots/admin-approved-members.png)
 
 ### Διαχείριση: απορριφθέντα μέλη
-[Διαχείριση: Μέλη - Απορρίφθηκε](docs/screenshots/admin-declined-members.png)
+![Διαχείριση: Μέλη - Απορρίφθηκε](docs/screenshots/admin-declined-members.png)
 
 ### Διαχείριση: νέο βιβλίο από ISBN
-[Διαχείριση: βιβλίο από ISBN](docs/screenshots/admin-isbn.png)
--->
-
-*(σύντομα)*
+![Διαχείριση: βιβλίο από ISBN](docs/screenshots/admin-isbn.png)
 
 ---
 

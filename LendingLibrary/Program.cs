@@ -1,8 +1,12 @@
+﻿using LendingLibrary;
 using LendingLibrary.Data;
+using LendingLibrary.Helpers;
 using LendingLibrary.Models;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using LendingLibrary.Services;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,11 +16,33 @@ builder.Services.AddAuthorization(options =>
     options.AddPolicy(Policies.MemberOnly, policy => policy.RequireRole(Roles.User));
 });
 
+// ---------- ΓΛΩΣΣΕΣ (localization) ----------
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.SetDefaultCulture(AppCultures.Default)
+           .AddSupportedCultures(AppCultures.All)
+           .AddSupportedUICultures(AppCultures.All);
+
+    // Η γλώσσα έρχεται ΜΟΝΟ από το cookie που γράφει ο διακόπτης EN / ΕΛ.
+    // Χωρίς cookie: η προεπιλογή (αγγλικά).
+    options.RequestCultureProviders = new List<IRequestCultureProvider>
+    {
+        new CookieRequestCultureProvider()
+    };
+});
+
 builder.Services.AddRazorPages(options =>
 {
     options.Conventions.AuthorizeFolder("/Admin", Policies.AdminOnly);
     options.Conventions.AuthorizePage("/Profile", Policies.MemberOnly);
     options.Conventions.AuthorizePage("/MyLoans", Policies.MemberOnly);
+})
+.AddDataAnnotationsLocalization(options =>
+{
+    // Τα [Display] και τα ErrorMessage των attributes μεταφράζονται από το ίδιο .resx
+    options.DataAnnotationLocalizerProvider = (type, factory) => factory.Create(typeof(SharedResource));
 });
 
 var connectionString = builder.Configuration.GetConnectionString("LibraryDb")
@@ -64,6 +90,9 @@ builder.Services.AddHttpClient<OpenLibraryClient>(client =>
 
 var app = builder.Build();
 
+// Η ζώνη ώρας για την εμφάνιση ημερομηνιών, από τη ρύθμιση Library:TimeZone
+DateTimeExtensions.UseTimeZone(app.Services.GetRequiredService<IOptions<LibrarySettings>>().Value.TimeZone);
+
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
@@ -84,6 +113,7 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.UseHttpsRedirection();
+app.UseRequestLocalization();   // διαλέγει τη γλώσσα κάθε αιτήματος (πριν από ό,τι εμφανίζει κείμενο)
 app.UseRouting();
 
 app.UseAuthentication();   

@@ -1,12 +1,15 @@
-﻿namespace LendingLibrary.Helpers;
+namespace LendingLibrary.Helpers;
 
 public static class DateTimeExtensions
 {
-    private static readonly TimeZoneInfo LibraryTimeZone =
-        TimeZoneInfo.FindSystemTimeZoneById("Europe/Athens");
+    // Ορίζεται μία φορά στην εκκίνηση, από τη ρύθμιση Library:TimeZone (δες Program.cs)
+    private static TimeZoneInfo _libraryTimeZone = TimeZoneInfo.Utc;
+
+    public static void UseTimeZone(string timeZoneId) =>
+        _libraryTimeZone = TimeZoneInfo.FindSystemTimeZoneById(timeZoneId);
 
     public static string ToLibraryDate(this DateTime utc) =>
-        TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), LibraryTimeZone)
+        TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), _libraryTimeZone)
             .ToString("dd/MM/yyyy");
 
     public static string ToLibraryDate(this DateTime? utc) =>

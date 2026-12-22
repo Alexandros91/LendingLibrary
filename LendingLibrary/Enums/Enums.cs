@@ -1,39 +1,42 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace LendingLibrary.Enums;
 
+// Τα Display names είναι στα αγγλικά και είναι ταυτόχρονα τα κλειδιά για τη μετάφραση
+// στο Resources/SharedResource.el.resx. Οι ΤΙΜΕΣ (Novel, OnLoan...) αποθηκεύονται στη βάση και δεν αλλάζουν.
+
 public enum Genre
 {
-    [Display(Name = "Μυθιστόρημα")] Novel,
-    [Display(Name = "Επιστημονική φαντασία")] SciFi,
-    [Display(Name = "Φαντασία")] Fantasy,
-    [Display(Name = "Αστυνομικό")] Crime,
-    [Display(Name = "Ιστορία")] History,
-    [Display(Name = "Επιστήμη")] Science,
-    [Display(Name = "Παιδικό")] Children,
-    [Display(Name = "Ποίηση")] Poetry,
-    [Display(Name = "Άλλο")] Other
+    [Display(Name = "Novel")] Novel,
+    [Display(Name = "Science fiction")] SciFi,
+    [Display(Name = "Fantasy")] Fantasy,
+    [Display(Name = "Crime")] Crime,
+    [Display(Name = "History")] History,
+    [Display(Name = "Science")] Science,
+    [Display(Name = "Children's")] Children,
+    [Display(Name = "Poetry")] Poetry,
+    [Display(Name = "Other")] Other
 }
 
 public enum CopyStatus
 {
-    [Display(Name = "Διαθέσιμο")] Available,
-    [Display(Name = "Δανεισμένο")] OnLoan,
-    [Display(Name = "Χαμένο")] Lost
+    [Display(Name = "Available")] Available,
+    [Display(Name = "On loan")] OnLoan,
+    [Display(Name = "Lost")] Lost
 }
 
 public enum LoanStatus
 {
-    [Display(Name = "Σε εκκρεμότητα")] Pending,
-    [Display(Name = "Απορρίφθηκε")] Rejected,
-    [Display(Name = "Ακυρώθηκε")] Cancelled,
-    [Display(Name = "Σε δανεισμό")] Active,
-    [Display(Name = "Επιστράφηκε")] Returned
+    [Display(Name = "Pending")] Pending,
+    [Display(Name = "Rejected")] Rejected,
+    [Display(Name = "Cancelled")] Cancelled,
+    [Display(Name = "Active")] Active,
+    [Display(Name = "Returned")] Returned
 }
 
 public enum ApprovalStatus
 {
-    [Display(Name = "Σε αναμονή")] Pending,
-    [Display(Name = "Εγκεκριμένος")] Approved,
-    [Display(Name = "Απορρίφθηκε")] Rejected
+    [Display(Name = "Awaiting approval")] Pending,
+    [Display(Name = "Approved")] Approved,
+    [Display(Name = "Rejected")] Rejected
 }

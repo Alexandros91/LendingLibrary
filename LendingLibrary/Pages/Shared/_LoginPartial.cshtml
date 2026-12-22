@@ -7,7 +7,7 @@
         @if (User.IsInRole(Roles.Admin))
         {
             <li class="nav-item">
-                <a class="nav-link text-dark fw-semibold" asp-page="/Admin/Index">Διαχείριση</a>
+                <a class="nav-link text-dark fw-semibold" asp-page="/Admin/Index">@L["Administration"]</a>
             </li>
             <li class="nav-item">
                 <span class="nav-link text-muted">@User.Identity?.Name</span>
@@ -16,25 +16,25 @@
         else
         {
             <li class="nav-item">
-                <a class="nav-link text-dark" asp-page="/MyLoans">Οι δανεισμοί μου</a>
+                <a class="nav-link text-dark" asp-page="/MyLoans">@L["My loans"]</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link text-dark" asp-page="/Profile" title="Το προφίλ μου">@User.Identity?.Name</a>
+                <a class="nav-link text-dark" asp-page="/Profile" title="@L["My profile"]">@User.Identity?.Name</a>
             </li>
         }
         <li class="nav-item">
             <form method="post" asp-page="/Account/Logout">
-                <button type="submit" class="nav-link btn btn-link text-dark">Αποσύνδεση</button>
+                <button type="submit" class="nav-link btn btn-link text-dark">@L["Log out"]</button>
             </form>
         </li>
     }
     else
     {
         <li class="nav-item">
-            <a class="nav-link text-dark" asp-page="/Account/Register">Εγγραφή</a>
+            <a class="nav-link text-dark" asp-page="/Account/Register">@L["Register"]</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link text-dark" asp-page="/Account/Login">Σύνδεση</a>
+            <a class="nav-link text-dark" asp-page="/Account/Login">@L["Log in"]</a>
         </li>
     }
 </ul>
