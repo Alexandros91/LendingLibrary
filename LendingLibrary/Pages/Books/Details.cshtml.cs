@@ -27,6 +27,11 @@ public class DetailsModel : PageModel
     }
 
     public Book Book { get; private set; } = null!;
+
+    // Τα κείμενα στη γλώσσα του χρήστη (αλλιώς τα προεπιλεγμένα)
+    public string Title { get; private set; } = string.Empty;
+    public string Author { get; private set; } = string.Empty;
+    public string? Description { get; private set; }
     public int AvailableCopies { get; private set; }
     public int TotalCopies { get; private set; }
 
@@ -36,15 +41,24 @@ public class DetailsModel : PageModel
 
     public async Task<IActionResult> OnGetAsync(int id)
     {
+        var lang = AppCultures.Language;
+
         var book = await _db.Books
             .AsNoTracking()
             .Include(b => b.Copies)
+            .Include(b => b.Translations.Where(t => t.Culture == lang))
             .FirstOrDefaultAsync(b => b.Id == id && b.IsActive);
 
         if (book is null)
             return NotFound();
 
         Book = book;
+
+        var translation = book.Translations.FirstOrDefault();
+        Title = translation?.Title ?? book.Title;
+        Author = translation?.Author ?? book.Author;
+        Description = translation?.Description ?? book.Description;
+
         AvailableCopies = book.Copies.Count(c => c.Status == CopyStatus.Available);
         TotalCopies = book.Copies.Count(c => c.Status != CopyStatus.Lost);
 
@@ -83,7 +97,7 @@ public class DetailsModel : PageModel
 
         if (result.Success)
         {
-            TempData["Success"] = _localizer["Your request has been submitted! You will see the approval under My loans."].Value;
+            TempData["Success"] = _localizer["Your request has been submitted! You will see the approval under 'My Loans'."].Value;
             return RedirectToPage("/MyLoans");
         }
 

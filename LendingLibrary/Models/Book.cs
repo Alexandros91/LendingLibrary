@@ -37,6 +37,7 @@ public class Book
 
     public bool IsActive { get; set; } = true;
 
+    public List<BookTranslation> Translations { get; set; } = new();
     public List<BookCopy> Copies { get; set; } = new();
     public List<Loan> Loans { get; set; } = new();
 }

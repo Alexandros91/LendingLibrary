@@ -1,7 +1,7 @@
 ﻿@page "{id:int}"
 @model LendingLibrary.Pages.Books.DetailsModel
 @{
-    ViewData["Title"] = Model.Book.Title;
+    ViewData["Title"] = Model.Title;
 }
 
 <nav class="mb-3">
@@ -10,8 +10,8 @@
 
 <div class="row">
     <div class="col-md-8">
-        <h1>@Model.Book.Title</h1>
-        <p class="lead text-muted">@Model.Book.Author</p>
+        <h1>@Model.Title</h1>
+        <p class="lead text-muted">@Model.Author</p>
 
         <dl class="row">
             <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Book.Genre)</dt>
@@ -24,17 +24,17 @@
             <dd class="col-sm-8">@Model.Book.Isbn</dd>
         </dl>
 
-        @if (!string.IsNullOrWhiteSpace(Model.Book.Description))
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
         {
             <h5>@Html.DisplayNameFor(m => m.Book.Description)</h5>
-            <p>@Model.Book.Description</p>
+            <p>@Model.Description</p>
         }
     </div>
 
     <div class="col-md-4">
         @if (!string.IsNullOrWhiteSpace(Model.Book.CoverUrl))
         {
-            <img src="@Model.Book.CoverUrl" alt="@(L["Cover: {0}", Model.Book.Title])" class="img-fluid rounded shadow-sm mb-3" />
+            <img src="@Model.Book.CoverUrl" alt="@(L["Cover: {0}", Model.Title])" class="img-fluid rounded shadow-sm mb-3" />
         }
         <div class="card">
             <div class="card-body">
@@ -49,14 +49,14 @@
                     {
                         <a asp-page="/Account/Login"
                         asp-route-returnUrl="@Url.Page("/Books/Details", new { id = Model.Book.Id })"
-                        class="btn btn-outline-primary w-100">@L["Log in to borrow"]</a>
+                        class="btn btn-outline-primary w-100">@L["Login to borrow"]</a>
                     }
                     else if (Model.MyLoanStatus is LoanStatus status)
                     {
                         <button class="btn btn-secondary w-100" disabled>
                             @(status == LoanStatus.Active ? L["You have borrowed this"] : L["You have already requested this"])
                         </button>
-                        <a asp-page="/MyLoans" class="d-block text-center mt-2 small">@L["My loans"]</a>
+                        <a asp-page="/MyLoans" class="d-block text-center mt-2 small">@L["My Loans"]</a>
                     }
                     else if (Model.AvailableCopies == 0)
                     {

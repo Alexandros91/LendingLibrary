@@ -16,7 +16,7 @@
         else
         {
             <li class="nav-item">
-                <a class="nav-link text-dark" asp-page="/MyLoans">@L["My loans"]</a>
+                <a class="nav-link text-dark" asp-page="/MyLoans">@L["My Loans"]</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link text-dark" asp-page="/Profile" title="@L["My profile"]">@User.Identity?.Name</a>
@@ -24,7 +24,7 @@
         }
         <li class="nav-item">
             <form method="post" asp-page="/Account/Logout">
-                <button type="submit" class="nav-link btn btn-link text-dark">@L["Log out"]</button>
+                <button type="submit" class="nav-link btn btn-link text-dark">@L["Logout"]</button>
             </form>
         </li>
     }
@@ -34,7 +34,7 @@
             <a class="nav-link text-dark" asp-page="/Account/Register">@L["Register"]</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link text-dark" asp-page="/Account/Login">@L["Log in"]</a>
+            <a class="nav-link text-dark" asp-page="/Account/Login">@L["Login"]</a>
         </li>
     }
 </ul>

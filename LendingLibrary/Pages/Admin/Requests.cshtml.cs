@@ -26,6 +26,7 @@ public class RequestsModel : PageModel
     public async Task OnGetAsync()
     {
         var now = DateTime.UtcNow;
+        var lang = AppCultures.Language;
 
         Requests = await _db.Loans
             .AsNoTracking()
@@ -38,7 +39,7 @@ public class RequestsModel : PageModel
                 l.Member!.User!.Email!,
                 l.Member!.User!.ApprovalStatus,
                 l.BookId,
-                l.Book!.Title,
+                l.Book!.Translations.Where(t => t.Culture == lang).Select(t => t.Title).FirstOrDefault() ?? l.Book!.Title,
                 l.Book!.Copies.Count(c => c.Status == CopyStatus.Available),
                 l.Member!.Loans.Count(x => x.Status == LoanStatus.Active),
                 l.Member!.Loans.Any(x => x.Status == LoanStatus.Active && x.DueDate < now)))

@@ -28,18 +28,20 @@ public class IndexModel : PageModel
 
     public async Task OnGetAsync()
     {
+        var lang = AppCultures.Language;
         var query = _db.Books.AsNoTracking();
 
         if (!string.IsNullOrWhiteSpace(Search))
         {
             var term = Search.Trim();
-            query = query.Where(b => b.Title.Contains(term) || b.Author.Contains(term) || b.Isbn.Contains(term));
+            query = query.Where(b => b.Title.Contains(term) || b.Author.Contains(term) || b.Isbn.Contains(term)
+                || b.Translations.Any(t => t.Title.Contains(term) || t.Author.Contains(term)));
         }
 
         Books = await query
-            .OrderBy(b => b.Title)
+            .OrderBy(b => b.Translations.Where(t => t.Culture == lang).Select(t => t.Title).FirstOrDefault() ?? b.Title)
             .Select(b => new BookRow(
-                b.Id, b.Title, b.Author, b.Isbn, b.Genre, b.IsActive,
+                b.Id, b.Translations.Where(t => t.Culture == lang).Select(t => t.Title).FirstOrDefault() ?? b.Title, b.Translations.Where(t => t.Culture == lang).Select(t => t.Author).FirstOrDefault() ?? b.Author, b.Isbn, b.Genre, b.IsActive,
                 b.Copies.Count(c => c.Status == CopyStatus.Available),
                 b.Copies.Count(c => c.Status == CopyStatus.OnLoan),
                 b.Copies.Count(c => c.Status == CopyStatus.Lost)))

@@ -37,6 +37,8 @@ public class IndexModel : PageModel
 
     public async Task OnGetAsync()
     {
+        var lang = AppCultures.Language;
+
         var query = _db.Books
             .AsNoTracking()
             .Where(b => b.IsActive);
@@ -44,7 +46,9 @@ public class IndexModel : PageModel
         if (!string.IsNullOrWhiteSpace(Search))
         {
             var term = Search.Trim();
-            query = query.Where(b => b.Title.Contains(term) || b.Author.Contains(term));
+            // Αναζήτηση και στα δύο κείμενα: το προεπιλεγμένο και τις μεταφράσεις
+            query = query.Where(b => b.Title.Contains(term) || b.Author.Contains(term)
+                || b.Translations.Any(t => t.Title.Contains(term) || t.Author.Contains(term)));
         }
 
         if (SelectedGenre.HasValue)
@@ -55,13 +59,13 @@ public class IndexModel : PageModel
         CurrentPage = Math.Clamp(CurrentPage, 1, TotalPages);
 
         Books = await query
-            .OrderBy(b => b.Title)
+            .OrderBy(b => b.Translations.Where(t => t.Culture == lang).Select(t => t.Title).FirstOrDefault() ?? b.Title)
             .Skip((CurrentPage - 1) * PageSize)
             .Take(PageSize)
             .Select(b => new BookListItem(
                 b.Id,
-                b.Title,
-                b.Author,
+                b.Translations.Where(t => t.Culture == lang).Select(t => t.Title).FirstOrDefault() ?? b.Title,
+                b.Translations.Where(t => t.Culture == lang).Select(t => t.Author).FirstOrDefault() ?? b.Author,
                 b.Genre,
                 b.PublishedYear,
                 b.Copies.Count(c => c.Status == CopyStatus.Available),

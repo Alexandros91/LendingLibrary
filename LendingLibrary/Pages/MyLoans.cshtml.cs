@@ -41,6 +41,8 @@ public class MyLoansModel : PageModel
             return RedirectToPage("/Profile");
         }
 
+        var lang = AppCultures.Language;
+
         var loans = await _db.Loans
             .AsNoTracking()
             .Where(l => l.Member!.UserId == userId)
@@ -48,8 +50,8 @@ public class MyLoansModel : PageModel
             .Select(l => new MyLoanItem(
                 l.Id,
                 l.BookId,
-                l.Book!.Title,
-                l.Book!.Author,
+                l.Book!.Translations.Where(t => t.Culture == lang).Select(t => t.Title).FirstOrDefault() ?? l.Book!.Title,
+                l.Book!.Translations.Where(t => t.Culture == lang).Select(t => t.Author).FirstOrDefault() ?? l.Book!.Author,
                 l.Status,
                 l.RequestedAt,
                 l.DueDate,

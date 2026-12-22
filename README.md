@@ -43,7 +43,7 @@ A separate area with **Books · Members · Loans** tabs and a summary on its hom
 - **Members:** approve, reject, deactivate and reactivate accounts. Approval requires a complete profile, and the system records **who** reviewed the account and **when**.
 - **Requests:** approve (a copy is reserved automatically) or reject with a required reason that the member can see
 - **Loans:** active and overdue loans (with days late and the member's phone number), and recording returns
-- **Books:** add and edit, **fill in details from an ISBN** through [Open Library](https://openlibrary.org/developers/api), withdraw and restore
+- **Books:** add and edit, **fill in details from an ISBN** through [Open Library](https://openlibrary.org/developers/api), add an optional **Greek translation** of the title, author and description, withdraw and restore
 - **Copies:** add copies, mark them lost or found, see who has each copy and how many times it has been loaned
 
 ---
@@ -106,6 +106,7 @@ Pages contain **no** business rules. They call the services, which return a `Ser
 - The key of every string is its **English text**, so views read naturally: `@L["My loans"]`.
 - English is the default and needs no resource file. `Resources/SharedResource.el.resx` holds the Greek.
 - Validation messages, `[Display]` names, enum names and Identity errors go through the same `.resx`.
+- **Book content** (title, author, description) is translated through a `BookTranslations` table: the `Books` table holds the default English text and each translation is a row per language. When a translation is missing, the English text is shown.
 - System notes stored in the database (for example when a book is withdrawn) are saved as the English key and **translated when displayed**, so each reader sees them in their own language.
 
 ---
@@ -155,7 +156,7 @@ Pages contain **no** business rules. They call the services, which return a `Ser
 
 ## Demo accounts
 
-Created automatically in **Development** only. The password for all members is **`user123`**.
+The demo books are available in both languages. Created automatically in **Development** only. The password for all members is **`user123`**.
 
 | Email | Scenario |
 |---|---|

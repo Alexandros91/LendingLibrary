@@ -36,10 +36,12 @@ public class IndexModel : PageModel
     public bool NeedsProfile { get; private set; }
     public MemberSummary? Summary { get; private set; }
 
-    private static readonly Expression<Func<Book, HomeBook>> ToHomeBook = b => new HomeBook(
+    // Η μετάφραση του τίτλου και του συγγραφέα στη γλώσσα του χρήστη, αλλιώς το προεπιλεγμένο κείμενο.
+    // Η ?? γίνεται SQL (COALESCE) και τα δύο μπαίνουν στο ίδιο ερώτημα.
+    private static Expression<Func<Book, HomeBook>> ToHomeBook(string lang) => b => new HomeBook(
         b.Id,
-        b.Title,
-        b.Author,
+        b.Translations.Where(t => t.Culture == lang).Select(t => t.Title).FirstOrDefault() ?? b.Title,
+        b.Translations.Where(t => t.Culture == lang).Select(t => t.Author).FirstOrDefault() ?? b.Author,
         b.Copies.Count(c => c.Status == CopyStatus.Available));
 
     public async Task<IActionResult> OnGetAsync()
@@ -47,6 +49,7 @@ public class IndexModel : PageModel
         if (User.IsInRole(Roles.Admin))
             return RedirectToPage("/Admin/Index");
 
+        var lang = AppCultures.Language;
         var activeBooks = _db.Books.AsNoTracking().Where(b => b.IsActive);
 
         TitleCount = await activeBooks.CountAsync();
@@ -56,7 +59,7 @@ public class IndexModel : PageModel
         NewArrivals = await activeBooks
             .OrderByDescending(b => b.Id)
             .Take(ListSize)
-            .Select(ToHomeBook)
+            .Select(ToHomeBook(lang))
             .ToListAsync();
 
         Popular = await activeBooks
@@ -64,7 +67,7 @@ public class IndexModel : PageModel
             .OrderByDescending(b => b.Loans.Count(l => l.Status == LoanStatus.Active || l.Status == LoanStatus.Returned))
             .ThenBy(b => b.Title)
             .Take(ListSize)
-            .Select(ToHomeBook)
+            .Select(ToHomeBook(lang))
             .ToListAsync();
 
         var userId = _userManager.GetUserId(User);

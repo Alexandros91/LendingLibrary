@@ -6,9 +6,12 @@ using Microsoft.Extensions.Localization;
 
 namespace LendingLibrary.Services;
 
+public record BookTranslationData(string Culture, string Title, string Author, string? Description);
+
 public record BookData(
     string Title, string Author, string Isbn, int? PublishedYear,
-    Genre Genre, string? Description, string? CoverUrl);
+    Genre Genre, string? Description, string? CoverUrl,
+    IReadOnlyList<BookTranslationData> Translations);
 
 public class BookService
 {
@@ -43,7 +46,7 @@ public class BookService
 
     public async Task<ServiceResult> UpdateAsync(int bookId, BookData data)
     {
-        var book = await _db.Books.FirstOrDefaultAsync(b => b.Id == bookId);
+        var book = await _db.Books.Include(b => b.Translations).FirstOrDefaultAsync(b => b.Id == bookId);
         if (book is null)
             return ServiceResult.Fail(_l["Book not found."]);
 
@@ -147,6 +150,36 @@ public class BookService
         book.Genre = data.Genre;
         book.Description = string.IsNullOrWhiteSpace(data.Description) ? null : data.Description.Trim();
         book.CoverUrl = string.IsNullOrWhiteSpace(data.CoverUrl) ? null : data.CoverUrl.Trim();
+
+        ApplyTranslations(book, data.Translations);
+    }
+
+    // Συγχρονίζει τις μεταφράσεις του βιβλίου με αυτές της φόρμας: προσθήκη, ενημέρωση ή διαγραφή.
+    private static void ApplyTranslations(Book book, IReadOnlyList<BookTranslationData> wanted)
+    {
+        foreach (var culture in AppCultures.TranslationLanguages)
+        {
+            var data = wanted.FirstOrDefault(w => w.Culture == culture);
+            var existing = book.Translations.FirstOrDefault(t => t.Culture == culture);
+
+            if (data is null)
+            {
+                // Το πεδίο άδειασε: σβήνουμε τη μετάφραση (το Cascade στο DbContext το επιτρέπει)
+                if (existing is not null)
+                    book.Translations.Remove(existing);
+                continue;
+            }
+
+            if (existing is null)
+            {
+                existing = new BookTranslation { Culture = culture };
+                book.Translations.Add(existing);
+            }
+
+            existing.Title = data.Title.Trim();
+            existing.Author = data.Author.Trim();
+            existing.Description = string.IsNullOrWhiteSpace(data.Description) ? null : data.Description.Trim();
+        }
     }
 
     private async Task<int> NextCopyNumberAsync()

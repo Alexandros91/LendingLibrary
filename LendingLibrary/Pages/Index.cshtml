@@ -35,7 +35,7 @@
                     <h2 class="h5 mb-0">@L["Your library"]</h2>
                     <small class="text-muted">@s.FullName</small>
                 </div>
-                <a asp-page="/MyLoans" class="btn btn-outline-primary btn-sm">@L["My loans"] &rarr;</a>
+                <a asp-page="/MyLoans" class="btn btn-outline-primary btn-sm">@L["My Loans"] &rarr;</a>
             </div>
 
             @if (s.AccountStatus == ApprovalStatus.Pending)
@@ -91,7 +91,7 @@ else if (!Model.IsSignedIn)
                 <div class="card h-100">
                     <div class="card-body">
                         <div class="fs-4 mb-1">1</div>
-                        <h3 class="h6">@L["Sign up"]</h3>
+                        <h3 class="h6">@L["Signup"]</h3>
                         <p class="small text-muted mb-0">
                             @L["Create an account and fill in your details. The library checks them and approves your membership card."]
                         </p>
@@ -122,7 +122,7 @@ else if (!Model.IsSignedIn)
             </div>
         </div>
         <div class="text-center mt-3">
-            <a asp-page="/Account/Register" class="btn btn-primary">@L["Sign up"]</a>
+            <a asp-page="/Account/Register" class="btn btn-primary">@L["Signup"]</a>
             <a asp-page="/Account/Login" class="btn btn-link">@L["I already have an account"]</a>
         </div>
     </section>

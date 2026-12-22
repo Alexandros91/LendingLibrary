@@ -39,12 +39,12 @@ public class EditModel : PageModel
     {
         [Required(ErrorMessage = "Enter the title.")]
         [StringLength(200)]
-        [Display(Name = "Title")]
+        [Display(Name = "Title (English)")]
         public string Title { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Enter the author.")]
         [StringLength(150)]
-        [Display(Name = "Author")]
+        [Display(Name = "Author (English)")]
         public string Author { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Enter the ISBN.")]
@@ -60,7 +60,7 @@ public class EditModel : PageModel
         public Genre Genre { get; set; } = Genre.Other;
 
         [StringLength(2000)]
-        [Display(Name = "Description")]
+        [Display(Name = "Description (English)")]
         public string? Description { get; set; }
 
         [Url(ErrorMessage = "Invalid URL.")]
@@ -72,8 +72,29 @@ public class EditModel : PageModel
         [Display(Name = "Initial copies")]
         public int InitialCopies { get; set; } = 1;
 
-        public BookData ToBookData() =>
-            new(Title, Author, Isbn, PublishedYear, Genre, Description, CoverUrl);
+        // Η ελληνική μετάφραση (προαιρετική)
+        [StringLength(200)]
+        [Display(Name = "Title")]
+        public string? TitleEl { get; set; }
+
+        [StringLength(150)]
+        [Display(Name = "Author")]
+        public string? AuthorEl { get; set; }
+
+        [StringLength(2000)]
+        [Display(Name = "Description")]
+        public string? DescriptionEl { get; set; }
+
+        public BookData ToBookData()
+        {
+            var translations = new List<BookTranslationData>();
+
+            // Μετάφραση υπάρχει μόνο αν συμπληρώθηκαν ΚΑΙ ο τίτλος ΚΑΙ ο συγγραφέας
+            if (!string.IsNullOrWhiteSpace(TitleEl) && !string.IsNullOrWhiteSpace(AuthorEl))
+                translations.Add(new BookTranslationData(AppCultures.GreekLanguage, TitleEl, AuthorEl, DescriptionEl));
+
+            return new(Title, Author, Isbn, PublishedYear, Genre, Description, CoverUrl, translations);
+        }
     }
 
     public async Task<IActionResult> OnGetAsync(int? id)
@@ -82,9 +103,11 @@ public class EditModel : PageModel
         if (id is null)
             return Page();
 
-        var book = await _db.Books.AsNoTracking().FirstOrDefaultAsync(b => b.Id == id);
+        var book = await _db.Books.AsNoTracking().Include(b => b.Translations).FirstOrDefaultAsync(b => b.Id == id);
         if (book is null)
             return NotFound();
+
+        var greek = book.Translations.FirstOrDefault(t => t.Culture == AppCultures.GreekLanguage);
 
         Input = new InputModel
         {
@@ -94,7 +117,10 @@ public class EditModel : PageModel
             PublishedYear = book.PublishedYear,
             Genre = book.Genre,
             Description = book.Description,
-            CoverUrl = book.CoverUrl
+            CoverUrl = book.CoverUrl,
+            TitleEl = greek?.Title,
+            AuthorEl = greek?.Author,
+            DescriptionEl = greek?.Description
         };
         return Page();
     }
@@ -102,6 +128,10 @@ public class EditModel : PageModel
     public async Task<IActionResult> OnPostSaveAsync(int? id)
     {
         BookId = id;
+
+        // Ο τίτλος και ο συγγραφέας της μετάφρασης πάνε μαζί: ή και τα δύο ή κανένα
+        if (string.IsNullOrWhiteSpace(Input.TitleEl) != string.IsNullOrWhiteSpace(Input.AuthorEl))
+            ModelState.AddModelError("Input.TitleEl", _localizer["Fill in both the Greek title and author, or leave both empty."]);
 
         if (!ModelState.IsValid)
             return Page();

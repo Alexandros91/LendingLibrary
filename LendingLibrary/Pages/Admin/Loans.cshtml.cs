@@ -30,6 +30,7 @@ public class LoansModel : PageModel
     public async Task OnGetAsync()
     {
         var now = DateTime.UtcNow;
+        var lang = AppCultures.Language;
 
         var active = _db.Loans
             .AsNoTracking()
@@ -48,7 +49,7 @@ public class LoansModel : PageModel
                 l.Member!.User!.Email!,
                 l.Member!.User!.PhoneNumber,
                 l.BookId,
-                l.Book!.Title,
+                l.Book!.Translations.Where(t => t.Culture == lang).Select(t => t.Title).FirstOrDefault() ?? l.Book!.Title,
                 l.BookCopy != null ? l.BookCopy.InventoryCode : "—",
                 l.LoanedAt,
                 l.DueDate))

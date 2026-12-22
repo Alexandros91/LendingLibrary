@@ -28,10 +28,12 @@ public class CopiesModel : PageModel
 
     public async Task<IActionResult> OnGetAsync(int id)
     {
+        var lang = AppCultures.Language;
+
         var book = await _db.Books
             .AsNoTracking()
             .Where(b => b.Id == id)
-            .Select(b => new { b.Id, b.Title, b.IsActive })
+            .Select(b => new { b.Id, Title = b.Translations.Where(t => t.Culture == lang).Select(t => t.Title).FirstOrDefault() ?? b.Title, b.IsActive })
             .FirstOrDefaultAsync();
 
         if (book is null)

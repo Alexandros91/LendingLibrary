@@ -30,19 +30,19 @@
   <data name="Administration" xml:space="preserve">
     <value>Διαχείριση</value>
   </data>
-  <data name="My loans" xml:space="preserve">
-    <value>Οι δανεισμοί μου</value>
+  <data name="My Loans" xml:space="preserve">
+    <value>Οι Δανεισμοί μου</value>
   </data>
   <data name="My profile" xml:space="preserve">
     <value>Το προφίλ μου</value>
   </data>
-  <data name="Log out" xml:space="preserve">
+  <data name="Logout" xml:space="preserve">
     <value>Αποσύνδεση</value>
   </data>
   <data name="Register" xml:space="preserve">
     <value>Εγγραφή</value>
   </data>
-  <data name="Log in" xml:space="preserve">
+  <data name="Login" xml:space="preserve">
     <value>Σύνδεση</value>
   </data>
   <data name="Home" xml:space="preserve">
@@ -90,7 +90,7 @@
   <data name="How it works" xml:space="preserve">
     <value>Πώς λειτουργεί</value>
   </data>
-  <data name="Sign up" xml:space="preserve">
+  <data name="Signup" xml:space="preserve">
     <value>Κάνε εγγραφή</value>
   </data>
   <data name="Create an account and fill in your details. The library checks them and approves your membership card." xml:space="preserve">
@@ -157,7 +157,7 @@
     <value>Σε εκκρεμότητα</value>
   </data>
   <data name="Rejected" xml:space="preserve">
-    <value>Απορρίφθηκε</value>
+    <value>Απορριφθέντα</value>
   </data>
   <data name="Cancelled" xml:space="preserve">
     <value>Ακυρώθηκε</value>
@@ -172,7 +172,7 @@
     <value>Σε αναμονή</value>
   </data>
   <data name="Approved" xml:space="preserve">
-    <value>Εγκεκριμένος</value>
+    <value>Εγκεκριμένα</value>
   </data>
   <data name="Book catalogue" xml:space="preserve">
     <value>Κατάλογος βιβλίων</value>
@@ -213,7 +213,7 @@
   <data name="Edit book" xml:space="preserve">
     <value>Επεξεργασία βιβλίου</value>
   </data>
-  <data name="Log in to borrow" xml:space="preserve">
+  <data name="Login to borrow" xml:space="preserve">
     <value>Σύνδεση για δανεισμό</value>
   </data>
   <data name="You have borrowed this" xml:space="preserve">
@@ -231,7 +231,7 @@
   <data name="You have borrowed this before; you returned it on {0}." xml:space="preserve">
     <value>Το έχεις δανειστεί παλιότερα· το επέστρεψες στις {0}.</value>
   </data>
-  <data name="Your request has been submitted! You will see the approval under My loans." xml:space="preserve">
+  <data name="Your request has been submitted! You will see the approval under 'My Loans.'" xml:space="preserve">
     <value>Το αίτημά σου καταχωρήθηκε! Θα δεις την έγκριση στους δανεισμούς σου.</value>
   </data>
   <data name="Access denied" xml:space="preserve">
@@ -923,5 +923,23 @@
   </data>
   <data name="Open Library did not respond. Try again shortly or fill in the details by hand." xml:space="preserve">
     <value>Το Open Library δεν απάντησε. Δοκίμασε ξανά σε λίγο ή συμπλήρωσε τα στοιχεία με το χέρι.</value>
+  </data>
+  <data name="Title (English)" xml:space="preserve">
+    <value>Τίτλος (αγγλικά)</value>
+  </data>
+  <data name="Author (English)" xml:space="preserve">
+    <value>Συγγραφέας (αγγλικά)</value>
+  </data>
+  <data name="Description (English)" xml:space="preserve">
+    <value>Περιγραφή (αγγλικά)</value>
+  </data>
+  <data name="Greek translation (optional)" xml:space="preserve">
+    <value>Ελληνική μετάφραση (προαιρετική)</value>
+  </data>
+  <data name="Shown instead of the English text when the site is viewed in Greek. Fill in both the title and the author, or leave them empty." xml:space="preserve">
+    <value>Εμφανίζεται στη θέση του αγγλικού κειμένου όταν ο ιστότοπος προβάλλεται στα ελληνικά. Συμπλήρωσε και τον τίτλο και τον συγγραφέα, ή άφησέ τα κενά.</value>
+  </data>
+  <data name="Fill in both the Greek title and author, or leave both empty." xml:space="preserve">
+    <value>Συμπλήρωσε και τον ελληνικό τίτλο και τον συγγραφέα, ή άφησε και τα δύο κενά.</value>
   </data>
 </root>

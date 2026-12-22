@@ -9,6 +9,7 @@ public class LibraryDbContext : IdentityDbContext<ApplicationUser>
     public LibraryDbContext(DbContextOptions<LibraryDbContext> options) : base(options) { }
 
     public DbSet<Book> Books => Set<Book>();
+    public DbSet<BookTranslation> BookTranslations => Set<BookTranslation>();
     public DbSet<BookCopy> BookCopies => Set<BookCopy>();
     public DbSet<Member> Members => Set<Member>();
     public DbSet<Loan> Loans => Set<Loan>();
@@ -41,6 +42,19 @@ public class LibraryDbContext : IdentityDbContext<ApplicationUser>
         {
             e.Property(b => b.Genre).HasConversion<string>().HasMaxLength(30);
             e.HasIndex(b => b.Isbn).IsUnique();
+        });
+
+        modelBuilder.Entity<BookTranslation>(e =>
+        {
+            // Μία μετάφραση ανά βιβλίο και γλώσσα
+            e.HasIndex(t => new { t.BookId, t.Culture }).IsUnique();
+
+            // Cascade: η μετάφραση ανήκει στο βιβλίο και δεν έχει νόημα χωρίς αυτό.
+            // (Αυτό επιτρέπει και το book.Translations.Remove(...) να σβήνει τη γραμμή.)
+            e.HasOne(t => t.Book)
+             .WithMany(b => b.Translations)
+             .HasForeignKey(t => t.BookId)
+             .OnDelete(DeleteBehavior.Cascade);
         });
 
         modelBuilder.Entity<BookCopy>(e =>

@@ -67,6 +67,29 @@
                 <span asp-validation-for="Input.CoverUrl" class="text-danger"></span>
             </div>
 
+            <fieldset class="border rounded p-3 mb-3">
+                <legend class="float-none w-auto fs-6 px-2">@L["Greek translation (optional)"]</legend>
+                <p class="form-text mt-0">@L["Shown instead of the English text when the site is viewed in Greek. Fill in both the title and the author, or leave them empty."]</p>
+
+                <div class="mb-3">
+                    <label asp-for="Input.TitleEl" class="form-label"></label>
+                    <input asp-for="Input.TitleEl" class="form-control" lang="el" />
+                    <span asp-validation-for="Input.TitleEl" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.AuthorEl" class="form-label"></label>
+                    <input asp-for="Input.AuthorEl" class="form-control" lang="el" />
+                    <span asp-validation-for="Input.AuthorEl" class="text-danger"></span>
+                </div>
+
+                <div class="mb-0">
+                    <label asp-for="Input.DescriptionEl" class="form-label"></label>
+                    <textarea asp-for="Input.DescriptionEl" class="form-control" rows="3" lang="el"></textarea>
+                    <span asp-validation-for="Input.DescriptionEl" class="text-danger"></span>
+                </div>
+            </fieldset>
+
             @if (Model.IsNew)
             {
                 <div class="mb-3" style="max-width: 200px">

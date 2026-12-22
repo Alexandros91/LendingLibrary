@@ -184,6 +184,44 @@ namespace LendingLibrary.Migrations
                     b.ToTable("BookCopies");
                 });
 
+            modelBuilder.Entity("LendingLibrary.Models.BookTranslation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Author")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Culture")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("varchar(2000)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookId", "Culture")
+                        .IsUnique();
+
+                    b.ToTable("BookTranslations");
+                });
+
             modelBuilder.Entity("LendingLibrary.Models.Loan", b =>
                 {
                     b.Property<int>("Id")
@@ -421,6 +459,17 @@ namespace LendingLibrary.Migrations
                     b.Navigation("Book");
                 });
 
+            modelBuilder.Entity("LendingLibrary.Models.BookTranslation", b =>
+                {
+                    b.HasOne("LendingLibrary.Models.Book", "Book")
+                        .WithMany("Translations")
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+                });
+
             modelBuilder.Entity("LendingLibrary.Models.Loan", b =>
                 {
                     b.HasOne("LendingLibrary.Models.BookCopy", "BookCopy")
@@ -519,6 +568,8 @@ namespace LendingLibrary.Migrations
                     b.Navigation("Copies");
 
                     b.Navigation("Loans");
+
+                    b.Navigation("Translations");
                 });
 
             modelBuilder.Entity("LendingLibrary.Models.BookCopy", b =>
