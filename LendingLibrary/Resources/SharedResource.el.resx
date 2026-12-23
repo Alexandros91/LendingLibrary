@@ -231,7 +231,7 @@
   <data name="You have borrowed this before; you returned it on {0}." xml:space="preserve">
     <value>Το έχεις δανειστεί παλιότερα· το επέστρεψες στις {0}.</value>
   </data>
-  <data name="Your request has been submitted! You will see the approval under 'My Loans.'" xml:space="preserve">
+  <data name="Your request has been submitted! You will see the approval under 'My Loans'." xml:space="preserve">
     <value>Το αίτημά σου καταχωρήθηκε! Θα δεις την έγκριση στους δανεισμούς σου.</value>
   </data>
   <data name="Access denied" xml:space="preserve">
